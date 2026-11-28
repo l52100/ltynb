@@ -3,7 +3,7 @@
          <div class="icon homework">作</div>
          <div>
            <div class="name">AI作业助理 Pro</div>
-           <div class="ver">当前版本 <b>v1.41</b> · Win 10/11</div>
+           <div class="ver">当前版本 <b>v1.42</b> · Win 10/11</div>
          </div>
        </div>
        <p class="desc">
@@ -18,7 +18,7 @@
          <span class="tag">一键续火花</span>
          <span class="tag">白名单</span>
        </div>
-       <a class="dl" href="https://github.com/l52100/ltynb/releases/download/v1.41/AIHomeworkPro_v1.41_Setup.exe" download="AIHomeworkPro_v1.41_Setup.exe">
+       <a class="dl" href="https://github.com/l52100/ltynb/releases/download/v1.42/AIHomeworkPro_v1.42_Setup.exe" download="AIHomeworkPro_v1.41_Setup.exe">
          下载 安装包 <small>742 KB</small>
        </a>
        <a class="guide" href="guide-homework.html">使用说明（图文攻略）
@@ -53,21 +53,35 @@
    var cached = JSON.parse(localStorage.getItem('dlcount') || 'null');
    if (cached && Date.now() - cached.t < 3600000) paint(cached.v);
  } catch (e) {}
- fetch('https://api.github.com/repos/l52100/ltynb/releases', { cache: 'no-store' })
-   .then(function (r) { return r.json(); })
-   .then(function (list) {
-     if (!Array.isArray(list)) return;
-     var out = {};
-     list.forEach(function (rel) {
-       (rel.assets || []).forEach(function (a) {
-         Object.keys(SLUG).forEach(function (pre) {
-           if (a.name.indexOf(pre) === 0) out[SLUG[pre]] = a.download_count;
+ function save(v) { try { localStorage.setItem('dlcount', JSON.stringify({ t: Date.now(), v: v })); } catch (e) {} }
+ function fromApi() {
+   fetch('https://api.github.com/repos/l52100/ltynb/releases', { cache: 'no-store' })
+     .then(function (r) { return r.json(); })
+     .then(function (list) {
+       if (!Array.isArray(list)) return;
+       var out = {};
+       list.forEach(function (rel) {
+         (rel.assets || []).forEach(function (a) {
+           Object.keys(SLUG).forEach(function (pre) {
+             if (a.name.indexOf(pre) === 0) out[SLUG[pre]] = (out[SLUG[pre]] || 0) + a.download_count;
+           });
          });
        });
+       if (!Object.keys(out).length) return;
+       paint(out); save(out);
+     })
+     .catch(function () {});
+ }
+ // 主路径：读定时生成的静态 JSON，不受 API 限流
+ fetch('downloads.json?t=' + Date.now(), { cache: 'no-store' })
+   .then(function (r) { return r.json(); })
+   .then(function (d) {
+     var out = {};
+     ['homework', 'baodeng', 'welcome'].forEach(function (k) {
+       if (d && typeof d[k] === 'number') out[k] = d[k];
      });
-     if (!Object.keys(out).length) return;
-     paint(out);
-     try { localStorage.setItem('dlcount', JSON.stringify({ t: Date.now(), v: out })); } catch (e) {}
+     if (Object.keys(out).length) { paint(out); save(out); }
+     else fromApi();
    })
-   .catch(function () {});
+   .catch(fromApi);
 })(); </script> </body> </html>
