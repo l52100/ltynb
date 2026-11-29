@@ -67,6 +67,11 @@
   .desc{ color:var(--sub); font-size:13.5px; line-height:1.85; flex:1; margin-bottom:20px; }
   .desc em{ font-style:normal; color:#b9b9c8; }
 
+  .shot{
+    width:100%; border-radius:12px; border:1px solid var(--line);
+    margin-bottom:16px; display:block; background:#0f1117;
+  }
+
   .dl{
     display:flex; align-items:center; justify-content:center; gap:8px;
     background:var(--green); color:#fff; text-decoration:none;
@@ -176,14 +181,15 @@
           <div class="ver">当前版本 <b>v7.13</b> · Win 10/11</div>
         </div>
       </div>
+      <img class="shot" src="ui-baodeng.png" alt="自动爆灯界面">
       <p class="desc">
-        往当前语音厅公屏自动发爆灯表情。纯接口直发，可以自己设间隔；最小化后是一条贴在开播助手旁边的小条，双击展开。
+        往当前语音厅公屏自动发爆灯表情。走接口直发，<em>不点客户端、不抢输入框、不占光标</em>；可调间隔，没开播自动等着。
       </p>
       <div class="tags">
         <span class="tag">纯接口</span>
         <span class="tag">可调间隔</span>
-        <span class="tag">迷你悬浮条</span>
-        <span class="tag">自动开调试口</span>
+        <span class="tag">托盘常驻</span>
+        <span class="tag">不抢键鼠</span>
       </div>
       <a class="dl" href="https://aihw2026.oss-cn-hangzhou.aliyuncs.com/AutoBaoDeng_v7.13_Setup.exe" download="AutoBaoDeng_v7.13_Setup.exe">
         下载 安装包 <small>162 KB</small>
