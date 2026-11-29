@@ -5,7 +5,7 @@
 <script>if(location.protocol==="http:"){location.replace("https://"+location.host+location.pathname+location.search+location.hash);}</script>
 <title>自动爆灯 使用说明</title>
 <link rel="stylesheet" href="guide.css">
-<style>:root{ --accent:#23a55e; --accent2:#2dbe72; }</style>
+<style>:root{ --accent:#7c5cff; --accent2:#2ee6b0; }</style>
 </head>
 <body>
 <div class="sheet">
@@ -15,14 +15,14 @@
   <header>
     <div class="appicon">灯</div>
     <div>
-      <h1>自动爆灯 <span>v7.2</span></h1>
+      <h1>自动爆灯 <span>v7.13</span></h1>
       <p class="sub">公屏自动刷爆灯 · 挂边上就行</p>
     </div>
     <div class="maker">李太阳 ☀ 出品</div>
   </header>
 
   <div class="oneliner">
-    内置到开播助手旁边，<b>不影响你打字</b>，鼠标键盘还是你的。设好间隔点开始，从开局刷到收工，你自己该聊什么聊什么。
+    走接口直发，<b>不点你的客户端、不抢输入框、不占光标</b>。设好间隔点开始，从开局刷到收工，你自己该聊什么聊什么。
   </div>
 
   <figure>
@@ -33,38 +33,44 @@
   <div class="section">
     <h2>怎么用</h2>
     <ol class="steps">
-      <li>打开软件，右上角 <b>⚙ 设置</b> 里输卡密激活，激活后自动绑这台电脑。</li>
+      <li>打开软件，第一次会让你粘贴卡密。卡密<b>自动绑定这台电脑</b>，不用发机器码给卖家。</li>
+      <li>换了新电脑：在激活窗点 <b>「换到这台电脑（扣 3 天）」</b> 自助换绑，不用找卖家。</li>
       <li><b>间隔</b>填几秒一条。默认 5 秒，太快容易被平台限频，<b>建议 5~10 秒</b>。</li>
       <li><b>表情</b>下拉里选要刷的，一般就是「爆灯」。</li>
       <li>点 <b>▶ 开始</b>。没开播它会自己等着，你开播了它就自动开始发。</li>
-      <li>点右上角<b>最小化</b>，会缩成一条贴在助手旁边的小条，<b>双击</b>就能展开。</li>
+      <li>点右上角 <b>—</b> 最小化进托盘，双击托盘图标回到界面。</li>
     </ol>
   </div>
 
   <div class="section">
     <h2>几个你会用到的</h2>
     <ul class="tips">
-      <li>顶部 <b>已发 N / 失败 N</b> 是实时数字，失败多了就是被限频了。</li>
+      <li>顶部 <b>已发 N · 失败 N</b> 是实时数字，失败多了就是被限频了。</li>
       <li>失败变多 → 把<b>间隔调大一点</b>，别硬刚。</li>
-      <li>勾上 <b>置顶</b>，窗口会一直压在最前面，不会被助手盖住。</li>
-      <li>下面那块是运行日志，出了什么事这里都写着。</li>
-      <li>卡密是爆灯专用的，作业助手和欢迎助手的卡<b>不能通用</b>。</li>
+      <li>点 <b>置顶</b>，窗口会一直压在最前面，不会被开播助手盖住。</li>
+      <li>下面 <b>运行日志</b> 写清每个动作。滚轮往上翻能看历史，翻上去会自动停住不跳到底；点 <b>清空</b> 清屏。</li>
+      <li>底部一行 <b>卡密剩余 N 天 · 到期 日期</b>，剩 3 天以内会变红提醒你续费。</li>
+      <li>卡密是爆灯专用的，<b>作业助手和欢迎助手的卡不能通用</b>。</li>
     </ul>
   </div>
 
   <div class="must">
     <div class="box good">
+      <div class="t"><span class="dot"></span>不碰你的客户端</div>
+      <p>全程走平台接口发送，<b>不需要开调试口、不会重启开播助手、不模拟点界面</b>。你在同一个桌面上直播、打字，互不影响。</p>
+    </div>
+    <div class="box good">
       <div class="t"><span class="dot"></span>三个软件可以同时开</div>
       <p>作业助手、自动爆灯、欢迎助手 <b>互不冲突，可以一起运行</b>。三个同时挂着也没问题，各干各的。</p>
     </div>
     <div class="box warn">
-      <div class="t"><span class="dot"></span>首次启动会重启你的开播助手</div>
-      <p>点「开始」时如果检测不到调试口，软件会自动关掉开播助手、带调试口重新打开。<b>这期间不要手动去点开播助手</b>，等它自己起来。</p>
-      <p>重启会断开当前直播，<em>开播要重新点一次</em>。</p>
+      <div class="t"><span class="dot"></span>关窗口会问你要托盘还是退出</div>
+      <p>点右上角 <b>✕</b> 会弹一个小窗让你选：<b>最小化到托盘</b> 还是 <b>直接退出</b>。勾上「记住选择」以后就不问了。</p>
+      <p>软件自动更新的时候不会弹这个窗，<em>更新完会自己启动</em>。</p>
     </div>
     <div class="box warn">
-      <div class="t"><span class="dot"></span>首次启动慢是正常的</div>
-      <p>第一次要连调试口、初始化组件，等 <b>10~30 秒</b>都属于正常。别以为卡死了去反复点，第二次以后就快了。</p>
+      <div class="t"><span class="dot"></span>一卡一机</div>
+      <p>一张卡绑一台电脑。<b>换机自助换绑，每次扣 3 天</b>，不限次数。天数不够扣的话就先续费。</p>
     </div>
   </div>
 
