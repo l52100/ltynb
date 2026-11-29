@@ -60,6 +60,11 @@
   .icon.lamp{ background:linear-gradient(140deg,#23a55e,#167c42); }
   .icon.welcome{ background:linear-gradient(140deg,#e0559b,#a8317a); }
 
+  .appicon{
+    width:52px; height:52px; border-radius:13px; flex:none;
+    display:block; object-fit:cover;
+  }
+
   .name{ font-size:19px; font-weight:700; }
   .pro{ background:linear-gradient(20deg,#ffb83d,#ff6a00); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800; }
   .ver{ font-size:12px; color:var(--mute); margin-top:4px; }
@@ -150,7 +155,7 @@
 
     <section class="app off">
       <div class="head">
-        <div class="icon homework">作</div>
+        <img class="appicon" src="icon-homework.png" alt="AI作业助理 Pro">
         <div>
           <div class="name">AI作业助理<b class="pro">Pro</b></div>
           <div class="ver">当前版本 <b>v1.57</b> · Win 10/11</div>
@@ -179,7 +184,7 @@
 
     <section class="app">
       <div class="head">
-        <div class="icon lamp">灯</div>
+        <img class="appicon" src="icon-baodeng.png" alt="智能爆灯Pro">
         <div>
           <div class="name">智能爆灯<b class="pro">Pro</b></div>
           <div class="ver">当前版本 <b>v7.14</b> · Win 10/11</div>
@@ -208,7 +213,7 @@
 
     <section class="app">
       <div class="head">
-        <div class="icon welcome">迎</div>
+        <img class="appicon" src="icon-welcome.png" alt="欢迎助手">
         <div>
           <div class="name">欢迎助手</div>
           <div class="ver">当前版本 <b>v3.9</b> · Win 10/11</div>
