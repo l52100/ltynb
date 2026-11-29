@@ -67,11 +67,6 @@
   .desc{ color:var(--sub); font-size:13.5px; line-height:1.85; flex:1; margin-bottom:20px; }
   .desc em{ font-style:normal; color:#b9b9c8; }
 
-  .shot{
-    width:100%; border-radius:12px; border:1px solid var(--line);
-    margin-bottom:16px; display:block; background:#0f1117;
-  }
-
   .dl{
     display:flex; align-items:center; justify-content:center; gap:8px;
     background:var(--green); color:#fff; text-decoration:none;
@@ -152,7 +147,7 @@
         <div class="icon homework">作</div>
         <div>
           <div class="name">AI作业助手</div>
-          <div class="ver">当前版本 <b>v1.57</b> · Win 10/11</div>
+          <div class="ver"><b class="warn">重大版本更新中</b> · 暂停下载</div>
         </div>
       </div>
       <p class="desc">
@@ -164,13 +159,13 @@
         <span class="tag">黑名单</span>
         <span class="tag">台账记录</span>
       </div>
-      <a class="dl" href="https://aihw2026.oss-cn-hangzhou.aliyuncs.com/AIHomeworkPro_v1.57_Setup.exe" download="AIHomeworkPro_v1.57_Setup.exe">
-        下载 安装包 <small>751 KB</small>
-      </a>
+      <!-- 2026-11-25 临时下架：重大版本更新，恢复时把下面 div 换回 <a class="dl" href="..."> 并同步 .ver -->
+      <div class="dl off"><span>重大版本更新中 · 暂停下载</span><small>后续开放</small></div>
+      <p class="note">这一轮是<b>重大版本更新</b>，下载先关掉。<br>新版做完在本页和群里通知开放。</p>
       <a class="guide" href="guide-homework.html">使用说明
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
       </a>
-      <div class="cnt">已下载 <b id="c-homework">—</b> 次</div>
+      <div class="cnt">更新完成后恢复下载</div>
     </section>
 
     <section class="app">
@@ -178,20 +173,19 @@
         <div class="icon lamp">灯</div>
         <div>
           <div class="name">自动爆灯</div>
-          <div class="ver">当前版本 <b>v7.13</b> · Win 10/11</div>
+          <div class="ver">当前版本 <b>v7.14</b> · Win 10/11</div>
         </div>
       </div>
-      <img class="shot" src="ui-baodeng.png" alt="自动爆灯界面">
       <p class="desc">
-        往当前语音厅公屏自动发爆灯表情。走接口直发，<em>不点客户端、不抢输入框、不占光标</em>；可调间隔，没开播自动等着，<b>最小化进托盘常驻</b>。
+        往当前语音厅公屏自动发爆灯表情。纯接口直发，可以自己设间隔；最小化后是一条贴在开播助手旁边的小条，双击展开。
       </p>
       <div class="tags">
         <span class="tag">纯接口</span>
         <span class="tag">可调间隔</span>
-        <span class="tag">托盘常驻</span>
-        <span class="tag">不抢键鼠</span>
+        <span class="tag">迷你悬浮条</span>
+        <span class="tag">自动开调试口</span>
       </div>
-      <a class="dl" href="https://aihw2026.oss-cn-hangzhou.aliyuncs.com/AutoBaoDeng_v7.13_Setup.exe" download="AutoBaoDeng_v7.13_Setup.exe">
+      <a class="dl" href="https://aihw2026.oss-cn-hangzhou.aliyuncs.com/AutoBaoDeng_v7.14_Setup.exe" download="AutoBaoDeng_v7.14_Setup.exe">
         下载 安装包 <small>162 KB</small>
       </a>
       <a class="guide" href="guide-baodeng.html">使用说明
@@ -234,7 +228,7 @@
       <li>三个软件都<b>必须配合开播助手客户端（KaiBo PC Assistant）使用</b>，客户端要装好并登录自己的账号。</li>
       <li>第一次打开要<b>输入卡密</b>激活，卡密找发给你的人要。激活后自动绑定这台电脑。</li>
       <li>装好后桌面上会有图标。软件支持在线更新，新版本在「设置」里点「检查更新」就能升级。</li>
-      <li>如果<b>欢迎助手</b>提示调试口不通，弹窗点「是」它会自己处理；也可以手动跑安装目录里的「开调试口.cmd」。<b>自动爆灯不需要调试口</b>，走接口直发。</li>
+      <li>如果提示<b>调试口 9222 不通</b>，欢迎助手是弹窗点「是」自动处理，自动爆灯点「开始」会自己处理；也可以手动跑安装目录里的「开调试口.cmd」。</li>
       <li>如果安装或运行被安全软件拦住，选择<b>允许</b>或加白名单即可，软件只访问本地客户端和平台接口。</li>
     </ul>
   </div>
