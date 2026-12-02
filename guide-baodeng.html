@@ -1,89 +1,339 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<script>if(location.protocol==="http:"){location.replace("https://"+location.host+location.pathname+location.search+location.hash);}</script>
-<title>智能爆灯Pro 使用说明</title>
-<link rel="stylesheet" href="guide.css?v=2">
-<style>:root{ --accent:#7c5cff; --accent2:#2ee6b0; }
-  .pro{ background:linear-gradient(20deg,#ffb83d,#ff6a00); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800; }</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能爆灯 Pro · 图文攻略</title>
+<style>
+:root{
+  --bg:#0A0C12; --card:#15181F; --card2:#1A1E28; --line:#232936;
+  --txt:#F2F4FA; --txt2:#CFD6E4; --muted:#9DA7B9; --dim:#747E91;
+  --purple:#7C5CFF; --blue:#5B8CFF; --teal:#2EE6B0; --amber:#F5A524; --red:#F2555A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:"Microsoft YaHei UI","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+
+/* 顶部 */
+header{
+  padding:70px 0 50px;text-align:center;position:relative;overflow:hidden;
+}
+header::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 240px at 50% 0%,rgba(124,92,255,.22),transparent 70%);
+  pointer-events:none;
+}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px}
+.logo{
+  width:56px;height:56px;border-radius:15px;
+  background:linear-gradient(135deg,#7C5CFF,#2EE6B0);
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  box-shadow:0 8px 30px rgba(124,92,255,.35);
+}
+h1{font-size:34px;font-weight:800;letter-spacing:-.5px}
+h1 .pro{color:var(--amber);font-size:24px;margin-left:6px;vertical-align:3px}
+.sub{color:var(--muted);font-size:15px;margin-bottom:26px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:13px 34px;border-radius:12px;text-decoration:none;
+  font-weight:700;font-size:15px;transition:.2s;
+}
+.btn-main{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.35)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,92,255,.5)}
+.btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--purple)}
+
+/* 目录 */
+.toc{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;
+  margin:0 0 56px;
+}
+.toc a{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;text-decoration:none;color:var(--txt2);font-size:14px;transition:.2s;
+}
+.toc a:hover{border-color:var(--purple);color:#fff;transform:translateY(-2px)}
+.toc a span{color:var(--purple);font-weight:800;margin-right:8px}
+
+/* 章节 */
+section{margin-bottom:64px;scroll-margin-top:24px}
+h2{
+  font-size:23px;font-weight:800;margin-bottom:8px;
+  display:flex;align-items:center;gap:12px;
+}
+h2::before{
+  content:"";width:5px;height:22px;border-radius:3px;
+  background:linear-gradient(180deg,var(--purple),var(--teal));
+}
+.h2sub{color:var(--dim);font-size:14px;margin:0 0 24px 17px}
+
+/* 步骤 */
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:24px 26px;margin-bottom:18px;
+}
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.num{
+  width:30px;height:30px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;color:#fff;
+}
+.step h3{font-size:17px;font-weight:700}
+.step p{color:var(--txt2);font-size:14.5px;margin-bottom:10px}
+.step p:last-child{margin-bottom:0}
+.tip{
+  background:rgba(124,92,255,.09);border-left:3px solid var(--purple);
+  padding:10px 14px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--txt2);margin-top:12px;
+}
+.tip.warn{background:rgba(245,165,36,.09);border-left-color:var(--amber)}
+.tip.safe{background:rgba(46,230,176,.08);border-left-color:var(--teal)}
+kbd{
+  background:var(--card2);border:1px solid var(--line);border-radius:5px;
+  padding:1px 7px;font-size:12.5px;color:var(--teal);font-family:Consolas,monospace;
+}
+b{color:#fff;font-weight:700}
+.hl{color:var(--teal);font-weight:700}
+.hl-a{color:var(--amber);font-weight:700}
+
+/* 截图 */
+figure{margin:20px 0 0}
+figure img{
+  width:100%;border-radius:12px;display:block;
+  border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.45);
+}
+figcaption{color:var(--dim);font-size:12.5px;text-align:center;margin-top:10px}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px;background:rgba(255,255,255,.02)}
+td{color:var(--txt2)}
+td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+
+/* FAQ */
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:14px}
+.faq h4{font-size:15px;margin-bottom:8px;color:#fff}
+.faq p{color:var(--txt2);font-size:14px}
+
+footer{
+  text-align:center;color:var(--dim);font-size:13px;
+  padding-top:36px;border-top:1px solid var(--line);
+}
+footer a{color:var(--purple);text-decoration:none}
+@media(max-width:640px){
+  h1{font-size:26px} .wrap{padding:0 16px 60px}
+  .step{padding:20px 18px} header{padding:50px 0 36px}
+}
+</style>
 </head>
 <body>
-<div class="sheet">
-
-  <div class="topnav"><a href="download.html">← 返回下载页</a></div>
-
-  <header>
-    <img class="appicon" src="icon-baodeng.png?v=2" alt="智能爆灯 Pro">
-    <div>
-      <h1>智能爆灯<b class="pro">Pro</b> <span>v7.22</span></h1>
-      <p class="sub">公屏自动刷爆灯 · 挂边上就行</p>
-    </div>
-    <div class="maker">李太阳 ☀ 出品</div>
-  </header>
-
-  <div class="oneliner">
-    走接口直发，<b>不点你的客户端、不抢输入框、不占光标</b>。设好间隔点开始，从开局刷到收工，你自己该聊什么聊什么。<br>
-    <b>最小化就缩进托盘</b>，双击托盘图标随时回到界面。
+<header>
+  <div class="logo-row">
+    <div class="logo">⚡</div>
+    <h1>智能爆灯<span class="pro">Pro</span></h1>
   </div>
+  <div class="sub">公屏自动刷爆灯 · 纯接口直发 · 一卡一机</div>
+  <div class="btns">
+    <a class="btn btn-main" href="#install">看攻略 ↓</a>
+    <a class="btn btn-ghost" href="download.html">回官网</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="toc">
+  <a href="#install"><span>1</span>安装软件</a>
+  <a href="#activate"><span>2</span>卡密激活</a>
+  <a href="#hall"><span>3</span>先开播再刷灯</a>
+  <a href="#setting"><span>4</span>间隔和表情</a>
+  <a href="#start"><span>5</span>开始 / 停止</a>
+  <a href="#numbers"><span>6</span>看懂已发和失败</a>
+  <a href="#window"><span>7</span>置顶 / 托盘 / 更新</a>
+  <a href="#faq"><span>8</span>常见问题</a>
+</div>
+
+<!-- 1 安装 -->
+<section id="install">
+  <h2>一、安装软件</h2>
+  <p class="h2sub">双击安装包，点一下「立即安装」就完事</p>
+
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>双击打开安装包</h3></div>
+    <p>拿到的是 <kbd>自动爆灯_v7.22_安装包.exe</kbd>，双击它。</p>
+    <p>默认会装到 <b>D:\智能爆灯Pro</b>（没有 D 盘会自动找 E/F 盘）。想换位置点右侧<b>「浏览」</b>。</p>
+    <div class="tip">装完桌面会有「智能爆灯Pro」快捷方式，可以在「设置 → 应用」里正常卸载。</div>
+    <figure>
+      <img src="images/bd-00_setup.png" alt="安装界面">
+      <figcaption>安装界面：确认位置后点「立即安装」</figcaption>
+    </figure>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>等它自己装完</h3></div>
+    <p>大概 5–10 秒，装完会问你要不要马上运行，点「是」就直接打开。</p>
+  </div>
+</section>
+
+<!-- 2 卡密 -->
+<section id="activate">
+  <h2>二、卡密激活</h2>
+  <p class="h2sub">一张卡绑一台电脑，换电脑可以自助换，会扣 3 天</p>
+
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>第一次打开会要卡密</h3></div>
+    <p>把卖家给你的卡密粘进去点<b>激活</b>。激活后<b>这台电脑就记住了</b>，以后不用再输。</p>
+    <div class="tip warn">一张卡只能绑一台机器。换电脑时在激活窗点<b>「换到这台电脑」</b>，会自动扣 <b>3 天</b>，次数不限。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>底部一直能看到剩余天数</h3></div>
+    <p>界面最下面一行写着「<b>卡密剩余 N 天 · 到期 日期</b>」，剩 3 天以内会变<span style="color:#F2555A">红色</span>提醒你该续了。</p>
+  </div>
+</section>
+
+<!-- 3 开播 -->
+<section id="hall">
+  <h2>三、先开播，再刷灯</h2>
+  <p class="h2sub">它不记厅，发的是你「当前正在开播的那个厅」的公屏</p>
+
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>顺序：开播 → 点开始</h3></div>
+    <p>先在 PP 里正常开播，然后回到爆灯点「开始」。它就把表情刷到你现在这个厅的公屏上。</p>
+    <div class="tip">没开播也没关系，<b>它会自动等着</b>——你什么时候开播，它什么时候开始发。日志里会写「没开播会自动等着」。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>换厅不用重设</h3></div>
+    <p>下播换到另一个厅，只要还是这个账号在开播，它自己就跟过去了，不用改任何设置。</p>
+  </div>
+</section>
+
+<!-- 4 设置 -->
+<section id="setting">
+  <h2>四、间隔和表情</h2>
+  <p class="h2sub">间隔决定快慢，也决定会不会被限频</p>
 
   <figure>
-    <img src="ui-baodeng.png?v=2" alt="智能爆灯Pro主界面">
-    <figcaption>主界面：设间隔、选表情，一个开始一个停止</figcaption>
+    <img src="images/bd-01_home.png" alt="智能爆灯 Pro 主界面">
+    <figcaption>主界面：中间一排就是间隔、表情、置顶</figcaption>
   </figure>
 
-  <div class="section">
-    <h2>怎么用</h2>
-    <ol class="steps">
-      <li>打开软件，第一次会让你粘贴卡密。卡密<b>自动绑定这台电脑</b>，不用发机器码给卖家。</li>
-      <li>换了新电脑：在激活窗点 <b>「换到这台电脑（扣 3 天）」</b> 自助换绑，不用找卖家。</li>
-      <li><b>间隔</b>填几秒一条。默认 5 秒，太快容易被平台限频，<b>建议 5~10 秒</b>。</li>
-      <li><b>表情</b>下拉里选要刷的，一般就是「爆灯」。</li>
-      <li>点 <b>▶ 开始</b>。没开播它会自己等着，你开播了它就自动开始发。</li>
-      <li>点右上角 <b>—</b> 最小化进托盘，双击托盘图标回到界面。</li>
-    </ol>
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>间隔（秒）</h3></div>
+    <p>点 <kbd>−</kbd> <kbd>+</kbd> 调，默认 <b>5 秒</b>。</p>
+    <p><b>建议 5–10 秒。</b>想刷得密一点别低于 5 秒——太快平台会当你刷屏，直接限频，失败数会一路涨。</p>
+    <div class="tip warn">失败数一直往上涨，就是间隔太小了。调到 8–10 秒，等一会儿再开始。</div>
   </div>
 
-  <div class="section">
-    <h2>几个你会用到的</h2>
-    <ul class="tips">
-      <li>顶部 <b>已发 N · 失败 N</b> 是实时数字，失败多了就是被限频了。</li>
-      <li>失败变多 → 把<b>间隔调大一点</b>，别硬刚。</li>
-      <li>点 <b>置顶</b>，窗口会一直压在最前面，不会被开播助手盖住。</li>
-      <li>下面 <b>运行日志</b> 写清每个动作。滚轮往上翻能看历史，翻上去会自动停住不跳到底；点 <b>清空</b> 清屏。</li>
-      <li>底部一行 <b>卡密剩余 N 天 · 到期 日期</b>，剩 3 天以内会变红提醒你续费。</li>
-      <li>卡密是爆灯专用的，<b>作业助理和接待管家的卡不能通用</b>。</li>
-    </ul>
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>表情</h3></div>
+    <p>下拉里选要刷的表情，一般就用 <b>「爆灯」</b>。</p>
   </div>
 
-  <div class="must">
-    <div class="box good">
-      <div class="t"><span class="dot"></span>不碰你的客户端</div>
-      <p>全程走平台接口发送，<b>不需要开调试口、不会重启开播助手、不模拟点界面</b>。你在同一个桌面上直播、打字，互不影响。</p>
-    </div>
-    <div class="box good">
-      <div class="t"><span class="dot"></span>三个软件可以同时开</div>
-      <p>作业助理、智能爆灯Pro、接待管家 <b>互不冲突，可以一起运行</b>。三个同时挂着也没问题，各干各的。</p>
-    </div>
-    <div class="box warn">
-      <div class="t"><span class="dot"></span>最小化进托盘，点 ✕ 会问你要不要退出</div>
-      <p>点右上角 <b>—</b>：直接缩进右下角托盘，软件继续在后台刷，<b>双击托盘图标</b>随时回到界面。</p>
-      <p>点右上角 <b>✕</b>：弹一个小窗让你选 <b>最小化到托盘</b> 还是 <b>直接退出</b>。勾上「记住选择」以后就不问了。</p>
-      <p>软件自动更新的时候不弹这个窗，<em>更新完会自己启动</em>。</p>
-    </div>
-    <div class="box warn">
-      <div class="t"><span class="dot"></span>一卡一机</div>
-      <p>一张卡绑一台电脑。<b>换机自助换绑，每次扣 3 天</b>，不限次数。天数不够扣的话就先续费。</p>
-    </div>
+  <div class="step">
+    <div class="step-head"><div class="num">3</div><h3>置顶</h3></div>
+    <p>勾上「置顶」，窗口会一直压在最前面，不会被开播助手盖住。</p>
+  </div>
+</section>
+
+<!-- 5 开始 -->
+<section id="start">
+  <h2>五、开始 / 停止</h2>
+  <p class="h2sub">一个开始一个停止，中间的圆点是状态</p>
+
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>点「开始」</h3></div>
+    <p>左上角状态从 <b>未运行</b> 变成 <b>运行中</b>，然后就开始按你设的间隔刷。</p>
+    <p>要停随时点「停止」，<b>不影响卡密天数</b>，也不影响你开播。</p>
   </div>
 
-  <div class="legal">
-    <b>免责声明</b>：本软件仅供个人娱乐、学习交流使用，<b>禁止任何商业用途、禁止转卖倒卖</b>。<br>
-    使用前请自行了解并遵守所在平台规则，因使用本软件产生的任何后果由使用者自行承担。<br>
-    李太阳 ☀ · 语音厅工具站<br>
-    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#8f90a2;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)">湘ICP备2026059225号</a>
-    </div>
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>它不会抢你的操作</h3></div>
+    <p>整套是<b>接口直发</b>：不点你的客户端、不抢输入框、不占光标。你该聊什么聊什么，打字、连麦都不受影响。</p>
+  </div>
+</section>
+
+<!-- 6 数字 -->
+<section id="numbers">
+  <h2>六、看懂「已发」和「失败」</h2>
+  <p class="h2sub">这两个数字比日志更能说明问题</p>
+
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>已发 N · 失败 N</h3></div>
+    <p>右上角两个数字是实时的。<b>失败数多，就是被限频了。</b></p>
+    <p>处理办法只有一个：<b>把间隔调大，再重新开始。</b>别硬刷，越刷限得越久。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>运行日志</h3></div>
+    <p>下面那块写清每一步在干什么。鼠标滚轮往上翻能看历史，翻上去会<b>自动停住不跳到底</b>，方便你回头查。</p>
+    <p>点「清空」清屏。</p>
+  </div>
+</section>
+
+<!-- 7 窗口 -->
+<section id="window">
+  <h2>七、置顶 / 托盘 / 更新</h2>
+  <p class="h2sub">挂一整天也不会碍事</p>
+
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>最小化进托盘</h3></div>
+    <p>点标题栏的 <kbd>—</kbd> 就缩进右下角托盘，<b>不看界面也在刷</b>。双击托盘图标随时回来。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>点 ✕ 才是真退出</h3></div>
+    <p>点右上角 <kbd>✕</kbd> 会问你「留在托盘还是退出」，勾「记住选择」以后就不问了。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">3</div><h3>在线更新</h3></div>
+    <p>开着它会自己检查版本，有新版本点一下就自动升级，<b>不用重新下载安装包</b>。</p>
+  </div>
+</section>
+
+<!-- 8 FAQ -->
+<section id="faq">
+  <h2>八、常见问题</h2>
+  <p class="h2sub">遇到问题先看这几条</p>
+
+  <div class="step">
+    <div class="step-head"><div class="num">?</div><h3>点了开始，公屏没反应</h3></div>
+    <p>先确认<b>你已经开播了</b>。没开播它只会等着，日志里会写「没开播会自动等着」。开播后几秒内就会开始发。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">?</div><h3>失败数一直涨</h3></div>
+    <p>被限频了。点停止 → 间隔调到 <b>8–10 秒</b> → 等十几分钟再开始。别连续硬刷。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">?</div><h3>要开 PP 客户端吗</h3></div>
+    <p><b>不用。</b>爆灯走接口直发，你电脑上开不开客户端都不影响。手机端在开播就够了。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">?</div><h3>三个软件能一起开吗</h3></div>
+    <p><b>能。</b>作业助理 Pro、智能爆灯 Pro、接待管家互不冲突，同时挂着各干各的。</p>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">?</div><h3>卡密快到期了</h3></div>
+    <p>底部剩余 3 天以内会变红。找卖你软件的续费，续完在激活窗重新粘一次就行，<b>不用换电脑、不扣天数</b>。</p>
+  </div>
+</section>
 
 </div>
+
+<footer>
+  <p>智能爆灯 Pro · <a href="download.html">ltynb.xyz</a></p>
+  <p style="margin-top:6px">遇到搞不定的先看日志里的报错，再到官网反馈</p>
+</footer>
+
 </body>
 </html>
