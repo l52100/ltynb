@@ -129,7 +129,15 @@ footer a{color:var(--purple);text-decoration:none}
   h1{font-size:26px} .wrap{padding:0 16px 60px}
   .step{padding:20px 18px} header{padding:50px 0 36px}
 }
-</style>
+/* 回到顶部 */
+.totop{position:fixed;right:22px;bottom:26px;z-index:30;display:inline-flex;align-items:center;gap:7px;
+  padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;text-decoration:none;
+  background:linear-gradient(135deg,var(--purple),var(--blue));border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 10px 26px rgba(124,92,255,.4);opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .22s,visibility .22s,transform .22s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{filter:brightness(1.08)}
+@media(max-width:720px){.totop{right:14px;bottom:16px;padding:9px 14px;font-size:12.5px}}</style>
 </head>
 <body>
 
@@ -401,5 +409,13 @@ footer a{color:var(--purple);text-decoration:none}
 </footer>
 
 </div>
-</body>
+<a href="#" class="totop" id="totop">↑ 回到顶部</a>
+<script>
+(function(){
+  var b=document.getElementById('totop'); if(!b) return;
+  function t(){ if(window.scrollY>420) b.classList.add('show'); else b.classList.remove('show'); }
+  t(); window.addEventListener('scroll',t,{passive:true});
+  b.addEventListener('click',function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+})();
+</script></body>
 </html>
