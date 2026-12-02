@@ -114,6 +114,14 @@ footer a{color:var(--dim)}
     卡密一卡一机，不支持退款（软件有试用说明，买前可先看使用说明）。
   </div>
 
+  <div class="panel" id="findPanel" style="margin-top:8px">
+    <h3>已经买过？在这里找回卡密</h3>
+    <div class="note" style="margin-top:6px">输入当时的<b>订单号</b>（形如 <code>261202181306bbce</code>），点查询；忘了订单号就扫码加下面的客服，把付款截图发过来。</div>
+    <div class="field" style="margin-top:10px"><input id="qoid" placeholder="订单号" maxlength="32"></div>
+    <button class="buy" id="qbtn" style="max-width:220px">查询我的卡密</button>
+    <div class="waiting" id="qmsg"></div>
+  </div>
+
   <div class="svc">
     <div class="svc-qrs">
       <div class="svc-qr"><img src="/shop/pay/service-sq.jpg?v=1" alt="微信二维码"></div>
@@ -217,6 +225,14 @@ footer a{color:var(--dim)}
     var self = this; setTimeout(function () { self.textContent = '复制卡密'; }, 1800);
   };
 
+  // 自助查单：输入订单号直接跳 /buy.html?order=xxx
+  $('qbtn').onclick = function () {
+    var v = ($('qoid').value || '').trim();
+    if (!v) { $('qmsg').textContent = '先填订单号'; return; }
+    location.href = '/buy.html?order=' + encodeURIComponent(v);
+  };
+  $('qoid').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('qbtn').click(); });
+
   fetch('/shop/packages', { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (d) { state.pk = d.packages; renderProducts(); renderPackages(); })
@@ -255,7 +271,12 @@ footer a{color:var(--dim)}
     fetch('/shop/order/' + backOrder, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d.id) return;
+        if (!d.id) {
+          $('ptitle').textContent = '没找到这个订单';
+          $('panel').className = 'panel on';
+          $('waiting').textContent = '订单号可能输错了。可以核对一下，或加下面客服把付款截图发过来。';
+          return;
+        }
         $('oid').textContent = d.id;
         $('amount').textContent = d.price;
         $('days').textContent = d.days;
