@@ -120,6 +120,17 @@
   footer{ text-align:center; color:var(--mute); font-size:12px; margin-top:34px; line-height:1.9; }
   footer a{ color:var(--mute); }
 
+  /* 回首页 */
+  .home{
+    position:fixed; top:14px; left:14px; z-index:20;
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 14px; border-radius:999px; text-decoration:none;
+    font-size:12.5px; font-weight:600; color:var(--sub);
+    background:rgba(31,31,42,.88); border:1px solid var(--line);
+    transition:.16s;
+  }
+  .home:hover{ color:#fff; border-color:var(--green); background:rgba(37,37,51,.96); }
+
   @media (max-width:720px){
     body{ padding:36px 16px 28px; }
     h1{ font-size:26px; }
@@ -128,6 +139,7 @@
 </style>
 </head>
 <body>
+<a class="home" href="index.html">← 回首页</a>
 <div class="wrap">
 
   <header>
