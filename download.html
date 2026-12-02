@@ -171,7 +171,7 @@
         <span class="tag">一键火花</span>
         <span class="tag">白名单</span>
       </div>
-      <a class="dl" href="https://aihw2026.oss-cn-hangzhou.aliyuncs.com/AIHomeworkPro_v1.88_Setup.exe" download="AIHomeworkPro_v1.88_Setup.exe">
+      <a class="dl" href="/dl/homework" download="AIHomeworkPro_v1.88_Setup.exe">
         下载 安装包 <small>776.5 KB</small>
       </a>
       <a class="guide" href="guide-homework.html">使用说明
@@ -200,7 +200,7 @@
         <span class="tag">不抢键鼠</span>
         <span class="tag">一卡一机</span>
       </div>
-      <a class="dl" href="https://aihw2026.oss-cn-hangzhou.aliyuncs.com/AutoBaoDeng_v7.28_Setup.exe" download="AutoBaoDeng_v7.28_Setup.exe">
+      <a class="dl" href="/dl/baodeng" download="AutoBaoDeng_v7.28_Setup.exe">
         下载 安装包 <small>170 KB</small>
       </a>
       <a class="guide" href="guide-baodeng.html">使用说明
@@ -229,7 +229,7 @@
         <span class="tag">不占前台</span>
         <span class="tag">一卡一机</span>
       </div>
-      <a class="dl" href="https://aihw2026.oss-cn-hangzhou.aliyuncs.com/WelcomeBot_v5.9_Setup.exe" download="WelcomeBot_v5.9_Setup.exe">
+      <a class="dl" href="/dl/welcome" download="WelcomeBot_v5.9_Setup.exe">
         下载 安装包 <small>159 KB</small>
       </a>
       <a class="guide" href="guide-welcome.html">使用说明
@@ -261,39 +261,25 @@
 
 <script>
 (function () {
-// 初始基数（都在 100 以内），真实计数从这上面往上加
-var BASE = { homework: 73, baodeng: 46, welcome: 88 };
+// 真实下载次数：点「下载安装包」时服务器 +1，刷新页面不会变。
+// 数字来自 /dl/counts.json（nginx 反代到本机 dlcnt 服务）。
+var LAST = { homework: 158, baodeng: 122, welcome: 88 };   // 读不到时先显示上一次的值
 
-function paint(k, extra) {
+function paint(k, n) {
   var el = document.getElementById('c-' + k);
-  if (el) el.textContent = (BASE[k] + extra).toLocaleString('en-US');
+  if (el) el.textContent = n.toLocaleString('en-US');
 }
 
-function readHit(k) {
-  var f = document.createElement('iframe');
-  f.style.cssText = 'position:fixed;left:-20px;top:-20px;width:2px;height:2px;opacity:0;border:0;pointer-events:none';
-  f.src = 'hit-' + k + '.html';
-  f.onload = function () {
-    var tries = 0;
-    var t = setInterval(function () {
-      var v = 0;
-      try {
-        var d = f.contentDocument || f.contentWindow.document;
-        var el = d.getElementById('busuanzi_value_page_pv');
-        if (el) v = parseInt(String(el.textContent).replace(/\D/g, ''), 10) || 0;
-      } catch (e) {}
-      if (v > 0) { clearInterval(t); paint(k, v); }
-      if (++tries > 40) clearInterval(t);
-    }, 250);
-    setTimeout(function () { try { f.parentNode.removeChild(f); } catch (e) {} }, 14000);
-  };
-  document.body.appendChild(f);
-}
+Object.keys(LAST).forEach(function (k) { paint(k, LAST[k]); });
 
-// 先把数字亮出来：不管统计脚本回不回得来，都不许停在「—」
-['homework', 'baodeng', 'welcome'].forEach(function (k) { paint(k, 0); });
-
-['homework', 'baodeng', 'welcome'].forEach(readHit);
+fetch('/dl/counts.json', { cache: 'no-store' })
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    Object.keys(LAST).forEach(function (k) {
+      if (typeof d[k] === 'number') paint(k, d[k]);
+    });
+  })
+  .catch(function () {});
 })();
 </script>
 </body>
