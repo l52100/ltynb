@@ -113,6 +113,20 @@
     background:var(--card); border:1px solid var(--line); border-radius:14px;
     padding:22px 26px; color:var(--sub); font-size:13px; line-height:2;
   }
+
+  /* 常用链接 */
+  .divider{ display:flex; align-items:center; gap:14px; margin:36px 0 16px; color:var(--mute); font-size:12px; }
+  .divider::before,.divider::after{ content:""; height:1px; background:var(--line); flex:1 1 auto; }
+  .divider span{ letter-spacing:.18em; font-weight:700; white-space:nowrap; }
+  .links{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:34px; }
+  .lnk{
+    display:block; text-decoration:none; background:var(--card);
+    border:1px solid var(--line); border-radius:12px; padding:13px 16px;
+    transition:border-color .16s ease, transform .16s ease, background .16s ease;
+  }
+  .lnk:hover{ border-color:var(--green); background:var(--card2); transform:translateY(-2px); }
+  .lnk-t{ font-size:14px; font-weight:700; color:var(--txt); margin-bottom:3px; }
+  .lnk-s{ font-size:11.5px; color:var(--mute); }
   .tips h2{ font-size:14px; color:var(--txt); margin-bottom:10px; font-weight:600; }
   .tips li{ margin-left:18px; }
   .tips b{ color:#b9b9c8; font-weight:600; }
@@ -135,6 +149,7 @@
     body{ padding:36px 16px 28px; }
     h1{ font-size:26px; }
     .grid{ grid-template-columns:1fr; }
+    .links{ grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -238,6 +253,22 @@
       <div class="cnt">已下载 <b id="c-welcome">—</b> 次</div>
     </section>
 
+  </div>
+
+  <div class="divider"><span>常用链接</span></div>
+  <div class="links">
+    <a class="lnk" href="https://wave.lzpscn1.com/ele-app/latestInstaller?appId=10919088" target="_blank" rel="noopener">
+      <div class="lnk-t">PC开播助手</div>
+      <div class="lnk-s">Windows 客户端 · 总是最新版</div>
+    </a>
+    <a class="lnk" href="https://apk.pparty.com/client/pplive-official/ppyuewan_pplive-official.apk" target="_blank" rel="noopener">
+      <div class="lnk-t">APP下载</div>
+      <div class="lnk-s">安卓 apk · 手机装 PP</div>
+    </a>
+    <a class="lnk" href="https://apps.apple.com/cn/app/pp-%E5%8E%9Fpp%E7%BA%A6%E7%8E%A9%E5%9C%A8%E7%BA%BF%E8%AF%AD%E9%9F%B3%E8%81%8A%E5%A4%A9%E5%B9%B3%E5%8F%B0/id1448015554" target="_blank" rel="noopener">
+      <div class="lnk-t">IOS下载</div>
+      <div class="lnk-s">App Store · 苹果手机</div>
+    </a>
   </div>
 
   <div class="tips">
