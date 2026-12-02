@@ -26,7 +26,10 @@
     padding:14px 18px 14px 14px; border-radius:16px;
     border:1px solid var(--line); background:var(--card);
   }
-  .kf img{ width:92px; height:92px; flex:none; display:block; border-radius:10px; background:#fff; padding:4px; }
+  .kf-qrs{ display:flex; gap:9px; flex:none; }
+  .kf-qrs figure{ margin:0; }
+  .kf-qrs figcaption{ text-align:center; font-size:11px; color:var(--sub); margin-top:4px; }
+  .kf img{ width:84px; height:84px; display:block; border-radius:10px; background:#fff; padding:4px; }
   .kf b{ display:block; font-size:14px; color:#fff; }
   .kf span{ display:block; font-size:12.5px; color:var(--sub); margin-top:5px; line-height:1.7; }
   @media (max-width:560px){
@@ -58,7 +61,10 @@
     padding:14px 18px 14px 14px; border-radius:16px;
     border:1px solid var(--line); background:var(--card);
   }
-  .kf img{ width:92px; height:92px; flex:none; display:block; border-radius:10px; background:#fff; padding:4px; }
+  .kf-qrs{ display:flex; gap:9px; flex:none; }
+  .kf-qrs figure{ margin:0; }
+  .kf-qrs figcaption{ text-align:center; font-size:11px; color:var(--sub); margin-top:4px; }
+  .kf img{ width:84px; height:84px; display:block; border-radius:10px; background:#fff; padding:4px; }
   .kf b{ display:block; font-size:14px; color:#fff; }
   .kf span{ display:block; font-size:12.5px; color:var(--sub); margin-top:5px; line-height:1.7; }
   @media (max-width:560px){
@@ -432,9 +438,12 @@
   </div>
 
   <div class="kf">
-    <img src="/shop/pay/service-sq.jpg?v=1" alt="售后微信二维码">
+    <div class="kf-qrs">
+      <figure><img src="/shop/pay/service-sq.jpg?v=1" alt="微信二维码"><figcaption>微信</figcaption></figure>
+      <figure><img src="/shop/pay/service-qq.jpg?v=1" alt="QQ二维码"><figcaption>QQ</figcaption></figure>
+    </div>
     <div>
-      <b>售后 / 客服微信</b>
+      <b>售后 / 客服（微信 · QQ）</b>
       <span>卡密没收到、要换绑、要续费、要开发票，扫码加我，把订单号或机器码发过来。</span>
     </div>
   </div>
