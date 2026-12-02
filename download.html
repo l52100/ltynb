@@ -121,20 +121,18 @@
   .links{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:30px; }
   .lnk{
     display:inline-flex; align-items:center; gap:10px;
-    padding:7px 20px 7px 7px; border-radius:999px;
+    padding:11px 22px; border-radius:999px;
     font-size:14px; font-weight:700; text-decoration:none;
     border:1px solid transparent;
     transition:transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
   }
-  .lnk .chip{ width:26px; height:26px; border-radius:8px; background:#fff; display:inline-flex; align-items:center; justify-content:center; flex:none; box-shadow:0 1px 3px rgba(0,0,0,.22); }
-  .lnk .chip img{ width:19px; height:19px; display:block; object-fit:contain; }
-  .lnk .chip svg{ width:18px; height:18px; display:block; }
+  .lnk svg{ width:18px; height:18px; flex:none; display:block; }
   .lnk.ios{ background:#0F1013; color:#fff; border-color:#2B2C34; box-shadow:0 6px 18px rgba(0,0,0,.35); }
   .lnk.ios:hover{ background:#191B21; border-color:#3D4049; transform:translateY(-2px); }
   .lnk.android{ background:#6FBE4A; color:#fff; box-shadow:0 6px 18px rgba(111,190,74,.28); }
   .lnk.android:hover{ background:#7ECB57; transform:translateY(-2px); }
-  .lnk.pc{ background:#0F6CBD; color:#fff; }
-  .lnk.pc:hover{ background:#1B83D6; transform:translateY(-2px); }
+  .lnk.pc{ background:#F2F4FA; color:#14161C; }
+  .lnk.pc:hover{ background:#fff; transform:translateY(-2px); box-shadow:0 6px 18px rgba(242,244,250,.18); }
 
   /* 分组 */
   .lgroup{ margin-bottom:6px; }
@@ -284,15 +282,15 @@
     <div class="lgroup-t">PP 平台 · 开播助手</div>
     <div class="links">
       <a class="lnk pc" href="https://wave.lzpscn1.com/ele-app/latestInstaller?appId=10919088" target="_blank" rel="noopener" title="Windows 客户端，总是最新版">
-        <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F25022" d="M2 3h9v9H2z"/><path fill="#7FBA00" d="M13 3h9v9h-9z"/><path fill="#00A4EF" d="M2 14h9v9H2z"/><path fill="#FFB900" d="M13 14h9v9h-9z"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l8.2-1.1v7.1H3zM12.3 4.4L21 3.2v8.4h-8.7zM3 12.4h8.2v7.1L3 18.4zM12.3 12.4H21V21l-8.7-1.2z"/></svg>
         <span>PC开播助手</span>
       </a>
       <a class="lnk android" href="https://apk.pparty.com/client/pplive-official/ppyuewan_pplive-official.apk" target="_blank" rel="noopener" title="安卓 apk，手机装 PP">
-        <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#3DDC84"><path d="M8.1 6.2 6.7 4.2l1.2-.7 1.5 2.1a6.4 6.4 0 0 1 5.2 0l1.5-2.1 1.2.7-1.4 2A5.9 5.9 0 0 1 18.3 10H5.7a5.9 5.9 0 0 1 2.4-3.8z"/><circle cx="9.4" cy="7.9" r=".8" fill="#fff"/><circle cx="14.6" cy="7.9" r=".8" fill="#fff"/><rect x="6.2" y="11.2" width="11.6" height="7.6" rx="2"/></g></svg></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.1 6.2 6.7 4.2l1.2-.7 1.5 2.1a6.4 6.4 0 0 1 5.2 0l1.5-2.1 1.2.7-1.4 2A5.9 5.9 0 0 1 18.3 10H5.7a5.9 5.9 0 0 1 2.4-3.8z" fill-rule="evenodd"/><rect x="6.2" y="11.2" width="11.6" height="7.6" rx="2"/></svg>
         <span>APP下载</span>
       </a>
       <a class="lnk ios" href="https://apps.apple.com/cn/app/pp-%E5%8E%9Fpp%E7%BA%A6%E7%8E%A9%E5%9C%A8%E7%BA%BF%E8%AF%AD%E9%9F%B3%E8%81%8A%E5%A4%A9%E5%B9%B3%E5%8F%B0/id1448015554" target="_blank" rel="noopener" title="App Store，苹果手机">
-        <span class="chip"><svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
         <span>IOS下载</span>
       </a>
     </div>
@@ -301,33 +299,33 @@
   <div class="lgroup">
     <div class="lgroup-t">其他常用软件</div>
     <div class="links">
-      <!-- 加同类软件：复制一个 <a class="lnk 颜色类">（chip 图标 + 名字），会自动折行 -->
+      <!-- 加同类软件：复制一个 <a class="lnk 颜色类">（图标 + 名字），会自动折行 -->
       <a class="lnk wx" href="https://dldir1v6.qq.com/weixin/Windows/WeChatSetup.exe" target="_blank" rel="noopener" title="微信 PC 版 · 直接下载">
-        <span class="chip"><img src="/icons/wechat.png?v=1" alt="微信"></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.2 3.4c-4 0-7.2 2.6-7.2 5.8 0 1.8 1 3.4 2.6 4.5l-.7 2.2 2.5-1.3c.6.2 1.2.3 1.8.3.2 0 .4 0 .6-.1a5.4 5.4 0 0 1-.2-1.5c0-3 3-5.5 6.8-5.5h.5c-.8-2.5-3.5-4.4-6.7-4.4z"/><path d="M22 13.2c0-2.6-2.6-4.7-5.8-4.7s-5.8 2.1-5.8 4.7 2.6 4.7 5.8 4.7c.6 0 1.2-.1 1.7-.2l2.2 1-.6-1.9c1.5-.9 2.5-2.2 2.5-3.6z"/></svg>
         <span>微信</span>
       </a>
       <a class="lnk qq" href="https://im.qq.com/pcqq/" target="_blank" rel="noopener" title="QQ PC 版">
-        <span class="chip"><img src="/icons/qq.png?v=1" alt="QQ"></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-2.4 0-4.1 1.9-4.1 4.4v.7c-1.1 1-1.9 2.6-1.9 4.4 0 1.6.6 3 1.5 4-.5.5-.9 1.1-1.2 1.8-.2.5.1 1 .6 1.1.4.1.8-.1 1-.5.2-.5.5-1 .9-1.3.8 1 2 1.6 3.2 1.6s2.4-.6 3.2-1.6c.4.3.7.8.9 1.3.2.4.6.6 1 .5.5-.1.8-.6.6-1.1-.3-.7-.7-1.3-1.2-1.8.9-1 1.5-2.4 1.5-4 0-1.8-.8-3.4-1.9-4.4v-.7c0-2.5-1.7-4.4-4.1-4.4z"/><circle cx="10.2" cy="8.6" r=".9" fill="#0000" /><path d="M10.1 9.2a1 1 0 1 1 .1-2 1 1 0 0 1-.1 2zm3.8 0a1 1 0 1 1 .1-2 1 1 0 0 1-.1 2z" fill="#000" opacity=".55"/></svg>
         <span>QQ</span>
       </a>
       <a class="lnk yy" href="https://www.yy.com/" target="_blank" rel="noopener" title="YY 语音">
-        <span class="chip"><img src="/icons/yy.png?v=1" alt="YY"></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.6 5.4h3.2l1.9 4.1 1.9-4.1h3.1l-3.4 6.6v6.4H8.9V12z"/><path d="M14.4 5.4h3.1l1.7 3.9 1.7-3.9h3.1l-3.1 6.3v6.7h-3v-6.7z"/></svg>
         <span>YY</span>
       </a>
       <a class="lnk ld" href="https://lddl01.ldmnq.com/downloader/ldplayerinst14.exe" target="_blank" rel="noopener" title="雷电模拟器 · 直接下载">
-        <span class="chip"><img src="/icons/ld.png?v=1" alt="雷电模拟器"></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 2.2 4.6 14.1h5.6l-1.4 7.7 10-12.2h-5.9z"/></svg>
         <span>雷电模拟器</span>
       </a>
       <a class="lnk kugou" href="https://www.kugou.com/" target="_blank" rel="noopener" title="酷狗音乐">
-        <span class="chip"><img src="/icons/kugou.png?v=1" alt="酷狗音乐"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v15.2"/><path d="M9 5.4 19 3v3.2L9 8.6"/><circle cx="6" cy="19.2" r="2.6" fill="currentColor" stroke="none"/></svg>
         <span>酷狗音乐</span>
       </a>
       <a class="lnk qqm" href="https://y.qq.com/" target="_blank" rel="noopener" title="QQ 音乐">
-        <span class="chip"><img src="/icons/qqmusic.png?v=1" alt="QQ音乐"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5V6.2l10-2v11"/><circle cx="6.6" cy="17.8" r="2.4" fill="currentColor" stroke="none"/><circle cx="16.6" cy="15.6" r="2.4" fill="currentColor" stroke="none"/></svg>
         <span>QQ音乐</span>
       </a>
       <a class="lnk netease" href="https://music.163.com/download/pc/latest" target="_blank" rel="noopener" title="网易云音乐 · 直接下载">
-        <span class="chip"><img src="/icons/netease.png?v=1" alt="网易云音乐"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12.6 7.6v8.1"/><circle cx="9.9" cy="16.2" r="2.1" fill="currentColor" stroke="none"/></svg>
         <span>网易云音乐</span>
       </a>
     </div>
