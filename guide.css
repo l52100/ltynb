@@ -32,6 +32,16 @@ header{ display:flex; align-items:center; gap:16px; margin-bottom:22px; }
   background:linear-gradient(140deg,var(--accent2),var(--accent));
   box-shadow:0 8px 22px rgba(0,0,0,.35);
 }
+/* 用真图标图片时（img.appicon）：去掉渐变底、铺满圆角 */
+img.appicon{ display:block; object-fit:cover; background:none; }
+/* 产品名里的 Pro：和官网卡片同一套渐变字 */
+header h1 .pro{
+  background:linear-gradient(90deg,#7c5cff,#9a7bff,#2ee6b0);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  filter:drop-shadow(0 0 7px rgba(124,92,255,.45));
+  font-weight:900;
+}
 header h1{ font-size:26px; font-weight:800; letter-spacing:-.3px; }
 header h1 span{ font-size:14px; font-weight:600; color:var(--mute); margin-left:8px; letter-spacing:0; }
 header .sub{ font-size:13.5px; color:var(--sub); margin-top:6px; }
