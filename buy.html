@@ -65,6 +65,13 @@ h1{font-size:28px;font-weight:800}
   font-weight:700;padding:0 18px;cursor:pointer}
 .copy:hover{border-color:var(--teal)}
 .note{color:var(--dim);font-size:12.5px;margin-top:14px;line-height:1.9}
+.svc{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:26px}
+.svc-qr{width:146px;flex:none;background:#fff;border-radius:12px;padding:6px}
+.svc-qr img{width:100%;display:block;border-radius:8px}
+.svc-txt b{font-size:14.5px;color:#fff}
+.svc-txt p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.8}
+.svc-hint{color:var(--dim);font-size:12px}
+@media(max-width:600px){.svc{flex-direction:column;text-align:center}}
 footer{text-align:center;color:var(--dim);font-size:12px;margin-top:40px;line-height:1.9}
 footer a{color:var(--dim)}
 </style>
@@ -121,6 +128,15 @@ footer a{color:var(--dim)}
   <div class="note">
     说明：支付宝在线支付会自动发卡，几秒出结果；微信/支付宝扫码属于人工确认，一般几分钟内。<br>
     卡密一卡一机，不支持退款（软件有试用说明，买前可先看使用说明）。
+  </div>
+
+  <div class="svc">
+    <div class="svc-qr"><img src="/shop/pay/service.jpg" alt="售后微信二维码"></div>
+    <div class="svc-txt">
+      <b>售后 / 客服微信</b>
+      <p>付款后没看到卡密、要换绑、要续费、要发票，扫这个码加微信，把订单号发我。</p>
+      <p class="svc-hint">微信里长按图片也能识别</p>
+    </div>
   </div>
 
   <footer>
