@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自助购买卡密 · 李太阳语音厅工具</title>
+<style>
+:root{
+  --bg:#0A0C12; --card:#15181F; --card2:#1A1E28; --line:#232936;
+  --txt:#F2F4FA; --txt2:#CFD6E4; --muted:#9DA7B9; --dim:#747E91;
+  --purple:#7C5CFF; --blue:#5B8CFF; --teal:#2EE6B0; --amber:#F5A524; --red:#F2555A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei UI","PingFang SC",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+header{padding:52px 0 28px;text-align:center;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 220px at 50% 0%,rgba(46,230,176,.16),transparent 70%)}
+h1{font-size:28px;font-weight:800}
+.sub{color:var(--muted);font-size:13.5px;margin-top:8px}
+
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.p{padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt2);
+   font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
+.p:hover{border-color:var(--purple)}
+.p.on{border-color:var(--teal);background:rgba(46,230,176,.10);color:#fff}
+
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 22px}
+.pk .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:.15s}
+.pk .box:hover{border-color:var(--purple)}
+.pk .box.on{border-color:var(--teal);background:rgba(46,230,176,.08)}
+.pk .d{font-size:13px;color:var(--muted)}
+.pk .v{font-size:22px;font-weight:800;margin:6px 0 2px}
+.pk .v small{font-size:12px;color:var(--dim);font-weight:400}
+
+.field{display:flex;gap:10px;margin-bottom:14px}
+.field input{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);
+  color:var(--txt);padding:0 14px;font-size:14px;outline:none}
+.field input:focus{border-color:var(--purple)}
+.buy{width:100%;height:50px;border:0;border-radius:12px;font-size:15.5px;font-weight:800;color:#04221a;
+  background:linear-gradient(135deg,#3ee08a,#22c55e);cursor:pointer}
+.buy:disabled{opacity:.55;cursor:default}
+
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
+.panel.on{display:block}
+.panel h3{font-size:16px;margin-bottom:14px}
+.oinfo{font-size:13px;color:var(--muted);margin-bottom:14px}
+.oinfo code{color:var(--teal);font-size:13px}
+.qrwrap{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.qr{width:190px;height:190px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.qr img{width:100%;height:100%;object-fit:contain}
+.qr .no{color:#666;font-size:12px;text-align:center;padding:10px}
+.payinfo{flex:1;min-width:200px;font-size:13.5px;color:var(--txt2)}
+.payinfo b{color:#fff}
+.paid{height:46px;border-radius:12px;border:1px solid rgba(214,165,62,.5);background:rgba(214,165,62,.12);
+  color:var(--amber);font-size:14px;font-weight:800;padding:0 22px;cursor:pointer;margin-top:14px}
+.paid:hover{background:rgba(214,165,62,.22)}
+.waiting{color:var(--muted);font-size:13px;margin-top:12px}
+.keybox{background:var(--card2);border:1px dashed rgba(46,230,176,.5);border-radius:12px;padding:16px;margin:8px 0 12px;
+  font-size:19px;font-weight:800;color:var(--teal);letter-spacing:.06em;text-align:center;word-break:break-all}
+.copy{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);
+  font-weight:700;padding:0 18px;cursor:pointer}
+.copy:hover{border-color:var(--teal)}
+.note{color:var(--dim);font-size:12.5px;margin-top:14px;line-height:1.9}
+footer{text-align:center;color:var(--dim);font-size:12px;margin-top:40px;line-height:1.9}
+footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>自助购买卡密</h1>
+    <div class="sub">选产品 → 选时长 → 扫码付款 → 后台确认后自动发卡（一般几分钟内）</div>
+  </header>
+
+  <div class="row" id="products"></div>
+  <div class="pk" id="packages"></div>
+  <div class="field"><input id="contact" placeholder="填你的 QQ 或微信，方便找不到订单时联系你（可不填）" maxlength="40"></div>
+  <button class="buy" id="buy">下一步：生成订单</button>
+
+  <div class="panel" id="panel">
+    <h3 id="ptitle">订单已生成</h3>
+    <div class="oinfo">订单号 <code id="oid">-</code> · 应付 <b id="amount">-</b> 元 · 时长 <span id="days">-</span> 天</div>
+    <div class="qrwrap">
+      <div class="qr" id="qrbox"><img id="qrimg" src="/shop/qr.png" alt="收款码" onerror="qrFail()"></div>
+      <div class="payinfo">
+        <p>1. 用 <b>微信 / 支付宝</b> 扫左边二维码，付款 <b id="amount2">-</b> 元；</p>
+        <p>2. 付款时备注里写上订单号后 6 位（可选）；</p>
+        <p>3. 付完点下面的按钮，我确认到账后卡密会自动出现在这里。</p>
+        <button class="paid" id="paid">我已完成支付</button>
+        <div class="waiting" id="waiting"></div>
+      </div>
+    </div>
+    <div id="result" style="display:none">
+      <div class="note" style="margin-top:18px;color:var(--teal);font-weight:700">已发卡，复制下面的卡密去软件里激活：</div>
+      <div class="keybox" id="keybox">-</div>
+      <button class="copy" id="copy">复制卡密</button>
+      <div class="note">
+        首次打开软件会要求输入卡密，粘贴进去即可激活并绑定这台电脑；<br>
+        换电脑在软件「设置 → 授权」里点「续费 / 换卡密」自助换绑（每次扣 3 天）。
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    说明：本页是「扫码付款 + 人工到账确认」模式，不是实时扣款通道，所以确认前请耐心等几分钟；超过半小时没发卡，把订单号发给售后即可。<br>
+    卡密一卡一机，不支持退款（软件有试用说明，买前可先看使用说明）。
+  </div>
+
+  <footer>
+    <a href="download.html">回下载页</a> · <a href="index.html">回首页</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)">湘ICP备2026059225号</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var state = { product: 'homework', days: 0, price: 0, pk: null, order: null, timer: null, paid: false };
+  var NAMES = { homework: 'AI作业助理 Pro', baodeng: '智能爆灯 Pro', welcome: '接待管家 Pro' };
+
+  function $(id) { return document.getElementById(id); }
+
+  function renderProducts() {
+    var box = $('products');
+    box.innerHTML = '';
+    Object.keys(NAMES).forEach(function (k) {
+      var b = document.createElement('div');
+      b.className = 'p' + (k === state.product ? ' on' : '');
+      b.textContent = NAMES[k];
+      b.onclick = function () { state.product = k; renderProducts(); renderPackages(); };
+      box.appendChild(b);
+    });
+  }
+
+  function renderPackages() {
+    var box = $('packages');
+    box.innerHTML = '';
+    var list = (state.pk && state.pk[state.product]) || [];
+    state.days = 0; state.price = 0;
+    list.forEach(function (it, i) {
+      var d = document.createElement('div');
+      d.className = 'box';
+      d.innerHTML = '<div class="d">' + it.days + ' 天</div><div class="v">¥' + it.price + '<small> 元</small></div>';
+      d.onclick = function () {
+        Array.prototype.forEach.call(box.children, function (c) { c.className = 'box'; });
+        d.className = 'box on';
+        state.days = it.days; state.price = it.price;
+      };
+      box.appendChild(d);
+      if (i === 0) d.onclick();
+    });
+  }
+
+  window.qrFail = function () {
+    $('qrbox').innerHTML = '<div class="no">收款码还没上传<br>请先联系卖家付款</div>';
+  };
+
+  $('buy').onclick = function () {
+    if (!state.days) { alert('先选一个时长'); return; }
+    var btn = this; btn.disabled = true; btn.textContent = '生成订单中…';
+    fetch('/shop/order', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product: state.product, days: state.days, contact: $('contact').value })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.id) { alert(d.error || '下单失败'); btn.disabled = false; btn.textContent = '下一步：生成订单'; return; }
+      state.order = d.id;
+      $('oid').textContent = d.id;
+      $('amount').textContent = d.price;
+      $('amount2').textContent = d.price;
+      $('days').textContent = d.days;
+      $('panel').className = 'panel on';
+      $('panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      btn.textContent = '已生成订单';
+    }).catch(function () {
+      alert('网络异常，稍后重试'); btn.disabled = false; btn.textContent = '下一步：生成订单';
+    });
+  };
+
+  $('paid').onclick = function () {
+    if (!state.order) return;
+    var btn = this; btn.disabled = true; btn.textContent = '已提交，等待确认…';
+    fetch('/shop/order/' + state.order + '/paid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    $('waiting').textContent = '已收到你的付款通知，正在核对到账，卡密会显示在下面（页面可以一直开着）。';
+    state.paid = true;
+    poll();
+  };
+
+  function poll() {
+    if (state.timer) return;
+    state.timer = setInterval(function () {
+      fetch('/shop/order/' + state.order, { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.status === 'paid' && d.key) {
+            clearInterval(state.timer); state.timer = null;
+            $('result').style.display = 'block';
+            $('keybox').textContent = d.key;
+            $('waiting').textContent = '已发卡。';
+            $('paid').style.display = 'none';
+          }
+        }).catch(function () {});
+    }, 4000);
+  }
+
+  $('copy').onclick = function () {
+    var t = $('keybox').textContent.trim();
+    if (!t || t === '-') return;
+    if (navigator.clipboard) navigator.clipboard.writeText(t);
+    else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+    this.textContent = '已复制 ✓';
+    var self = this; setTimeout(function () { self.textContent = '复制卡密'; }, 1800);
+  };
+
+  fetch('/shop/packages', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { state.pk = d.packages; renderProducts(); renderPackages(); })
+    .catch(function () { renderProducts(); });
+})();
+</script>
+</body>
+</html>
