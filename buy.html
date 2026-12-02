@@ -82,7 +82,7 @@ footer a{color:var(--dim)}
 <div class="wrap">
   <header>
     <h1>自助购买卡密</h1>
-    <div class="sub">选产品 → 选时长 → 扫码付款 → 后台确认后自动发卡（一般几分钟内）</div>
+    <div class="sub">选产品 → 选时长 → 支付宝付款 → 自动发卡（几秒出结果）</div>
   </header>
 
   <div class="row" id="products"></div>
@@ -93,28 +93,10 @@ footer a{color:var(--dim)}
   <div class="panel" id="panel">
     <h3 id="ptitle">订单已生成</h3>
     <div class="oinfo">订单号 <code id="oid">-</code> · 应付 <b id="amount">-</b> 元 · 时长 <span id="days">-</span> 天</div>
-    <div id="onlineRow" style="display:none;margin-bottom:16px">
-      <button class="buy" id="btnOnline" style="max-width:340px">支付宝在线支付 · 自动发卡</button>
-      <div class="note" style="margin-top:8px">点它会跳到支付宝收银台，付完自动回到本页，几秒内出卡密，不用等我确认。</div>
-    </div>
-    <div class="qrwrap">
-      <div class="qrs">
-        <div class="qrcard">
-          <div class="qrlbl w"><span>微信支付</span></div>
-          <img src="/shop/pay/wechat.jpg" alt="微信收款码">
-        </div>
-        <div class="qrcard">
-          <div class="qrlbl a"><span>支付宝</span></div>
-          <img src="/shop/pay/alipay.jpg" alt="支付宝收款码">
-        </div>
-      </div>
-      <div class="payinfo">
-        <p>1. 用 <b>微信</b> 或 <b>支付宝</b> 扫上面任意一个码，付款 <b id="amount2">-</b> 元；</p>
-        <p>2. 付款备注里写上订单号后 6 位（可选，方便对账）；</p>
-        <p>3. 付完点下面的按钮，确认到账后卡密自动显示在这里。</p>
-        <button class="paid" id="paid">我已完成支付</button>
-        <div class="waiting" id="waiting"></div>
-      </div>
+    <div id="onlineRow" style="margin-bottom:6px">
+      <button class="buy" id="btnOnline" style="max-width:360px">支付宝在线支付 · 自动发卡</button>
+      <div class="note" id="payNote" style="margin-top:10px">点它会跳到支付宝收银台，付完自动回到本页，几秒内出卡密，不用等人工确认。</div>
+      <div class="waiting" id="waiting"></div>
     </div>
     <div id="result" style="display:none">
       <div class="note" style="margin-top:18px;color:var(--teal);font-weight:700">已发卡，复制下面的卡密去软件里激活：</div>
@@ -128,7 +110,7 @@ footer a{color:var(--dim)}
   </div>
 
   <div class="note">
-    说明：支付宝在线支付会自动发卡，几秒出结果；微信/支付宝扫码属于人工确认，一般几分钟内。<br>
+    说明：付款走支付宝在线支付，付完自动发卡，几秒出结果。<br>
     卡密一卡一机，不支持退款（软件有试用说明，买前可先看使用说明）。
   </div>
 
@@ -188,9 +170,6 @@ footer a{color:var(--dim)}
     });
   }
 
-  window.qrFail = function () {
-    $('qrbox').innerHTML = '<div class="no">收款码还没上传<br>请先联系卖家付款</div>';
-  };
 
   $('buy').onclick = function () {
     if (!state.days) { alert('先选一个时长'); return; }
@@ -203,7 +182,6 @@ footer a{color:var(--dim)}
       state.order = d.id;
       $('oid').textContent = d.id;
       $('amount').textContent = d.price;
-      $('amount2').textContent = d.price;
       $('days').textContent = d.days;
       $('panel').className = 'panel on';
       $('panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -213,14 +191,6 @@ footer a{color:var(--dim)}
     });
   };
 
-  $('paid').onclick = function () {
-    if (!state.order) return;
-    var btn = this; btn.disabled = true; btn.textContent = '已提交，等待确认…';
-    fetch('/shop/order/' + state.order + '/paid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-    $('waiting').textContent = '已收到你的付款通知，正在核对到账，卡密会显示在下面（页面可以一直开着）。';
-    state.paid = true;
-    poll();
-  };
 
   function poll() {
     if (state.timer) return;
@@ -233,7 +203,6 @@ footer a{color:var(--dim)}
             $('result').style.display = 'block';
             $('keybox').textContent = d.key;
             $('waiting').textContent = '已发卡。';
-            $('paid').style.display = 'none';
           }
         }).catch(function () {});
     }, 4000);
@@ -256,7 +225,14 @@ footer a{color:var(--dim)}
   // 支付宝在线支付：只有后台配好密钥才显示按钮
   fetch('/shop/config', { cache: 'no-store' })
     .then(function (r) { return r.json(); })
-    .then(function (c) { if (c && c.alipay) { $('onlineRow').style.display = 'block'; } })
+    .then(function (c) {
+      if (!c || !c.alipay) {
+        var b = $('btnOnline');
+        b.disabled = true;
+        b.textContent = '支付宝支付开通中';
+        $('payNote').textContent = '支付通道正在开通，先扫页面最下面的客服二维码购买，人工发卡。';
+      }
+    })
     .catch(function () {});
 
   $('btnOnline').onclick = function () {
@@ -282,7 +258,6 @@ footer a{color:var(--dim)}
         if (!d.id) return;
         $('oid').textContent = d.id;
         $('amount').textContent = d.price;
-        $('amount2').textContent = d.price;
         $('days').textContent = d.days;
         $('panel').className = 'panel on';
         $('waiting').textContent = '正在确认支付结果…';
