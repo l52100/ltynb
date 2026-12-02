@@ -84,6 +84,10 @@ footer a{color:var(--dim)}
   <div class="panel" id="panel">
     <h3 id="ptitle">订单已生成</h3>
     <div class="oinfo">订单号 <code id="oid">-</code> · 应付 <b id="amount">-</b> 元 · 时长 <span id="days">-</span> 天</div>
+    <div id="onlineRow" style="display:none;margin-bottom:16px">
+      <button class="buy" id="btnOnline" style="max-width:340px">支付宝在线支付 · 自动发卡</button>
+      <div class="note" style="margin-top:8px">点它会跳到支付宝收银台，付完自动回到本页，几秒内出卡密，不用等我确认。</div>
+    </div>
     <div class="qrwrap">
       <div class="qrs">
         <div class="qrcard">
@@ -115,7 +119,7 @@ footer a{color:var(--dim)}
   </div>
 
   <div class="note">
-    说明：本页是「扫码付款 + 人工到账确认」模式，不是实时扣款通道，所以确认前请耐心等几分钟；超过半小时没发卡，把订单号发给售后即可。<br>
+    说明：支付宝在线支付会自动发卡，几秒出结果；微信/支付宝扫码属于人工确认，一般几分钟内。<br>
     卡密一卡一机，不支持退款（软件有试用说明，买前可先看使用说明）。
   </div>
 
@@ -227,6 +231,43 @@ footer a{color:var(--dim)}
     .then(function (r) { return r.json(); })
     .then(function (d) { state.pk = d.packages; renderProducts(); renderPackages(); })
     .catch(function () { renderProducts(); });
+
+  // 支付宝在线支付：只有后台配好密钥才显示按钮
+  fetch('/shop/config', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (c) { if (c && c.alipay) { $('onlineRow').style.display = 'block'; } })
+    .catch(function () {});
+
+  $('btnOnline').onclick = function () {
+    if (!state.order) return;
+    window.open('/shop/alipay/pay?order=' + state.order, '_blank');
+    $('waiting').textContent = '已打开支付宝收银台，付款完成后本页会自动显示卡密（这个页面别关）。';
+    poll();
+  };
+
+  // 支付宝付完跳回：/buy.html?order=xxx
+  var backOrder = new URLSearchParams(location.search).get('order');
+  if (backOrder) {
+    state.order = backOrder;
+    // 已经是老订单了，隐藏「选产品/选套餐/下单」这三块，只留订单区
+    ['products', 'packages', 'contact', 'buy'].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.style.display = 'none'; }
+      if (el && el.parentNode && el.parentNode.className === 'field') { el.parentNode.style.display = 'none'; }
+    });
+    fetch('/shop/order/' + backOrder, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.id) return;
+        $('oid').textContent = d.id;
+        $('amount').textContent = d.price;
+        $('amount2').textContent = d.price;
+        $('days').textContent = d.days;
+        $('panel').className = 'panel on';
+        $('waiting').textContent = '正在确认支付结果…';
+        poll();
+      }).catch(function () {});
+  }
 })();
 </script>
 </body>
