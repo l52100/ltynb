@@ -129,15 +129,7 @@ footer a{color:var(--purple);text-decoration:none}
   h1{font-size:26px} .wrap{padding:0 16px 60px}
   .step{padding:20px 18px} header{padding:50px 0 36px}
 }
-/* 回到顶部 */
-.totop{position:fixed;right:22px;bottom:26px;z-index:30;display:inline-flex;align-items:center;gap:7px;
-  padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;text-decoration:none;
-  background:linear-gradient(135deg,var(--purple),var(--blue));border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 10px 26px rgba(124,92,255,.4);opacity:0;visibility:hidden;transform:translateY(10px);
-  transition:opacity .22s,visibility .22s,transform .22s}
-.totop.show{opacity:1;visibility:visible;transform:none}
-.totop:hover{filter:brightness(1.08)}
-@media(max-width:720px){.totop{right:14px;bottom:16px;padding:9px 14px;font-size:12.5px}}</style>
+</style>
 </head>
 <body>
 
@@ -161,11 +153,12 @@ footer a{color:var(--purple);text-decoration:none}
   <a href="#login"><span>3</span>登录账号</a>
   <a href="#dryrun"><span>4</span>干跑看名单</a>
   <a href="#task"><span>5</span>任务设置</a>
-  <a href="#content"><span>6</span>文案配置</a>
-  <a href="#lists"><span>7</span>名单 / 火花 / 白名单</a>
-  <a href="#update"><span>8</span>在线更新</a>
-  <a href="#faq"><span>9</span>说明页 / 自检</a>
-  <a href="#faq2"><span>10</span>常见问题</a>
+  <a href="#channel"><span>6</span>发送通道</a>
+  <a href="#content"><span>7</span>文案配置</a>
+  <a href="#lists"><span>8</span>名单 / 火花 / 白名单</a>
+  <a href="#update"><span>9</span>在线更新</a>
+  <a href="#faq"><span>10</span>说明页 / 自检</a>
+  <a href="#faq2"><span>11</span>常见问题</a>
 </div>
 
 <!-- 1 安装 -->
@@ -176,6 +169,8 @@ footer a{color:var(--purple);text-decoration:none}
   <div class="step">
     <div class="step-head"><div class="num">1</div><h3>双击打开安装包</h3></div>
     <p>拿到的是 <kbd>AI作业助理Pro_安装包.exe</kbd>，双击它。</p>
+    <p><b>第一屏是《用户许可与免责协议》</b>：往下滚到底，勾选「我已阅读并同意」，下面的按钮才会变成可点的<b>「同意并安装」</b>。不勾选就点不了，点「不同意并退出」会直接关闭安装。</p>
+    <div class="tip warn">协议里写清了账号风险、退款规则和第三方客户端改动说明，装之前建议真的读一遍。</div>
     <p>默认会装到 <b>D:\AI作业助理Pro</b>（没有 D 盘会自动找 E/F 盘）。想换位置点右侧<b>「浏览」</b>。</p>
     <div class="tip">装完桌面和开始菜单都会有快捷方式，可以在「设置 → 应用」里正常卸载。</div>
     <figure>
@@ -276,12 +271,70 @@ footer a{color:var(--purple);text-decoration:none}
       <figcaption>任务页：所有设置改完点「开始」自动保存，不用另存</figcaption>
     </figure>
     <div class="tip warn">「发什么」全都是 0 的时候不会发任何消息，只出名单。要真发，把文字或图片勾上并填条数。</div>
+    <div class="tip safe">
+      <p><b>每人收到东西的顺序是固定的：</b>图片 → 文案 → 语音 → 邀请（勾了「随机类型」才会打乱）。</p>
+      <p>只有<b>整组就一条纯文字</b>时才会先打个招呼「在吗？」再发文案；只要组里有图片 / 邀请 / 语音，或文字超过一条，就不打招呼，避免多出一条废话。</p>
+      <p>组内间隔：图片→文案约 1.5–2.5 秒，文案→邀请约 0.6–1 秒；两个人之间再等 2–4 秒。</p>
+    </div>
+    <div class="tip safe">「AI自动回复」现在是灰色不可点的，显示<b>内测中 敬请期待</b>——这个功能在做了，做完会在这里直接开放，不用另外更新下载。</div>
   </div>
 </section>
 
-<!-- 6 文案 -->
+<!-- 6 发送通道 -->
+<section id="channel">
+  <h2>六、发送通道（免客户端 / 挂客户端）</h2>
+  <p class="h2sub">两种发法效果和风险都不一样，点卡片就切，点「开始」时才检查</p>
+
+  <div class="step">
+    <p>软件顶部有个<b>「通道」</b>页，左免客户端、右挂客户端。点哪张卡片就切到哪边，<b>不用保存、不用重启</b>，切换本身也不会动你的客户端。</p>
+    <table>
+      <tr><th>对比项</th><th>免客户端（默认）</th><th>挂客户端（需补丁）</th></tr>
+      <tr><td>原理</td><td>软件自己建隐藏页面，用你的登录态直接调接口发</td><td>给开播助手打补丁开放调试口，像人一样点会话、写内容、点发送</td></tr>
+      <tr><td>创作中心「私信人数」</td><td>基本不涨</td><td><b>会 +1（已实测）</b></td></tr>
+      <tr><td>速度</td><td>约 5–8 秒/人，不占前台</td><td>约 8–11 秒/人，客户端要一直开着</td></tr>
+      <tr><td>代价</td><td>消息不是官方客户端发出，偶尔被限流</td><td>要打补丁、客户端更新后要重打、全程保持「消息」窗口打开</td></tr>
+      <tr><td>风险</td><td>★★☆☆☆</td><td>★★★☆☆</td></tr>
+    </table>
+    <div class="tip warn">两个通道都能用，但<b>不要叠加</b>：客户端打了补丁就选挂客户端；想用免客户端请先在通道页点「还原原版」。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>挂客户端：先打补丁</h3></div>
+    <p>在「通道」页选中<b>挂客户端</b>，补丁卡会显示当前状态（未打 / 已打 / 打了一半 / 版本不支持 / 没找到客户端）。点<b>「打补丁」</b>要再点一次确认。</p>
+    <p>打补丁会自动：退出开播助手 → 改启动校验（同长度替换，文件大小不变）→ <b>立刻带调试口重新打开客户端</b> → 把「消息」窗口拉到前台。</p>
+    <div class="tip warn">打补丁前先别在直播中操作，客户端会被关掉一次。</div>
+    <div class="tip">客户端每次自动更新都会把补丁还原。更新后再点「开始」，软件会弹<b>「需要重打一次补丁」</b>，点「重打补丁」它自己会关客户端、重打、再打开。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>挂客户端：全程保持「消息」窗口开着</h3></div>
+    <p>挂客户端是靠客户端的聊天界面发消息的。那个窗口（标题叫<b>开播助手聊天</b>）必须一直开着，<b>不要关、不要最小化</b>。</p>
+    <p>就算你关了，点「开始」时软件也会尝试把它拉回前台；拉不回来才会报错。</p>
+    <div class="tip safe">不要自己手动双击打开客户端。手动打开的不带调试口，软件连不上，点开始会提示「需要重打一次补丁」。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">3</div><h3>点「开始」时会自动检查</h3></div>
+    <p>切换通道随时可以，但<b>正在发送时不能切</b>——会提示「先点停止」。每一轮开始时，软件按下面的规则检查一次：</p>
+    <table>
+      <tr><th>你选的</th><th>客户端状态</th><th>结果</th></tr>
+      <tr><td>挂客户端</td><td>已打补丁</td><td>直接开跑</td></tr>
+      <tr><td>挂客户端</td><td>原版 / 打了一半 / 没装</td><td>弹窗提示，点「去通道页」处理</td></tr>
+      <tr><td>挂客户端</td><td>手动打开的（没调试口）</td><td>弹窗提示，点「重打补丁」自动重启客户端</td></tr>
+      <tr><td>免客户端</td><td>原版</td><td>直接开跑</td></tr>
+      <tr><td>免客户端</td><td>已打补丁</td><td>弹窗「发送通道冲突」，去通道页选挂客户端，或先还原</td></tr>
+    </table>
+    <div class="tip">通道模式记在安装目录的 <kbd>通道模式.txt</kbd> 里，覆盖安装也不会丢。</div>
+  </div>
+
+  <div class="step">
+    <div class="step-head"><div class="num">4</div><h3>还原原版</h3></div>
+    <p>不想用了、或者要切回免客户端，在通道页点<b>「还原原版」</b>：退出客户端 → 还原原始字节 → 按普通方式重新打开客户端。</p>
+  </div>
+</section>
+<!-- 7 文案 -->
 <section id="content">
-  <h2>六、文案配置</h2>
+  <h2>七、文案配置</h2>
   <p class="h2sub">内置 364+ 条现成文案，也可以用自己的</p>
 
   <div class="step">
@@ -304,7 +357,7 @@ footer a{color:var(--purple);text-decoration:none}
 
 <!-- 7 名单/火花/白名单 -->
 <section id="lists">
-  <h2>七、名单 · 火花 · 白名单</h2>
+  <h2>八、名单 · 火花 · 白名单</h2>
   <p class="h2sub">三个名单管三件事：不重复、续火花、绝不骚扰</p>
 
   <div class="step">
@@ -338,7 +391,7 @@ footer a{color:var(--purple);text-decoration:none}
 
 <!-- 8 更新 -->
 <section id="update">
-  <h2>八、在线更新</h2>
+  <h2>九、在线更新</h2>
   <p class="h2sub">有新版本点一下就自动升级，不用重新安装</p>
 
   <div class="step">
@@ -350,7 +403,7 @@ footer a{color:var(--purple);text-decoration:none}
 
 <!-- FAQ -->
 <section id="faq">
-  <h2>九、软件里的「说明」页</h2>
+  <h2>十、软件里的「说明」页</h2>
   <p class="h2sub">忘了点哪里就翻这一页，还能一键自检</p>
 
   <div class="step">
@@ -364,9 +417,33 @@ footer a{color:var(--purple);text-decoration:none}
 </section>
 
 <section id="faq2">
-  <h2>十、常见问题</h2>
+  <h2>十一、常见问题</h2>
   <p class="h2sub">踩过的坑都在这</p>
 
+  <div class="faq">
+    <h4>Q：挂客户端发完，对方没收到，日志写「旧脚本没发成功」</h4>
+    <p>多半是「消息」窗口没开、被最小化，或者客户端是手动打开的（没有调试口）。先关掉客户端，回通道页点「打补丁」（已打过就点「重打补丁」），等它自己带调试口起来再发。</p>
+  </div>
+
+  <div class="faq">
+    <h4>Q：同一个人收到两条一样的文案？</h4>
+    <p>v1.97 已修。旧逻辑在「图片那一步」也会顺带发一条文案，现在已经禁止：挂客户端模式下只有文字那一步才会发文案。如果还遇到，把首页日志发我。</p>
+  </div>
+
+  <div class="faq">
+    <h4>Q：动图（GIF）发过去变成不动的图片？</h4>
+    <p>v1.97 起，动图会先传到 CDN 再按「表情消息」发出去，对方在列表里直接播放。挂客户端模式下动图这一条走自建通道，所以它本身不计入「私信人数」，后面那条文案计。</p>
+  </div>
+
+  <div class="faq">
+    <h4>Q：一天能发多少？会不会太慢？</h4>
+    <p>风控保护默认：每人至少 8 秒、每小时 ≤90 条、每天 ≤320 条、每 25 人休息 4 分钟。按默认节奏大约每小时 40–60 人，300 人一个多小时能跑完。这几个值是为了降低被限流的概率，不建议再改快。</p>
+  </div>
+
+  <div class="faq">
+    <h4>Q：为什么今天已经发过的人会被跳过？</h4>
+    <p>平台「私信人数」只算当天第一次私信的人。软件启动会读客户端会话列表，把今天已经私信过的人自动跳过，省下额度。读不到列表时不会过滤，避免误判没人可发。</p>
+  </div>
   <div class="faq">
     <h4>Q：为什么点开始一个都没发？</h4>
     <p>先看「任务」页的「干跑」是不是勾着（勾着就一条都不发）。再看「发什么」是不是全 0。首页日志会写清楚每条为什么跳过。</p>
@@ -404,18 +481,10 @@ footer a{color:var(--purple);text-decoration:none}
 </section>
 
 <footer>
-  <p>AI作业助理 Pro · <a href="download.html">ltynb.xyz</a></p>
+  <p>AI作业助理 Pro · <a href="download.html">l52100.github.io/ltynb</a></p>
   <p style="margin-top:6px">遇到搞不定的先看「说明」页的自检，再到官网反馈</p>
 </footer>
 
 </div>
-<a href="#" class="totop" id="totop">↑ 回到顶部</a>
-<script>
-(function(){
-  var b=document.getElementById('totop'); if(!b) return;
-  function t(){ if(window.scrollY>420) b.classList.add('show'); else b.classList.remove('show'); }
-  t(); window.addEventListener('scroll',t,{passive:true});
-  b.addEventListener('click',function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
-})();
-</script></body>
+</body>
 </html>
