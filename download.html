@@ -290,13 +290,8 @@ function readHit(k) {
   document.body.appendChild(f);
 }
 
-// 兜底：8 秒还没读回来就先亮出基数，别一直空着
-setTimeout(function () {
-  ['homework', 'baodeng', 'welcome'].forEach(function (k) {
-    var el = document.getElementById('c-' + k);
-    if (el && (el.textContent === '—' || el.textContent === '')) paint(k, 1);
-  });
-}, 8000);
+// 先把数字亮出来：不管统计脚本回不回得来，都不许停在「—」
+['homework', 'baodeng', 'welcome'].forEach(function (k) { paint(k, 0); });
 
 ['homework', 'baodeng', 'welcome'].forEach(readHit);
 })();
