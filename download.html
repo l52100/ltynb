@@ -139,15 +139,23 @@
   .lgroup{ margin-bottom:6px; }
   .lgroup-t{ text-align:center; font-size:11.5px; color:var(--mute); letter-spacing:.14em; margin-bottom:10px; }
   .lgroup + .lgroup{ margin-top:22px; }
-  .lnk.wx{ background:#07C160; color:#fff; }
-  .lnk.qq{ background:#12B7F5; color:#fff; }
-  .lnk.yy{ background:#1272E8; color:#fff; }
-  .lnk.ld{ background:#7C4DFF; color:#fff; }
-  .lnk.kugou{ background:#0C8CE9; color:#fff; }
-  .lnk.qqm{ background:#31C27C; color:#fff; }
-  .lnk.netease{ background:#E60026; color:#fff; }
-  .lnk.wx:hover,.lnk.qq:hover,.lnk.yy:hover,.lnk.ld:hover,
-  .lnk.kugou:hover,.lnk.qqm:hover,.lnk.netease:hover{ filter:brightness(1.1); transform:translateY(-2px); }
+  .lnk.wx{ background:#191D25; color:#E6EAF2; border:1px solid #2A2F3B; }
+  .lnk.qq{ background:#191D25; color:#E6EAF2; }
+  .lnk.yy{ background:#191D25; color:#E6EAF2; }
+  .lnk.ld{ background:#191D25; color:#E6EAF2; }
+  .lnk.kugou{ background:#191D25; color:#E6EAF2; }
+  .lnk.qqm{ background:#191D25; color:#E6EAF2; }
+  .lnk.netease{ background:#191D25; color:#E6EAF2; }
+  .lnk.wx:hover{ border-color:#07C160; }
+  .lnk.qq:hover{ border-color:#12B7F5; }
+  .lnk.yy:hover{ border-color:#1677FF; }
+  .lnk.ld:hover{ border-color:#F5B02E; }
+  .lnk.kugou:hover{ border-color:#1E9BF0; }
+  .lnk.qqm:hover{ border-color:#31C27C; }
+  .lnk.netease:hover{ border-color:#E60026; }
+  .lnk.wx:hover,.lnk.qq:hover,.lnk.yy:hover,.lnk.ld:hover,.lnk.kugou:hover,.lnk.qqm:hover,.lnk.netease:hover{ background:#1D232C; transform:translateY(-2px); }
+  .lnk .ico{ width:19px; height:19px; flex:none; display:block; object-fit:contain; border-radius:4px; }
+  .lnk.wx, .lnk.qq, .lnk.yy, .lnk.ld, .lnk.kugou, .lnk.qqm, .lnk.netease{ border-color:#2A2F3B; }
   .tips h2{ font-size:14px; color:var(--txt); margin-bottom:10px; font-weight:600; }
   .tips li{ margin-left:18px; }
   .tips b{ color:#b9b9c8; font-weight:600; }
@@ -297,36 +305,36 @@
     </div>
   </div>
 
-  <div class="lgroup">
+    <div class="lgroup">
     <div class="lgroup-t">其他常用软件</div>
     <div class="links">
-      <!-- 加同类软件：复制一个 <a class="lnk 颜色类">（图标 + 名字），会自动折行 -->
+      <!-- 加同类软件：复制一个 <a class="lnk 颜色类">（img 图标 + 名字），会自动折行 -->
       <a class="lnk wx" href="https://dldir1v6.qq.com/weixin/Windows/WeChatSetup.exe" target="_blank" rel="noopener" title="微信 PC 版 · 直接下载">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.9 3.2C4.8 3.2 1.5 5.9 1.5 9.2c0 1.9 1.1 3.6 2.7 4.7l-.8 2.4 2.7-1.4c.6.2 1.3.3 2 .3h.3c-.2-.5-.3-1.1-.3-1.7 0-3 3-5.4 6.8-5.4h.4c-.9-2.7-3.8-4.9-7.4-4.9z"/><path d="M15.4 9.2c-3.4 0-6.1 2.2-6.1 4.9s2.7 4.9 6.1 4.9c.7 0 1.3-.1 1.9-.2l2.3 1.2-.6-2c1.5-1 2.5-2.4 2.5-3.9 0-2.7-2.7-4.9-6.1-4.9z"/></svg>
+        <img class="ico" src="/icons/wechat.png?v=3" alt="微信">
         <span>微信</span>
       </a>
       <a class="lnk qq" href="https://im.qq.com/pcqq/" target="_blank" rel="noopener" title="QQ PC 版">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 9.7c-.9-1.1-1.5-2.5-1.5-3.6 0-2 2.3-3.6 5.2-3.6s5.2 1.6 5.2 3.6c0 1.1-.6 2.5-1.5 3.6"/><path d="M7.4 9.4c-1.3 1.4-2.1 3.2-2.1 4.8 0 1.9.8 3.5 1.9 4.5-.3.6-.5 1.2-.5 1.7h10.6c0-.5-.2-1.1-.5-1.7 1.1-1 1.9-2.6 1.9-4.5 0-1.6-.8-3.4-2.1-4.8"/><circle cx="10.2" cy="7.7" r=".9" fill="currentColor" stroke="none"/><circle cx="13.8" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg>
+        <img class="ico" src="/icons/qq.png?v=3" alt="QQ">
         <span>QQ</span>
       </a>
       <a class="lnk yy" href="https://www.yy.com/" target="_blank" rel="noopener" title="YY 语音">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.6h3.1l2 4.3 2-4.3H14l-3.5 6.9v5.5H7.4v-5.5z" fill="currentColor"/><path d="M14.2 5.6h3.1l2 4.3 2-4.3h2.9l-3.5 6.9v5.5h-3.1v-5.5z" fill="currentColor" opacity=".55"/></svg>
-        <span>YY语音</span>
+        <img class="ico" src="/icons/yy.png?v=3" alt="YY">
+        <span>YY</span>
       </a>
       <a class="lnk ld" href="https://lddl01.ldmnq.com/downloader/ldplayerinst14.exe" target="_blank" rel="noopener" title="雷电模拟器 · 直接下载">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 2.2 4.6 14.1h5.6l-1.4 7.7 10-12.2h-5.9z"/></svg>
+        <img class="ico" src="/icons/ld.png?v=3" alt="雷电模拟器">
         <span>雷电模拟器</span>
       </a>
       <a class="lnk kugou" href="https://www.kugou.com/" target="_blank" rel="noopener" title="酷狗音乐">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.2h3v7.1l5.6-7.1h3.8l-6.2 7.6L20 20.8h-3.9l-4.7-7.2-1.4 1.7v5.5H7z" fill="currentColor"/></svg>
+        <img class="ico" src="/icons/kugou.png?v=3" alt="酷狗音乐">
         <span>酷狗音乐</span>
       </a>
       <a class="lnk qqm" href="https://y.qq.com/" target="_blank" rel="noopener" title="QQ 音乐">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5V6.2l10-2v11"/><circle cx="6.6" cy="17.8" r="2.4" fill="currentColor" stroke="none"/><circle cx="16.6" cy="15.6" r="2.4" fill="currentColor" stroke="none"/></svg>
+        <img class="ico" src="/icons/qqmusic.png?v=3" alt="QQ音乐">
         <span>QQ音乐</span>
       </a>
       <a class="lnk netease" href="https://music.163.com/download/pc/latest" target="_blank" rel="noopener" title="网易云音乐 · 直接下载">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12.6 7.6v8.1"/><circle cx="9.9" cy="16.2" r="2.1" fill="currentColor" stroke="none"/></svg>
+        <img class="ico" src="/icons/netease.png?v=3" alt="网易云音乐">
         <span>网易云音乐</span>
       </a>
     </div>
