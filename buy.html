@@ -24,7 +24,8 @@ h1{font-size:28px;font-weight:800}
 .p:hover{border-color:var(--purple)}
 .p.on{border-color:var(--teal);background:rgba(46,230,176,.10);color:#fff}
 
-.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 22px}
+.pk{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 22px}
+@media(max-width:720px){.pk{grid-template-columns:repeat(2,1fr)}}
 .pk .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:.15s}
 .pk .box:hover{border-color:var(--purple)}
 .pk .box.on{border-color:var(--teal);background:rgba(46,230,176,.08)}
@@ -46,9 +47,12 @@ h1{font-size:28px;font-weight:800}
 .oinfo{font-size:13px;color:var(--muted);margin-bottom:14px}
 .oinfo code{color:var(--teal);font-size:13px}
 .qrwrap{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
-.qr{width:190px;height:190px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.qr img{width:100%;height:100%;object-fit:contain}
-.qr .no{color:#666;font-size:12px;text-align:center;padding:10px}
+.qrs{display:flex;gap:14px;flex:none}
+.qrcard{width:172px;background:#fff;border-radius:12px;padding:8px 8px 6px}
+.qrcard img{width:100%;display:block;border-radius:8px}
+.qrlbl{font-size:11.5px;font-weight:800;text-align:center;padding:2px 0 7px}
+.qrlbl.w span{color:#0aa451}
+.qrlbl.a span{color:#1677ff}
 .payinfo{flex:1;min-width:200px;font-size:13.5px;color:var(--txt2)}
 .payinfo b{color:#fff}
 .paid{height:46px;border-radius:12px;border:1px solid rgba(214,165,62,.5);background:rgba(214,165,62,.12);
@@ -81,11 +85,20 @@ footer a{color:var(--dim)}
     <h3 id="ptitle">订单已生成</h3>
     <div class="oinfo">订单号 <code id="oid">-</code> · 应付 <b id="amount">-</b> 元 · 时长 <span id="days">-</span> 天</div>
     <div class="qrwrap">
-      <div class="qr" id="qrbox"><img id="qrimg" src="/shop/qr.png" alt="收款码" onerror="qrFail()"></div>
+      <div class="qrs">
+        <div class="qrcard">
+          <div class="qrlbl w"><span>微信支付</span></div>
+          <img src="/shop/pay/wechat.jpg" alt="微信收款码">
+        </div>
+        <div class="qrcard">
+          <div class="qrlbl a"><span>支付宝</span></div>
+          <img src="/shop/pay/alipay.jpg" alt="支付宝收款码">
+        </div>
+      </div>
       <div class="payinfo">
-        <p>1. 用 <b>微信 / 支付宝</b> 扫左边二维码，付款 <b id="amount2">-</b> 元；</p>
-        <p>2. 付款时备注里写上订单号后 6 位（可选）；</p>
-        <p>3. 付完点下面的按钮，我确认到账后卡密会自动出现在这里。</p>
+        <p>1. 用 <b>微信</b> 或 <b>支付宝</b> 扫上面任意一个码，付款 <b id="amount2">-</b> 元；</p>
+        <p>2. 付款备注里写上订单号后 6 位（可选，方便对账）；</p>
+        <p>3. 付完点下面的按钮，确认到账后卡密自动显示在这里。</p>
         <button class="paid" id="paid">我已完成支付</button>
         <div class="waiting" id="waiting"></div>
       </div>
@@ -138,7 +151,8 @@ footer a{color:var(--dim)}
     list.forEach(function (it, i) {
       var d = document.createElement('div');
       d.className = 'box';
-      d.innerHTML = '<div class="d">' + it.days + ' 天</div><div class="v">¥' + it.price + '<small> 元</small></div>';
+      var lbl = it.days === 1 ? '天卡' : it.days === 7 ? '周卡' : it.days === 30 ? '月卡' : it.days === 90 ? '季卡' : '年卡';
+      d.innerHTML = '<div class="d">' + lbl + ' · ' + it.days + ' 天</div><div class="v">¥' + it.price + '<small> 元</small></div>';
       d.onclick = function () {
         Array.prototype.forEach.call(box.children, function (c) { c.className = 'box'; });
         d.className = 'box on';
