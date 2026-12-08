@@ -86,6 +86,7 @@ footer a{color:var(--dim)}
   </header>
 
   <div class="row" id="products"></div>
+  <div class="note" id="pdesc" style="margin:2px 0 14px;min-height:18px"></div>
   <div class="pk" id="packages"></div>
   <div class="field"><input id="contact" placeholder="填你的 QQ 或微信，方便找不到订单时联系你（可不填）" maxlength="40"></div>
   <button class="buy" id="buy">下一步：生成订单</button>
@@ -142,7 +143,13 @@ footer a{color:var(--dim)}
 <script>
 (function () {
   var state = { product: 'homework', days: 0, price: 0, pk: null, order: null, timer: null, paid: false };
-  var NAMES = { homework: 'AI作业助理 Pro', baodeng: '智能爆灯 Pro', welcome: '接待管家 Pro' };
+  var NAMES = { homework: 'AI作业助理 Pro', baodeng: '智能爆灯 Pro', welcome: '接待管家 Pro', kge: '全民K歌登录助手' };
+  var DESCS = {
+    homework: '自动写作业 · 按人数下发 · 台账去重 · 卡密一卡一机',
+    baodeng: '自动爆灯 · 欢迎语 · 不占前台 · 卡密一卡一机',
+    welcome: '进厅欢迎 · 感谢礼物 · 后台常驻 · 卡密一卡一机',
+    kge: '免扫码登录 · 适配新版客户端 · 多账号存档 · 通道备份 · 卡密一卡一机'
+  };
 
   function $(id) { return document.getElementById(id); }
 
@@ -156,6 +163,7 @@ footer a{color:var(--dim)}
       b.onclick = function () { state.product = k; renderProducts(); renderPackages(); };
       box.appendChild(b);
     });
+    $('pdesc').textContent = DESCS[state.product] || '';
   }
 
   function renderPackages() {
