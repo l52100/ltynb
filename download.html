@@ -185,6 +185,7 @@
   .lnk.kugou{ background:#191D25; color:#E6EAF2; }
   .lnk.qqm{ background:#191D25; color:#E6EAF2; }
   .lnk.netease{ background:#191D25; color:#E6EAF2; }
+  .lnk.wankge{ background:#191D25; color:#E6EAF2; }
   .lnk.zip, .lnk.doc{ background:#191D25; color:#E6EAF2; }
   .lnk.buy{ background:rgba(46,230,176,.12); color:#C6FFEC; border-color:rgba(46,230,176,.45); }
   .lnk.buy:hover{ background:rgba(46,230,176,.2); border-color:#2EE6B0; transform:translateY(-2px); }
@@ -224,6 +225,21 @@
     .grid{ grid-template-columns:1fr; }
     .links{ flex-direction:column; align-items:stretch; }
     .lnk{ justify-content:center; }
+  }
+
+  /* 全民K歌登录助手 · 横版卡片 */
+  .app.wide{ margin-top:16px; }
+  .app.wide .w-head{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .app.wide .w-title{ flex:1 1 auto; min-width:0; }
+  .app.wide .w-act{ display:flex; align-items:center; gap:10px; flex:none; }
+  .app.wide .w-act .dl{ margin:0; padding:12px 26px; }
+  .app.wide .w-act .guide{ margin:0; padding:12px 20px; }
+  .app.wide .desc{ margin-bottom:14px; }
+  .app.wide .tags{ margin-bottom:6px; }
+  @media (max-width:760px){
+    .app.wide .w-head{ flex-wrap:wrap; }
+    .app.wide .w-act{ width:100%; }
+    .app.wide .w-act .dl, .app.wide .w-act .guide{ flex:1 1 auto; text-align:center; justify-content:center; }
   }
 </style>
 </head>
@@ -338,7 +354,41 @@
       <div class="cnt">已下载 <b id="c-welcome">—</b> 次</div>
     </section>
 
+
+
   </div>
+
+  
+  <section class="app wide">
+    <div class="w-head">
+      <img class="appicon" src="icon-kge.png?v=1" alt="全民K歌登录助手">
+      <div class="w-title">
+        <div class="name">全民K歌登录助手</div>
+        <div class="ver">当前版本 <b>v1.1.0</b> · Win 10/11 · 适配客户端 2.21.208 · 登录完自动退出</div>
+      </div>
+      <div class="w-act">
+        <a class="dl" href="/dl/kge" download="KgeHelper_v1.1.0_Setup.exe">下载 安装包 <small>7.3 MB</small></a>
+        <a class="guide" href="/files/KgePatch.exe" download="KgePatch.exe" title="安装后没出现进度条时，单独运行它">进度条补丁<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6"/></svg></a>
+        <a class="guide" href="guide-kge.html">使用说明
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="desc">
+      给全民K歌客户端做<b>免扫码登录</b>：第一次用手机扫一次码，把本机的登录凭据加密存下来；以后换号只要选账号、点一下「登录此账号」，软件自己拉起客户端、注入凭据，10 秒左右直接进主界面，不用再掏手机；<b>进主界面后助手自动退出</b>，屏幕直接留给全民K歌。已适配最新客户端 <b>2.21.208</b>：新版换了登录模块，点位自动识别，客户端再更新也不用等我们出新补丁。多账号各自存档，双击账号就能切；凭据用 Windows DPAPI 加密，只存在本机、不上传。安装时可勾选<b>一键开启录歌进度条</b>（只对旧版客户端有效：新版安装器会自动跳过、不动新版的资源文件；替换前自动备份、随时可还原）。附带通道设置整包备份恢复、已点列表导入导出，换机不用重调重排。客户端不在跑才操作，界面会直接提示；还内置一键下载官方客户端。卡密一卡一机，换电脑自助换绑。
+    </p>
+    <div class="tags">
+      <span class="tag">免扫码登录</span>
+      <span class="tag">扫一次码</span>
+      <span class="tag">多账号存档</span>
+      <span class="tag">双击切号</span>
+      <span class="tag">登录完自动退出</span>
+      <span class="tag">适配 2.21.208</span>
+      <span class="tag">通道备份</span>
+      <span class="tag">已点列表</span>
+    </div>
+    <div class="cnt">已下载 <b id="c-kge">—</b> 次</div>
+  </section>
 
   <div class="divider"><span>常用链接</span></div>
 
@@ -391,6 +441,10 @@
       <a class="lnk netease" href="https://music.163.com/download/pc/latest" target="_blank" rel="noopener" title="网易云音乐 · 直接下载">
         <img class="ico" src="/icons/netease.png?v=3" alt="网易云音乐">
         <span>网易云音乐</span>
+      </a>
+      <a class="lnk wankge" href="https://conf.syzs.qq.com/exe/formal/2/quanminkge_2.21.183.226_1767762602.exe" target="_blank" rel="noopener" title="全民K歌 PC 客户端 · 官方直接下载 2.21.183.226（本工具支持的版本）">
+        <img class="ico" src="/icons/wankge.png?v=2" alt="全民K歌">
+        <span>全民K歌</span>
       </a>
     </div>
   </div>
@@ -445,7 +499,7 @@
 (function () {
 // 真实下载次数：点「下载安装包」时服务器 +1，刷新页面不会变。
 // 数字来自 /dl/counts.json（nginx 反代到本机 dlcnt 服务）。
-var LAST = { homework: 158, baodeng: 122, welcome: 88 };   // 读不到时先显示上一次的值
+var LAST = { homework: 158, baodeng: 122, welcome: 88, kge: 0 };   // 读不到时先显示上一次的值
 
 function paint(k, n) {
   var el = document.getElementById('c-' + k);
