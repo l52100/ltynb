@@ -148,7 +148,7 @@ footer a{color:var(--purple);text-decoration:none}
   </div>
   <p class="sub">一个账号扫一次码，以后换号点一下就进 · 免扫码登录</p>
   <div class="btns">
-    <a class="btn btn-main" href="/dl/kge" download="KgeHelper_v1.2.1_Setup.exe">下载 安装包（76.4 MB）</a>
+    <a class="btn btn-main" href="/dl/kge" download="KgeHelper_v1.2.2_Setup.exe">下载 安装包（76.4 MB）</a>
     <a class="btn btn-ghost" href="download.html">回到下载页</a>
   </div>
 </header>
@@ -301,7 +301,7 @@ footer a{color:var(--purple);text-decoration:none}
   <div style="background:#12151D;border:1px solid #202531;border-radius:12px;padding:16px 18px;color:#9DA7B9;font-size:13.5px;line-height:1.95;">
     <p style="margin:0 0 10px;"><b style="color:#CFD6E4;">它是什么：</b>全民K歌官方客户端录歌页底部只有播放键和时间，<b style="color:#CFD6E4;">没有进度条</b>。本软件安装时会勾选「顺便开启录歌进度条」，给客户端补上这一条——装完进录歌页，底部就出现一条可拖动的时间轴：<b style="color:#CFD6E4;">点任意位置直接跳、按住圆点拖动也行</b>。</p>
     <p style="margin:0 0 10px;"><b style="color:#CFD6E4;">怎么实现的：</b>替换客户端的一个界面资源文件 <code style="color:#7C5CFF;">Resource.rdb</code>（替换前自动备份成 <code style="color:#7C5CFF;">Resource.rdb.bak_时间戳</code>），不注入、不常驻、不改 DLL。</p>
-    <p style="margin:0 0 10px;"><b style="color:#CFD6E4;">前提：</b>客户端需是官方 <b style="color:#CFD6E4;">2.21.183.226 / 2.21.176.1220</b>。版本不同会跳过（不会把客户端弄坏）。<b style="color:#CFD6E4;">新版客户端（2.21.208 起）安装器会直接跳过</b>，一个字节都不动它的资源文件，其它功能不受影响。</p>
+    <p style="margin:0 0 10px;"><b style="color:#CFD6E4;">前提：</b>只有官方 <b style="color:#CFD6E4;">2.21.176.1220</b> 能开进度条。<b style="color:#CFD6E4;">2.21.183 起（含 2.21.208）的客户端资源库不是同一份</b>——虽然文件名、大小一样，内容不一样，硬替换会让客户端下次启动直接报「应用程序无法正常启动(0xc0000005)」。所以 v1.2.2 起，安装器和补丁程序都会先读客户端版本，不是 2.21.176.1220 就<b style="color:#CFD6E4;">自动跳过、一个字节都不动</b>，其它功能照常用。</p>
     <p style="margin:0;"><b style="color:#CFD6E4;">怎么还原：</b>到客户端安装目录，把 <code style="color:#7C5CFF;">Resource.rdb.bak_xxx</code> 改名为 <code style="color:#7C5CFF;">Resource.rdb</code> 覆盖回去即可（改名时先关掉全民K歌）。安装时取消勾选则完全不触碰客户端。</p>
   </div>
 </section>
