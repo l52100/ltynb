@@ -148,7 +148,7 @@ footer a{color:var(--purple);text-decoration:none}
   </div>
   <p class="sub">一个账号扫一次码，以后换号点一下就进 · 免扫码登录</p>
   <div class="btns">
-    <a class="btn btn-main" href="/dl/kge" download="KgeHelper_v1.1.1_Setup.exe">下载 安装包（7.3 MB）</a>
+    <a class="btn btn-main" href="/dl/kge" download="KgeHelper_v1.2.1_Setup.exe">下载 安装包（76.4 MB）</a>
     <a class="btn btn-ghost" href="download.html">回到下载页</a>
   </div>
 </header>
@@ -158,7 +158,9 @@ footer a{color:var(--purple);text-decoration:none}
   <a href="#s2"><span>2</span>添加账号（扫一次码）</a>
   <a href="#s3"><span>3</span>以后怎么换号</a>
   <a href="#s4"><span>4</span>通道备份 / 已点列表</a>
-  <a href="#s5"><span>5</span>常见问题</a>
+  <a href="#s5"><span>5</span>点歌台</a>
+  <a href="#s6"><span>6</span>AI 伴奏分离</a>
+  <a href="#s7"><span>7</span>常见问题</a>
 </section>
 
 <section id="s1">
@@ -210,7 +212,43 @@ footer a{color:var(--purple);text-decoration:none}
 </section>
 
 <section id="s5">
-  <h2>5. 常见问题</h2>
+  <h2>5. 点歌台：打开助手就自己贴到客户端右边</h2>
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>客户端在跑的时候，开助手它就自己出来</h3></div>
+    <p>点歌台是助手自带的第四个页签，也是那个 <b>372×640 的竖条窗口</b>——它固定在全民K歌客户端右缘，客户端窗口挪动它跟着挪，客户端最小化它一起收起来。</p>
+    <p>打开助手时如果客户端已经在运行，<b>点歌台会自动被带起来</b>，不用你再单独开一个程序；客户端没开就先不弹，等它进主界面再带一次。</p>
+  </div>
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>手动控制都在「点歌台」页签里</h3></div>
+    <p>顶部第四个页签能看到两行状态：<b>点歌台：运行中 / 未运行</b> 和 <b>客户端：已连接 / 未连接</b>（这个是真去探客户端的通信管道，不是估的）。下面三个按钮：<b>打开点歌台</b>、<b>关闭点歌台</b>、<b>刷新状态</b>。</p>
+    <p>手动关掉之后，<b>这一次开助手期间不会自己重开</b>，要用就点「打开点歌台」。下次开助手照旧自动带起。</p>
+  </div>
+  <div class="step">
+    <div class="step-head"><div class="num">3</div><h3>怎么点歌</h3></div>
+    <p>点歌台里搜歌名或歌手 → 点 <b>+ 加入</b> 进已点队列 → 需要把清单发给主持人时点复制。推过去的歌存在本地，<b>重启客户端也不会丢</b>。</p>
+    <div class="tip">点歌台是跟着客户端走的独立窗口，所以不会长在助手窗口内部；助手只负责把它拉起来、显示状态、能关能开。</div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2>6. AI 伴奏分离：装好就能用，全程离线</h2>
+  <div class="step">
+    <div class="step-head"><div class="num">1</div><h3>把歌拖进「伴奏分离」页</h3></div>
+    <p>顶部第二个页签，把音频文件直接拖进虚线框（或者点框选文件）。</p>
+  </div>
+  <div class="step">
+    <div class="step-head"><div class="num">2</div><h3>勾要哪条：伴奏 / 人声（干声）</h3></div>
+    <p>右边「输出内容」两个勾选框，<b>默认都生成</b>，你只留需要的可以取消另一个。</p>
+  </div>
+  <div class="step">
+    <div class="step-head"><div class="num">3</div><h3>点开始，出结果后能直接试听</h3></div>
+    <p>模型 <b>56 MB 随安装包一起装好</b>，不用另外下载、不用联网、不上传你的歌，全在本机算。跑完可以「试听伴奏 / 试听人声」，或者点「打开输出目录」把两条音轨拿走。</p>
+    <div class="tip safe">自己做伴奏、练歌、扒人声都用得上，一分钱不花；算力用的是你自己的 CPU，几十秒到两三分钟一首，看机器和歌长。</div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2>7. 常见问题</h2>
   <div class="step">
     <div class="step-head"><div class="num">?</div><h3>提示「先退出全民K歌」</h3></div>
     <p>客户端还开着。托盘右键退出，或在任务管理器结束 WeSing.exe 再点。</p>
