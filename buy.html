@@ -93,7 +93,7 @@ footer a{color:var(--dim)}
 
   <div class="panel" id="panel">
     <h3 id="ptitle">订单已生成</h3>
-    <div class="oinfo">订单号 <code id="oid">-</code> · 应付 <b id="amount">-</b> 元 · 时长 <span id="days">-</span> 天</div>
+    <div class="oinfo">订单号 <code id="oid">-</code> · 应付 <b id="amount">-</b> 元 · 时长 <span id="days">-</span></div>
     <div id="onlineRow" style="margin-bottom:6px">
       <button class="buy" id="btnOnline" style="max-width:360px">支付宝在线支付 · 自动发卡</button>
       <div class="note" id="payNote" style="margin-top:10px">点它会跳到支付宝收银台，付完自动回到本页，几秒内出卡密，不用等人工确认。</div>
@@ -174,8 +174,8 @@ footer a{color:var(--dim)}
     list.forEach(function (it, i) {
       var d = document.createElement('div');
       d.className = 'box';
-      var lbl = it.days === 1 ? '天卡' : it.days === 7 ? '周卡' : it.days === 30 ? '月卡' : it.days === 90 ? '季卡' : '年卡';
-      d.innerHTML = '<div class="d">' + lbl + ' · ' + it.days + ' 天</div><div class="v">¥' + it.price + '<small> 元</small></div>';
+      var lbl = it.days >= 3650 ? '永久' : it.days === 1 ? '天卡' : it.days === 7 ? '周卡' : it.days === 30 ? '月卡' : it.days === 90 ? '季卡' : '年卡';
+      d.innerHTML = '<div class="d">' + (it.days >= 3650 ? '永久' : lbl + ' · ' + it.days + ' 天') + '</div><div class="v">¥' + it.price + '<small> 元</small></div>';
       d.onclick = function () {
         Array.prototype.forEach.call(box.children, function (c) { c.className = 'box'; });
         d.className = 'box on';
@@ -198,7 +198,7 @@ footer a{color:var(--dim)}
       state.order = d.id;
       $('oid').textContent = d.id;
       $('amount').textContent = d.price;
-      $('days').textContent = d.days;
+      $('days').textContent = d.days >= 3650 ? '永久' : d.days + ' 天';
       $('panel').className = 'panel on';
       $('panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
       btn.textContent = '已生成订单';
@@ -287,7 +287,7 @@ footer a{color:var(--dim)}
         }
         $('oid').textContent = d.id;
         $('amount').textContent = d.price;
-        $('days').textContent = d.days;
+        $('days').textContent = d.days >= 3650 ? '永久' : d.days + ' 天';
         $('panel').className = 'panel on';
         $('waiting').textContent = '正在确认支付结果…';
         poll();
