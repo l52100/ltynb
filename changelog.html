@@ -43,17 +43,17 @@ footer a{color:var(--dim)}
 </head>
 <body>
 <nav class="site-nav"><div class="sn-in">
-<a class="sn-brand" href="index.html"><img src="avatar.jpg?v=3" alt="李太阳"><b>李太阳<i>☀</i></b></a>
-<div class="sn-tabs"><a href="index.html">首页</a><a href="download.html">下载页</a><a href="buy.html">自助购买</a><a class="on" href="changelog.html">更新日志</a></div>
-<a class="sn-cta" href="buy.html">自助购买卡密</a>
+<a class="sn-brand" href="index.html?v=2"><img src="avatar.jpg?v=3" alt="李太阳"><b>李太阳<i>☀</i></b></a>
+<div class="sn-tabs"><a href="index.html?v=2">首页</a><a href="download.html?v=2">下载页</a><a href="buy.html?v=2">自助购买</a><a class="on" href="changelog.html?v=2">更新日志</a></div>
+<a class="sn-cta" href="buy.html?v=2">自助购买卡密</a>
 </div></nav>
 <div class="wrap">
   <header>
     <h1>更新日志</h1>
     <div class="sub">三个工具的当前版本和这次改了什么 · 每次发版自动更新</div>
     <div class="btns">
-      <a class="btn btn-main" href="download.html">回下载页</a>
-      <a class="btn btn-ghost" href="index.html">回首页</a>
+      <a class="btn btn-main" href="download.html?v=2">回下载页</a>
+      <a class="btn btn-ghost" href="index.html?v=2">回首页</a>
     </div>
   </header>
 
@@ -75,7 +75,7 @@ footer a{color:var(--dim)}
   </div>
 
   <footer>
-    李太阳 ☀ 语音厅工具 · <a href="download.html">下载页</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)">湘ICP备2026059225号</a>
+    李太阳 ☀ 语音厅工具 · <a href="download.html?v=2">下载页</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)">湘ICP备2026059225号</a>
   </footer>
 </div>
 
@@ -108,7 +108,7 @@ footer a{color:var(--dim)}
         '<span class="ver">v' + clean(d.ver) + '</span></div>' +
         '<div class="note">' + (d.note || '本次为稳定性更新') + '</div>' +
         '<div class="meta">装好的老客户点「检查更新」即可升级，不用重新下载</div></div>' +
-        '<a class="dl" href="download.html">去下载 →</a>';
+        '<a class="dl" href="download.html?v=2">去下载 →</a>';
       el.innerHTML = html;
       box.appendChild(el);
     });
