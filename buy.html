@@ -97,6 +97,7 @@
     content:""; position:absolute; left:18%; right:18%; top:0; height:1px;
     background:linear-gradient(90deg, transparent, rgba(246,207,114,.55), transparent); opacity:.6;
   }
+  .card.card2{ padding:22px 26px 24px; }
   .sec-t{ font-size:13px; font-weight:800; letter-spacing:.08em; color:var(--gold2); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
   .sec-t::before{ content:""; width:5px; height:14px; border-radius:2px; background:linear-gradient(180deg,var(--gold2),var(--gold)); }
 
@@ -211,18 +212,19 @@
       <p class="lead">选产品 → 选时长 → 支付宝付款 → 自动发卡（几秒出结果）</p>
     </header>
 
-    <section class="card">
-      <div id="pick">
+    <section class="card" id="pick">
       <div class="sec-t">选产品</div>
       <div class="row" id="products"></div>
       <div class="note" id="pdesc"></div>
 
       <div class="sec-t" style="margin-top:20px">选时长</div>
       <div class="pk" id="packages"></div>
+    </section>
 
+    <section class="card card2" id="place">
+      <div class="sec-t">联系方式</div>
       <div class="field"><input id="contact" placeholder="填你的 QQ 或微信，方便找不到订单时联系你（可不填）" maxlength="40"></div>
       <button class="buy" id="buy">下一步：生成订单</button>
-      </div>
 
       <div class="panel" id="panel">
         <h3 id="ptitle">订单已生成</h3>
