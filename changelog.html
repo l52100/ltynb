@@ -170,7 +170,7 @@
     <header>
       <div class="logo"><i></i><b>李太阳 ☀</b> 出品</div>
       <h1>版本<span>更新日志</span></h1>
-      <p class="lead">三个工具的当前版本和这次改了什么 · 每次发版自动更新</p>
+      <p class="lead">各工具的最新版本和这次改了什么 · 每次发版自动更新</p>
     </header>
 
     <div id="list">
@@ -187,7 +187,7 @@
 
     <div class="tip">
       <b>怎么看版本号：</b>打开软件，标题栏或「设置」里就写着当前版本；点软件里的「检查更新」会直接升到上面这个版本，不用重新下载安装包。<br>
-      <b>这份日志怎么来的：</b>页面直接读三个产品自己的自动更新清单，你那边发新版，这里几秒内就跟着变，不会出现「页面写旧版、实际发新版」。
+      <b>这份日志怎么来的：</b>页面直接读每个产品自己的自动更新清单，你那边发新版，这里几秒内就跟着变，不会出现「页面写旧版、实际发新版」。
     </div>
 
     <footer>
@@ -203,13 +203,15 @@
   var META = {
     homework: { name: 'AI作业助理 Pro', icon: 'icon-homework.png?v=3' },
     baodeng:  { name: '智能爆灯 Pro',  icon: 'icon-baodeng.png?v=3' },
-    welcome:  { name: '接待管家 Pro',   icon: 'icon-welcome.png?v=3' }
+    welcome:  { name: '接待管家 Pro',   icon: 'icon-welcome.png?v=3' },
+    kge:      { name: '全民K歌登录助手', icon: 'icon-kge.png?v=1' }
   };
-  var ORDER = ['homework', 'baodeng', 'welcome'];
+  var ORDER = ['homework', 'baodeng', 'welcome', 'kge'];
   var FALLBACK = {
     homework: { ver: '1.99', note: '检查更新地址改为本站 ltynb.xyz，不再依赖阿里云 OSS' },
     baodeng:  { ver: '7.30', note: '检查更新地址改为本站 ltynb.xyz，不再依赖阿里云 OSS' },
-    welcome:  { ver: '6.1',  note: '检查更新地址改为本站 ltynb.xyz，不再依赖阿里云 OSS' }
+    welcome:  { ver: '6.1',  note: '检查更新地址改为本站 ltynb.xyz，不再依赖阿里云 OSS' },
+    kge:      { ver: '1.3.2', note: '点歌台页签改版，自动屏蔽客户端更新弹窗' }
   };
 
   function clean(v) { return String(v || '').replace(/[^\d.]/g, ''); }
