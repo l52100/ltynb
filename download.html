@@ -261,6 +261,29 @@
     .tips{ padding:18px 18px; }
     .kf{ flex-direction:column; text-align:center; padding:16px 14px; }
   }
+  /* 李太阳自用工具箱 + 密码弹窗 */
+  .selfbox{ background:linear-gradient(180deg, rgba(217,168,62,.10), rgba(217,168,62,.02) 46%, #13131d); border-color:rgba(217,168,62,.42); }
+  .selfbox:hover{ border-color:rgba(246,207,114,.75); }
+  .selfbox .self-badge{ display:inline-block; margin-left:8px; padding:2px 10px; border-radius:999px; font-size:11.5px; font-weight:800; letter-spacing:.08em; color:#241a04; background:linear-gradient(135deg,#ffe9a4,#f0b23c); vertical-align:3px; }
+  .selfbox .dl.locked{ background:linear-gradient(135deg,#f6cf72,#d9a83e); color:#1c1303; box-shadow:0 6px 18px rgba(217,168,62,.22); }
+  .selfbox .dl.locked svg{ width:15px; height:15px; flex:none; }
+  .pw-mask{ position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(5,5,10,.74); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  .pw-mask[hidden]{ display:none; }
+  .pw-box{ width:100%; max-width:380px; background:linear-gradient(180deg,#1a1a28,#13131d); border:1px solid rgba(246,207,114,.42); border-radius:18px; padding:24px 24px 20px; box-shadow:0 24px 60px rgba(0,0,0,.6); }
+  .pw-t{ display:flex; align-items:center; gap:9px; font-size:17px; font-weight:800; color:#fff; letter-spacing:.02em; }
+  .pw-t svg{ width:19px; height:19px; color:var(--gold2); flex:none; }
+  .pw-s{ font-size:12.5px; color:var(--sub); margin:8px 0 16px; line-height:1.7; }
+  .pw-in{ width:100%; height:46px; border-radius:12px; border:1px solid var(--line); background:#0e0e16; color:#fff; font:inherit; font-size:15px; padding:0 14px; outline:none; transition:border-color .16s, box-shadow .16s; }
+  .pw-in::placeholder{ color:var(--mute); }
+  .pw-in:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,168,62,.16); }
+  .pw-err{ min-height:20px; margin:8px 0 4px; font-size:12.5px; color:#ff7b7b; }
+  .pw-btns{ display:flex; gap:10px; margin-top:6px; }
+  .pw-btn{ flex:1 1 0; height:44px; border-radius:12px; border:1px solid var(--line); font:inherit; font-size:14px; font-weight:800; cursor:pointer; transition:filter .16s, background .16s, transform .12s; }
+  .pw-btn:disabled{ opacity:.55; cursor:default; }
+  .pw-btn.ghost{ background:var(--card2); color:var(--sub); }
+  .pw-btn.ghost:hover{ background:#22223a; color:#fff; }
+  .pw-btn.ok{ border-color:transparent; background:linear-gradient(135deg,#ffe9a4 0%, #fbd378 44%, #f0b23c 100%); color:#1c1303; }
+  .pw-btn.ok:hover{ filter:brightness(1.05); transform:translateY(-1px); }
 </style>
 </head>
 <body>
@@ -458,10 +481,10 @@
         <img class="appicon" src="icon-dianyin.png?v=1" alt="电音助手">
         <div class="w-title">
           <div class="name">电音助手</div>
-          <div class="ver">最新版 <b>v3.0</b> · Win 10/11 · 官方下载链接</div>
+          <div class="ver">最新版 <b>v3.0</b> · Win 10/11 · 官方安装包直链</div>
         </div>
         <div class="w-act">
-          <a class="dl" href="http://setup.adianyin.com/download.php?file=15568_%E6%96%B0%E7%89%88%E7%94%B5%E9%9F%B3%E5%8A%A9%E6%89%8B%E5%AE%89%E8%A3%85%E5%8C%85_20261217024227_2af087" target="_blank" rel="noopener">下载 安装包 <small>3.2 MB</small></a>
+          <a class="dl" href="/dl/dianyin" download="dianji_zhushou_v3.0.0_20261217.exe">下载 安装包 <small>3.2 MB</small></a>
         </div>
       </div>
       <p class="desc">电音助手：唱歌 / 开播用的电音音效工具，装好登录即可使用。官方下单最低 10 元/月；下单后带着订单截图找客服咨询，续费只需 5 元/月。</p>
@@ -471,6 +494,33 @@
         <span class="tag">六个月 ¥30</span>
         <span class="tag">一年 ¥60</span>
         <span class="tag">永久 ¥300</span>
+      </div>
+      <div class="cnt">已下载 <b id="c-dianyin">—</b> 次</div>
+    </section>
+
+    <div class="sec-t"><span>自用</span></div>
+
+    <section class="app wide selfbox">
+      <div class="w-head">
+        <img class="appicon" src="icon-self.png?v=1" alt="李太阳自用工具箱">
+        <div class="w-title">
+          <div class="name">李太阳自用工具箱<span class="self-badge">自用</span></div>
+          <div class="ver">当前版本 <b>v1.0.34</b> · Win 10/11 · 29.3 MB · 下载需要密码</div>
+        </div>
+        <div class="w-act">
+          <a class="dl locked" href="javascript:void(0)" id="selfDl" role="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            输入密码下载 <small>29.3 MB</small>
+          </a>
+        </div>
+      </div>
+      <p class="desc">李太阳自己用的工具箱，装机、调音都在用它，<b>不对外，下载需要密码</b>。</p>
+      <div class="tags">
+        <span class="tag">仅自己用</span>
+        <span class="tag">下载需密码</span>
+        <span class="tag">v1.0.34</span>
+        <span class="tag">Win 10/11</span>
+        <span class="tag">29.3 MB</span>
       </div>
     </section>
 
@@ -582,11 +632,27 @@
   </div>
 </div>
 
+<div class="pw-mask" id="pwMask" hidden>
+  <div class="pw-box" role="dialog" aria-modal="true" aria-labelledby="pwT">
+    <div class="pw-t" id="pwT">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      李太阳自用工具箱
+    </div>
+    <div class="pw-s">这个包只有自己用，输入下载密码才能拿到文件。</div>
+    <input class="pw-in" id="pwIn" type="password" placeholder="下载密码" autocomplete="off">
+    <div class="pw-err" id="pwErr" aria-live="polite"></div>
+    <div class="pw-btns">
+      <button class="pw-btn ghost" id="pwCancel" type="button">取消</button>
+      <button class="pw-btn ok" id="pwOk" type="button">解锁下载</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   // 真实下载次数：点「下载安装包」时服务器 +1，刷新页面不会变。
   // 数字来自 /dl/counts.json（nginx 反代到本机 dlcnt 服务）。
-  var LAST = { homework: 228, baodeng: 151, welcome: 113, kge: 60 };
+  var LAST = { homework: 228, baodeng: 151, welcome: 113, kge: 60, dianyin: 0 };
   function paint(k, n) {
     var el = document.getElementById('c-' + k);
     if (el) el.textContent = n.toLocaleString('en-US');
@@ -600,6 +666,40 @@
       });
     })
     .catch(function () {});
+})();
+</script>
+<script>
+(function () {
+  // 李太阳自用工具箱：点按钮 → 输入密码 → 服务器校验 → 取临时签名链接下载
+  var mask = document.getElementById('pwMask');
+  var inp = document.getElementById('pwIn');
+  var err = document.getElementById('pwErr');
+  var okBtn = document.getElementById('pwOk');
+  var openBtn = document.getElementById('selfDl');
+  if (!mask || !inp || !err || !okBtn || !openBtn) return;
+  function openPw() { err.textContent = ''; inp.value = ''; mask.hidden = false; setTimeout(function () { inp.focus(); }, 40); }
+  function closePw() { mask.hidden = true; okBtn.disabled = false; }
+  function submit() {
+    var pwd = inp.value.trim();
+    if (!pwd) { err.textContent = '请输入下载密码'; inp.focus(); return; }
+    err.textContent = '';
+    okBtn.disabled = true;
+    fetch('/dl/self?pwd=' + encodeURIComponent(pwd), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        okBtn.disabled = false;
+        if (d && d.ok && d.url) { closePw(); window.location.href = d.url; return; }
+        err.textContent = (d && d.msg) ? d.msg : '密码不对';
+        inp.select();
+      })
+      .catch(function () { okBtn.disabled = false; err.textContent = '网络不太好，再试一次'; });
+  }
+  openBtn.addEventListener('click', function (e) { e.preventDefault(); openPw(); });
+  document.getElementById('pwCancel').addEventListener('click', closePw);
+  mask.addEventListener('click', function (e) { if (e.target === mask) closePw(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mask.hidden) closePw(); });
+  okBtn.addEventListener('click', submit);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
 })();
 </script>
 <script src="/site-fx.js?v=1" defer></script>
