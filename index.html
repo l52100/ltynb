@@ -6,235 +6,556 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>李太阳 ☀ 语音厅工具站</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
   :root{
-    --bg:#0d0d12; --gold:#d9a83e; --gold2:#f6cf72;
-    --txt:#f0f0f5; --sub:#8b8b9c; --mute:#5a5a6b;
-    --green:#23a55e; --green2:#2dbe72;
+    --bg:#0b0b11; --bg2:#101019; --card:#15151f; --card2:#1b1b28;
+    --line:#252536; --line2:#30304a;
+    --txt:#f2f1f6; --sub:#9b99ae; --mute:#67657c;
+    --gold:#d9a83e; --gold2:#f6cf72;
+    --green:#22c55e; --green2:#3ee08a;
   }
-  html,body{ height:100%; }
+  html{ scroll-behavior:smooth; overflow-x:hidden; }
   body{
-    background:var(--bg); color:var(--txt); overflow:hidden;
+    background:var(--bg); color:var(--txt); min-height:100vh; overflow-x:hidden; max-width:100%;
     font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    display:flex; align-items:center; justify-content:center;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
   }
-
-  /* 背后那团太阳光 */
-  .sun{
-    position:fixed; left:50%; top:44%; width:1000px; height:1000px;
-    margin-left:-500px; margin-top:-500px; pointer-events:none; z-index:0;
-    background:radial-gradient(circle, rgba(217,168,62,.20) 0%, rgba(217,168,62,.09) 28%, rgba(217,168,62,0) 62%);
-    animation:breathe 7s ease-in-out infinite;
+  /* 背景：金色光晕 + 细网格 */
+  .bg-fx{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .bg-fx::before{
+    content:""; position:absolute; left:50%; top:-260px; width:1100px; height:1100px; margin-left:-550px;
+    background:radial-gradient(circle, rgba(217,168,62,.16) 0%, rgba(217,168,62,.06) 32%, rgba(217,168,62,0) 62%);
   }
-  .sun::after{
-    content:""; position:absolute; left:50%; top:50%; width:340px; height:340px;
-    margin-left:-170px; margin-top:-170px; border-radius:50%;
-    background:radial-gradient(circle, rgba(246,207,114,.18), rgba(246,207,114,0) 70%);
-    filter:blur(6px);
-  }
-  @keyframes breathe{
-    0%,100%{ transform:scale(1); opacity:.85; }
-    50%    { transform:scale(1.09); opacity:1; }
-  }
-
-  /* 细网格，衬科技感 */
-  .grid{
-    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  .bg-fx::after{
+    content:""; position:absolute; inset:0; opacity:.55;
     background-image:
       linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
     background-size:56px 56px;
-    mask-image:radial-gradient(circle at 50% 42%, #000 12%, transparent 72%);
-    -webkit-mask-image:radial-gradient(circle at 50% 42%, #000 12%, transparent 72%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 46% at 50% 0%, #000 10%, transparent 78%);
+    mask-image:radial-gradient(ellipse 70% 46% at 50% 0%, #000 10%, transparent 78%);
   }
+  .wrap{ position:relative; z-index:1; }
 
-  .stage{
-    position:relative; z-index:1; text-align:center;
-    padding:24px; max-width:760px;
-    animation:rise .9s cubic-bezier(.2,.7,.3,1) both;
+  /* 顶部导航 */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,11,17,.78); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.06);
   }
-  @keyframes rise{
-    from{ opacity:0; transform:translateY(22px); }
-    to  { opacity:1; transform:none; }
+  .nav-in{ max-width:1120px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; gap:26px; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; flex:none; }
+  .brand img{ width:32px; height:32px; border-radius:50%; object-fit:cover; display:block; border:1.5px solid rgba(246,207,114,.65); }
+  .brand b{ font-size:15.5px; font-weight:800; color:#fff; letter-spacing:.02em; }
+  .brand b i{ font-style:normal; color:var(--gold2); margin-left:3px; }
+  .tabs{ display:flex; align-items:center; gap:4px; margin-left:6px; }
+  .tabs a{
+    text-decoration:none; font-size:13.5px; font-weight:600; color:var(--sub);
+    padding:7px 14px; border-radius:999px; transition:color .16s, background .16s; white-space:nowrap;
   }
+  .tabs a:hover{ color:#fff; background:rgba(255,255,255,.05); }
+  .tabs a.on{ color:var(--gold2); background:rgba(217,168,62,.12); box-shadow:inset 0 0 0 1px rgba(217,168,62,.32); }
+  .nav-cta{
+    margin-left:auto; display:inline-flex; align-items:center; gap:7px; flex:none;
+    height:38px; padding:0 18px; border-radius:999px; text-decoration:none;
+    font-size:13px; font-weight:800; color:#12120f;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));
+    box-shadow:0 6px 18px rgba(217,168,62,.22), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .16s, filter .16s;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); filter:brightness(1.06); }
+  .nav-cta svg{ width:14px; height:14px; }
 
+  /* Hero */
+  .hero{ max-width:1120px; margin:0 auto; padding:84px 24px 64px; display:grid; grid-template-columns:1.06fr .94fr; gap:56px; align-items:center; }
   .badge{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:12px; letter-spacing:.22em; color:var(--mute);
-    border:1px solid #26262f; border-radius:999px;
-    padding:7px 16px; margin-bottom:34px;
+    display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.2em;
+    color:var(--mute); border:1px solid #262636; border-radius:999px; padding:7px 15px; margin-bottom:26px;
+    background:rgba(255,255,255,.02);
   }
-  .badge i{ width:6px; height:6px; border-radius:50%; background:var(--gold); display:block; }
-
-  /* 头像：金色描边 + 外发光 */
-  .ava{
-    width:132px; height:132px; margin:0 auto 26px; position:relative;
-    border-radius:50%; padding:3px;
-    background:linear-gradient(145deg, var(--gold2), rgba(217,168,62,.18) 55%, rgba(255,255,255,.12));
-    box-shadow:0 0 46px rgba(217,168,62,.3), 0 12px 30px rgba(0,0,0,.55);
-    animation:halo 6s ease-in-out infinite;
-  }
-  .ava img{
-    width:100%; height:100%; border-radius:50%; object-fit:cover;
-    display:block; background:#1a1a22;
-  }
-  @keyframes halo{
-    0%,100%{ box-shadow:0 0 40px rgba(217,168,62,.24), 0 12px 30px rgba(0,0,0,.55); }
-    50%    { box-shadow:0 0 62px rgba(246,207,114,.42), 0 12px 30px rgba(0,0,0,.55); }
-  }
-
+  .badge i{ width:6px; height:6px; border-radius:50%; background:var(--gold); display:block; box-shadow:0 0 8px rgba(217,168,62,.8); }
   h1{
-    font-size:clamp(54px, 11vw, 104px); font-weight:800;
-    letter-spacing:-3px; line-height:1.02; margin-bottom:14px;
-    background:linear-gradient(135deg,#fff 8%, var(--gold2) 46%, var(--gold) 78%);
+    font-size:clamp(40px, 5.2vw, 64px); font-weight:800; line-height:1.16; letter-spacing:-1.5px;
+    margin-bottom:20px; color:#fff;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,#fff 0%, var(--gold2) 38%, var(--gold) 82%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 18px rgba(217,168,62,.22));
   }
-  h1 .sunmark{
-    font-size:.56em; vertical-align:.16em; margin-left:.1em;
-    -webkit-text-fill-color:var(--gold2);
-  }
-
-  .tagline{
-    font-size:clamp(15px,2.1vw,19px); color:#c9c9d6; margin-bottom:38px;
-    letter-spacing:.4px;
-  }
-  .tagline b{ color:var(--gold2); font-weight:600; }
-
-  .creed{
-    list-style:none;
-    display:flex; flex-direction:column; gap:13px;
-    text-align:left; margin:0 auto 42px; width:fit-content;
-  }
-  .creed li{
-    font-size:14.5px; color:var(--sub); line-height:1.7;
-    padding-left:16px; position:relative;
-  }
-  .creed li::before{
-    content:""; position:absolute; left:0; top:9px;
-    width:2px; height:13px; border-radius:2px; background:#3a3a48;
-  }
-  .creed b{
-    color:var(--gold2); font-weight:700;
-    display:inline-block; min-width:92px; margin-right:8px;
-  }
-
+  .lead{ font-size:16.5px; line-height:1.95; color:#b6b4c7; max-width:500px; margin-bottom:32px; }
+  .lead b{ color:var(--gold2); font-weight:700; }
+  .acts{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
   .enter{
-    display:inline-flex; align-items:center; justify-content:center; gap:11px;
-    height:58px; padding:0 44px; border-radius:999px;
-    text-decoration:none; font-size:16px; font-weight:700; letter-spacing:.14em;
-    color:#12120f; background:linear-gradient(135deg,var(--gold2),var(--gold));
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    height:56px; padding:0 38px; border-radius:999px; text-decoration:none;
+    font-size:15.5px; font-weight:800; letter-spacing:.12em; color:#12120f;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));
     box-shadow:0 10px 34px rgba(217,168,62,.26), inset 0 1px 0 rgba(255,255,255,.5);
-    transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    transition:transform .18s, box-shadow .18s, filter .18s;
   }
-  .enter:hover{
-    transform:translateY(-2px); filter:brightness(1.06);
-    box-shadow:0 16px 42px rgba(217,168,62,.4), inset 0 1px 0 rgba(255,255,255,.6);
-  }
-  .enter:active{ transform:translateY(0); }
-  .enter svg{ width:18px; height:18px; }
-
-  .foot{
-    margin-top:26px; font-size:12.5px; color:var(--mute); letter-spacing:.05em;
-  }
-  .foot span{ color:#3d3d49; margin:0 7px; }
-  .foot .icp{
-    display:inline-block; margin-top:9px; color:#4a4a58; text-decoration:none;
-    font-size:12px; letter-spacing:.04em;
-    border-bottom:1px solid rgba(255,255,255,.1); transition:color .2s, border-color .2s;
-  }
-  .foot .icp:hover{ color:var(--gold2); border-bottom-color:var(--gold2); }
-
-  .skip{
-    position:fixed; top:22px; right:26px; z-index:3;
-    font-size:12px; color:#4e4e5c; text-decoration:none;
-    border-bottom:1px solid transparent; transition:color .18s, border-color .18s;
-  }
-  .skip:hover{ color:var(--sub); border-bottom-color:#3a3a46; }
-
-  .acts{ display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .enter:hover{ transform:translateY(-2px); filter:brightness(1.06); box-shadow:0 16px 42px rgba(217,168,62,.4), inset 0 1px 0 rgba(255,255,255,.6); }
+  .enter svg{ width:17px; height:17px; }
   .mini{
-    display:inline-flex; align-items:center; height:44px; padding:0 20px; border-radius:999px;
-    border:1px solid rgba(217,168,62,.42); color:var(--gold2); font-size:13.5px; font-weight:700;
-    text-decoration:none; transition:.18s; white-space:nowrap;
+    display:inline-flex; align-items:center; height:52px; padding:0 24px; border-radius:999px;
+    border:1px solid rgba(217,168,62,.42); color:var(--gold2); font-size:14px; font-weight:700;
+    text-decoration:none; transition:.18s; white-space:nowrap; background:rgba(217,168,62,.04);
   }
-  .mini:hover{ background:rgba(217,168,62,.12); border-color:rgba(217,168,62,.7); }
+  .mini:hover{ background:rgba(217,168,62,.12); border-color:rgba(217,168,62,.72); transform:translateY(-1px); }
+  .stats{ display:flex; align-items:center; gap:0; margin-top:40px; }
+  .stat{ padding:0 26px; border-left:1px solid rgba(255,255,255,.09); }
+  .stat:first-child{ padding-left:0; border-left:none; }
+  .stat b{ display:block; font-size:24px; font-weight:800; color:#fff; letter-spacing:-.3px; line-height:1.2; }
+  .stat b em{ font-style:normal; color:var(--gold2); }
+  .stat span{ display:block; font-size:12px; color:var(--mute); margin-top:4px; letter-spacing:.06em; }
+
+  /* Hero 右侧工具箱 */
+  .deck-wrap{ position:relative; }
+  .deck-wrap::before{
+    content:""; position:absolute; left:50%; top:50%; width:100%; max-width:520px; aspect-ratio:1/1;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(217,168,62,.18) 0%, rgba(217,168,62,.05) 40%, rgba(217,168,62,0) 68%);
+    pointer-events:none;
+  }
+  .deck{
+    position:relative; border-radius:22px; padding:20px;
+    background:linear-gradient(180deg, rgba(27,27,42,.92), rgba(18,18,28,.94));
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+    animation:float 7s ease-in-out infinite;
+  }
+  @keyframes float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
+  .deck-top{ display:flex; align-items:center; gap:7px; padding:0 4px 14px; }
+  .deck-top i{ width:9px; height:9px; border-radius:50%; background:#34344a; display:block; }
+  .deck-top i:first-child{ background:#e0655a; } .deck-top i:nth-child(2){ background:#e0b04a; } .deck-top i:nth-child(3){ background:#48b96a; }
+  .deck-top span{ margin-left:8px; font-size:11.5px; color:var(--mute); letter-spacing:.1em; }
+  .row{
+    display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:13px;
+    background:rgba(255,255,255,.032); border:1px solid rgba(255,255,255,.05); margin-top:8px;
+  }
+  .row img{ width:38px; height:38px; border-radius:10px; flex:none; display:block; object-fit:cover; }
+  .row .t{ flex:1; min-width:0; }
+  .row .t b{ display:block; font-size:13.5px; font-weight:700; color:#f3f2f8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row .t > span{ display:block; font-size:12px; color:#84829a; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row .st{ display:inline-flex; align-items:center; gap:5px; font-size:11px; color:#7ee0a4; flex:none; }
+  .row .st i{ width:6px; height:6px; border-radius:50%; background:var(--green2); box-shadow:0 0 8px rgba(62,224,138,.7); }
+  .pro{ background:linear-gradient(90deg,#ffb83d,#ff6a00); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800; }
+  .row .pro{ display:inline; background:none; -webkit-background-clip:border-box; background-clip:border-box; color:#ffb04a; -webkit-text-fill-color:#ffb04a; }
+
+  /* 通用 section */
+  section.blk{ max-width:1120px; margin:0 auto; padding:64px 24px; }
+  .sec-head{ text-align:center; margin-bottom:38px; }
+  .sec-head .eyebrow{ font-size:11.5px; letter-spacing:.3em; color:var(--gold); font-weight:700; margin-bottom:12px; }
+  .sec-head h2{ font-size:clamp(24px, 3vw, 34px); font-weight:800; letter-spacing:-.5px; color:#fff; margin-bottom:12px; }
+  .sec-head p{ font-size:14.5px; color:var(--sub); line-height:1.8; }
+
+  /* 产品卡 */
+  .grid3{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+  .app{
+    position:relative; display:flex; flex-direction:column; padding:26px; border-radius:20px;
+    background:linear-gradient(180deg, #171724, #13131d); border:1px solid var(--line);
+    transition:transform .18s, border-color .18s, box-shadow .18s;
+  }
+  .app:hover{ transform:translateY(-4px); border-color:rgba(217,168,62,.38); box-shadow:0 18px 44px rgba(0,0,0,.4); }
+  .head{ display:flex; align-items:center; gap:13px; margin-bottom:16px; }
+  .appicon{ width:52px; height:52px; border-radius:13px; flex:none; display:block; object-fit:cover; }
+  .name{ font-size:18px; font-weight:800; letter-spacing:.01em; color:#fff; }
+  .ver{ font-size:12px; color:var(--mute); margin-top:3px; }
+  .ver b{ color:var(--green2); font-weight:600; }
+  .desc{ font-size:13.5px; line-height:1.85; color:var(--sub); flex:1; margin-bottom:16px; }
+  .desc em{ font-style:normal; color:#c3c1d3; }
+  .tags{ display:flex; flex-wrap:wrap; gap:5px; margin-bottom:18px; }
+  .tag{ font-size:11.5px; color:#a9a7bc; background:var(--card2); border:1px solid var(--line); padding:3px 8px; border-radius:6px; }
+  .row-act{ display:flex; align-items:center; gap:9px; }
+  .dl{
+    flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px;
+    border-radius:11px; text-decoration:none; font-size:14px; font-weight:700; color:#fff;
+    background:linear-gradient(135deg,var(--green2),var(--green));
+    box-shadow:0 6px 18px rgba(34,197,94,.18); transition:filter .16s, transform .16s;
+  }
+  .dl:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+  .dl svg{ width:15px; height:15px; }
+  .guide{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:44px; padding:0 16px;
+    border-radius:11px; text-decoration:none; font-size:13px; font-weight:700; color:var(--gold2);
+    border:1px solid rgba(217,168,62,.4); background:rgba(217,168,62,.07); transition:.16s; white-space:nowrap;
+  }
+  .guide:hover{ background:rgba(217,168,62,.16); border-color:rgba(217,168,62,.75); }
+  .guide svg{ width:13px; height:13px; }
+
+  /* 两款横版 */
+  .grid2{ display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; margin-top:20px; }
+  .app.wide .head{ margin-bottom:14px; }
+  .app.wide .desc{ flex:none; margin-bottom:14px; }
+  .app.wide .tags{ margin-bottom:16px; }
+
+  /* 为什么 */
+  .why{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .why-card{
+    padding:22px 20px; border-radius:16px; background:rgba(21,21,31,.72);
+    border:1px solid var(--line); transition:border-color .18s, transform .18s;
+  }
+  .why-card:hover{ border-color:rgba(217,168,62,.34); transform:translateY(-2px); }
+  .why-ic{
+    width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    background:rgba(217,168,62,.12); color:var(--gold2); margin-bottom:14px;
+  }
+  .why-ic svg{ width:19px; height:19px; }
+  .why-card h3{ font-size:15px; font-weight:800; color:#fff; margin-bottom:7px; }
+  .why-card p{ font-size:12.8px; line-height:1.8; color:var(--sub); }
+
+  /* 购买横幅 */
+  .buyblk{ max-width:1120px; margin:0 auto; padding:24px 24px 0; }
+  .buybar{
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:22px 26px; border-radius:20px; text-decoration:none;
+    background:linear-gradient(100deg, rgba(62,224,138,.13), rgba(34,197,94,.06) 46%, rgba(240,183,64,.1));
+    border:1px solid rgba(62,224,138,.42); transition:.18s;
+  }
+  .buybar:hover{ border-color:var(--green2); transform:translateY(-2px); box-shadow:0 12px 34px rgba(34,197,94,.16); }
+  .buybar-ic{
+    width:46px; height:46px; flex:none; border-radius:13px; display:flex; align-items:center; justify-content:center;
+    background:rgba(62,224,138,.16); color:var(--green2);
+  }
+  .buybar-ic svg{ width:24px; height:24px; }
+  .buybar-t{ flex:1; min-width:220px; }
+  .buybar-t b{ display:block; font-size:17px; font-weight:800; color:#fff; letter-spacing:.01em; }
+  .buybar-t span{ display:block; font-size:13px; color:var(--sub); margin-top:4px; }
+  .buybar-go{
+    flex:none; height:44px; padding:0 28px; border-radius:999px; display:inline-flex; align-items:center;
+    font-size:14.5px; font-weight:800; color:#04210f; background:linear-gradient(135deg,var(--green2),var(--green));
+    box-shadow:0 8px 22px rgba(34,197,94,.24);
+  }
+
+  /* 客服 */
   .kf{
-    margin:24px auto 0; display:inline-flex; gap:12px; align-items:center; text-align:left;
-    padding:10px 16px 10px 10px; border-radius:14px;
-    border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.028);
+    margin:0 auto; display:flex; gap:16px; align-items:center; max-width:540px;
+    padding:16px 20px 16px 16px; border-radius:18px;
+    border:1px solid var(--line); background:var(--card);
   }
-  .kf-qrs{ display:flex; gap:8px; flex:none; }
+  .kf-qrs{ display:flex; gap:10px; flex:none; }
   .kf-qrs figure{ margin:0; }
-  .kf-qrs figcaption{ text-align:center; font-size:10.5px; color:var(--sub); margin-top:3px; }
-  .kf img{ width:66px; height:66px; display:block; border-radius:8px; background:#fff; padding:3px; }
-  .kf b{ display:block; font-size:13px; color:var(--txt); font-weight:700; }
-  .kf span{ display:block; font-size:12px; color:var(--sub); margin-top:3px; }
-  @media (max-width:560px){
-    .kf{ gap:10px; padding:8px 12px 8px 8px; }
-    .kf img{ width:60px; height:60px; }
-  }  @media (max-height:780px){
-    body{ overflow-y:auto; overflow-x:hidden; align-items:flex-start; }
-    .stage{ padding:28px 24px 40px; }
+  .kf img{ width:84px; height:84px; display:block; border-radius:10px; background:#fff; padding:4px; }
+  .kf b{ display:block; font-size:15px; color:#fff; font-weight:800; }
+  .kf span{ display:block; font-size:12.8px; color:var(--sub); margin-top:6px; line-height:1.75; }
+
+  /* 页脚 */
+  footer{ margin-top:56px; border-top:1px solid rgba(255,255,255,.06); padding:34px 24px 40px; text-align:center; }
+  .foot-links{ display:flex; justify-content:center; gap:22px; flex-wrap:wrap; margin-bottom:16px; }
+  .foot-links a{ font-size:12.5px; color:var(--sub); text-decoration:none; transition:color .16s; }
+  .foot-links a:hover{ color:var(--gold2); }
+  .foot-copy{ font-size:12px; color:var(--mute); line-height:2; }
+  .foot-copy a{ color:var(--mute); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.12); transition:color .16s, border-color .16s; }
+  .foot-copy a:hover{ color:var(--gold2); border-color:var(--gold2); }
+
+  /* 响应式 */
+  @media (max-width:980px){
+    .hero{ grid-template-columns:1fr; gap:44px; padding-top:56px; }
+    .deck-wrap{ max-width:560px; margin:0 auto; width:100%; }
+    .grid3{ grid-template-columns:1fr; }
+    .grid2{ grid-template-columns:1fr; }
+    .why{ grid-template-columns:repeat(2, 1fr); }
   }
-  @media (max-width:560px){
-    body{ overflow-y:auto; overflow-x:hidden; align-items:flex-start; }
-    .stage{ padding:26px 20px 34px; width:100%; }
-    h1{ letter-spacing:-1.5px; }
-    .enter{ height:50px; padding:0 22px; font-size:14.5px; letter-spacing:.1em; }
-    .mini{ height:42px; padding:0 15px; font-size:12.5px; }
-    .acts{ width:100%; }
-    .creed{ width:100%; max-width:300px; gap:14px; margin-bottom:30px; }
-    .creed li{ font-size:13.5px; }
-    .creed b{ display:block; min-width:0; margin:0 0 2px; }
-    .skip{ display:none; }
-    .kf{ max-width:100%; flex-direction:column; text-align:center; padding:14px 12px; }
-    .kf div{ min-width:0; }
+  @media (max-width:680px){
+    .nav-in{ padding:0 16px; gap:10px; height:58px; }
+    .tabs{ display:none; }
+    .brand b{ font-size:14.5px; }
+    .nav-cta{ height:34px; padding:0 14px; font-size:12px; }
+    .hero{ padding:40px 18px 44px; }
+    h1{ letter-spacing:-.6px; }
+    .lead{ font-size:15px; }
+    .enter{ height:50px; padding:0 26px; font-size:14px; }
+    .mini{ height:46px; padding:0 18px; font-size:13px; }
+    .stats{ margin-top:30px; flex-wrap:wrap; row-gap:14px; }
+    .stat{ padding:0 14px; }
+    .stat b{ font-size:19px; }
+    .stat span{ font-size:11px; }
+    section.blk{ padding:44px 18px; }
+    .app{ padding:20px; }
+    .why{ grid-template-columns:1fr; }
+    .buyblk{ padding:8px 18px 0; }
+    .buybar{ padding:18px; gap:12px; }
+    .buybar-go{ width:100%; justify-content:center; }
+    .kf{ flex-direction:column; text-align:center; padding:18px 14px; }
+    .deck{ padding:14px; }
+    .row{ padding:9px 10px; gap:10px; }
+    .row .st{ display:none; }
   }
   @media (prefers-reduced-motion: reduce){
-    .sun, .stage{ animation:none; }
+    html{ scroll-behavior:auto; }
+    .deck{ animation:none; }
   }
 </style>
 </head>
 <body>
+<div class="bg-fx"></div>
+<div class="wrap">
 
-<div class="sun"></div>
-<div class="grid"></div>
-<a class="skip" href="download.html">直接进下载页 →</a>
-
-<div class="stage">
-  <div class="ava"><img src="avatar.jpg?v=3" alt="李太阳"></div>
-  <div class="badge"><i></i>语音厅 · 主播自用工具</div>
-
-  <h1>李太阳<span class="sunmark">☀</span></h1>
-  <p class="tagline">在语音厅，我<b>不用手干活</b>，我用工具干活</p>
-
-  <ul class="creed">
-    <li><b>AI写作业</b>AI帮写，一晚上几百条私信，条条不重样</li>
-    <li><b>内置爆灯</b>内置到开播助手，不影响打字，鼠标键盘都是你的</li>
-    <li><b>欢迎助手</b>人一进来就欢迎，礼物一到就感谢，情绪价值拉满</li>
-  </ul>
-
-  <div class="acts">
-    <a class="enter" href="download.html">
-      进 去 看 看
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-    </a>
-    <a class="mini" href="buy.html">自助购买卡密</a>
-  </div>
-
-  <div class="kf">
-    <div class="kf-qrs">
-      <figure><img src="/shop/pay/service-sq.jpg?v=1" alt="微信二维码"></figure>
-      <figure><img src="/shop/pay/service-qq.jpg?v=1" alt="QQ二维码"></figure>
+  <nav class="nav">
+    <div class="nav-in">
+      <a class="brand" href="index.html">
+        <img src="avatar.jpg?v=3" alt="李太阳">
+        <b>李太阳<i>☀</i></b>
+      </a>
+      <div class="tabs">
+        <a class="on" href="index.html">首页</a>
+        <a href="#tools">全部工具</a>
+        <a href="download.html">下载页</a>
+        <a href="buy.html">自助购买</a>
+        <a href="changelog.html">更新日志</a>
+      </div>
+      <a class="nav-cta" href="download.html">
+        下载工具
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6"/></svg>
+      </a>
     </div>
-    <div><b>售后 / 客服（微信 · QQ）</b><span>扫码加我，卡密问题、换绑、续费都能找</span></div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-l">
+      <div class="badge"><i></i>语音厅 · 主播自用工具</div>
+      <h1>在语音厅，<br><span class="grad">我不用手干活</span></h1>
+      <p class="lead">我用工具干活。写作业、爆灯、接待、K歌登录、电音——<b>五款自己直播天天在用</b>的工具，纯接口直发，不抢鼠标键盘，不耽误你直播。</p>
+      <div class="acts">
+        <a class="enter" href="download.html">
+          进去看看
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="mini" href="buy.html">自助购买卡密</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5<em> 款</em></b><span>自用工具</span></div>
+        <div class="stat"><b id="total-dl">—</b><span>累计下载</span></div>
+        <div class="stat"><b>¥3<em> 起</em></b><span>天卡 · 自动发卡</span></div>
+      </div>
+    </div>
+
+    <div class="deck-wrap">
+      <div class="deck">
+        <div class="deck-top"><i></i><i></i><i></i><span>我的工具箱 · Win 10/11</span></div>
+        <div class="row">
+          <img src="icon-homework.png?v=3" alt="AI作业助理 Pro">
+          <div class="t"><b>AI作业助理 <span class="pro">Pro</span></b><span>批量写作业私信 · 免客户端双通道</span></div>
+          <div class="st"><i></i>在用</div>
+        </div>
+        <div class="row">
+          <img src="icon-baodeng.png?v=3" alt="智能爆灯 Pro">
+          <div class="t"><b>智能爆灯 <span class="pro">Pro</span></b><span>公屏自动爆灯 · 纯接口直发</span></div>
+          <div class="st"><i></i>在用</div>
+        </div>
+        <div class="row">
+          <img src="icon-welcome.png?v=3" alt="接待管家 Pro">
+          <div class="t"><b>接待管家 <span class="pro">Pro</span></b><span>进厅欢迎 · 送礼感谢 · 循环喊话</span></div>
+          <div class="st"><i></i>在用</div>
+        </div>
+        <div class="row">
+          <img src="icon-kge.png?v=1" alt="全民K歌登录助手">
+          <div class="t"><b>全民K歌登录助手</b><span>免扫码登录 · 内置点歌台</span></div>
+          <div class="st"><i></i>在用</div>
+        </div>
+        <div class="row">
+          <img src="icon-dianyin.png?v=1" alt="电音助手">
+          <div class="t"><b>电音助手</b><span>唱歌 / 开播电音音效</span></div>
+          <div class="st"><i></i>在用</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 工具 -->
+  <section class="blk" id="tools">
+    <div class="sec-head">
+      <div class="eyebrow">TOOLS</div>
+      <h2>五款工具，覆盖语音厅全流程</h2>
+      <p>每一款都是自己直播时真用得上才做的，下载页有完整介绍和图文说明。</p>
+    </div>
+
+    <div class="grid3">
+      <section class="app">
+        <div class="head">
+          <img class="appicon" src="icon-homework.png?v=3" alt="AI作业助理 Pro">
+          <div>
+            <div class="name">AI作业助理 <b class="pro">Pro</b></div>
+            <div class="ver">当前版本 <b>v1.99</b> · Win 10/11</div>
+          </div>
+        </div>
+        <p class="desc">批量给游客写作业私信，<em>免客户端 / 挂客户端双通道</em>。自动扫厅取人、先干跑预览再发，台账去重、锁定名单、白名单一样不少；文案一人一条不重样，还带一键续火花。</p>
+        <div class="tags">
+          <span class="tag">免客户端</span><span class="tag">自动扫厅</span><span class="tag">干跑预览</span><span class="tag">挂客户端</span>
+        </div>
+        <div class="row-act">
+          <a class="dl" href="/dl/homework">下载安装包<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6"/></svg></a>
+          <a class="guide" href="guide-homework.html">使用说明 →</a>
+        </div>
+      </section>
+
+      <section class="app">
+        <div class="head">
+          <img class="appicon" src="icon-baodeng.png?v=3" alt="智能爆灯 Pro">
+          <div>
+            <div class="name">智能爆灯 <b class="pro">Pro</b></div>
+            <div class="ver">当前版本 <b>v7.30</b> · Win 10/11</div>
+          </div>
+        </div>
+        <p class="desc">往当前语音厅公屏自动发爆灯表情，<em>走平台接口直发</em>，不点客户端、不抢输入框、不占光标。间隔自己调、没开播自动等，一开播立刻发，旁边直播打字都不受影响。</p>
+        <div class="tags">
+          <span class="tag">纯接口</span><span class="tag">可调间隔</span><span class="tag">自动等开播</span><span class="tag">托盘常驻</span>
+        </div>
+        <div class="row-act">
+          <a class="dl" href="/dl/baodeng">下载安装包<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6"/></svg></a>
+          <a class="guide" href="guide-baodeng.html">使用说明 →</a>
+        </div>
+      </section>
+
+      <section class="app">
+        <div class="head">
+          <img class="appicon" src="icon-welcome.png?v=3" alt="接待管家 Pro">
+          <div>
+            <div class="name">接待管家 <b class="pro">Pro</b></div>
+            <div class="ver">当前版本 <b>v6.1</b> · Win 10/11</div>
+          </div>
+        </div>
+        <p class="desc">游客进厅自动欢迎、送礼自动感谢，全程接口直发<em>不占前台</em>。男女文案分开写，还能设循环喊话；欢迎和感谢可分别开关，@昵称 自动替换。</p>
+        <div class="tags">
+          <span class="tag">进厅欢迎</span><span class="tag">送礼感谢</span><span class="tag">男女分开</span><span class="tag">循环喊话</span>
+        </div>
+        <div class="row-act">
+          <a class="dl" href="/dl/welcome">下载安装包<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6"/></svg></a>
+          <a class="guide" href="guide-welcome.html">使用说明 →</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid2">
+      <section class="app wide">
+        <div class="head">
+          <img class="appicon" src="icon-kge.png?v=1" alt="全民K歌登录助手">
+          <div>
+            <div class="name">全民K歌登录助手</div>
+            <div class="ver">当前版本 <b>v1.3.2</b> · Win 10/11</div>
+          </div>
+        </div>
+        <p class="desc">给全民K歌客户端做<em>免扫码登录</em>：扫一次码存好凭据，以后选账号点一下，10 秒左右进主界面。内置点歌台、离线 AI 伴奏分离，还能自动关掉客户端更新弹窗。</p>
+        <div class="tags">
+          <span class="tag">免扫码登录</span><span class="tag">自动登录</span><span class="tag">内置点歌台</span><span class="tag">AI 伴奏分离</span>
+        </div>
+        <div class="row-act">
+          <a class="dl" href="/dl/kge">下载安装包<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6"/></svg></a>
+          <a class="guide" href="guide-kge.html">使用说明 →</a>
+        </div>
+      </section>
+
+      <section class="app wide">
+        <div class="head">
+          <img class="appicon" src="icon-dianyin.png?v=1" alt="电音助手">
+          <div>
+            <div class="name">电音助手</div>
+            <div class="ver">最新版 <b>v3.0</b> · Win 10/11</div>
+          </div>
+        </div>
+        <p class="desc">唱歌 / 开播用的电音音效工具，装好登录即可使用。官方下单最低 10 元/月；下单后带着订单截图找客服咨询，续费只需 5 元/月。</p>
+        <div class="tags">
+          <span class="tag">一个月 ¥5</span><span class="tag">三个月 ¥15</span><span class="tag">六个月 ¥30</span><span class="tag">一年 ¥60</span><span class="tag">永久 ¥300</span>
+        </div>
+        <div class="row-act">
+          <a class="dl" href="download.html">了解详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- 为什么 -->
+  <section class="blk" id="why">
+    <div class="sec-head">
+      <div class="eyebrow">WHY</div>
+      <h2>为什么放心用</h2>
+    </div>
+    <div class="why">
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>纯接口直发</h3>
+        <p>不开面板、不动鼠标、不占前台，同一台机器上直播打字都不受影响。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></div>
+        <h3>自用出品</h3>
+        <p>工具都是一个人写的，自己直播天天在用，功能按真实场景一点点磨出来。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></div>
+        <h3>一卡一机</h3>
+        <p>激活后绑定这台电脑，换电脑可以自助换绑；卡密问题扫码找客服。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></div>
+        <h3>持续更新</h3>
+        <p>版本更新日志公开，新版本在软件里点「检查更新」就能升级。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 购买 -->
+  <div class="buyblk">
+    <a class="buybar" href="buy.html">
+      <span class="buybar-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2.2l2.3 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/></svg>
+      </span>
+      <span class="buybar-t">
+        <b>还没有卡密？在这里自助购买</b>
+        <span>支付宝在线支付，付完自动发卡 · 天卡 3 元起，1 分钟到手</span>
+      </span>
+      <span class="buybar-go">去购买 →</span>
+    </a>
   </div>
 
-  <p class="foot">三个工具，一个人写的<span>·</span>自己直播天天在用<br>
-    <a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">湘ICP备2026059225号</a>
-  </p>
+  <!-- 客服 -->
+  <section class="blk" id="kf">
+    <div class="kf">
+      <div class="kf-qrs">
+        <figure><img src="/shop/pay/service-sq.jpg?v=1" alt="微信二维码"></figure>
+        <figure><img src="/shop/pay/service-qq.jpg?v=1" alt="QQ二维码"></figure>
+      </div>
+      <div>
+        <b>售后 / 客服（微信 · QQ）</b>
+        <span>扫码加我，卡密问题、换绑、续费都能找。</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-links">
+      <a href="download.html">工具下载</a>
+      <a href="buy.html">自助购买卡密</a>
+      <a href="changelog.html">版本更新日志</a>
+      <a href="guide-homework.html">AI作业助理说明</a>
+      <a href="guide-baodeng.html">智能爆灯说明</a>
+      <a href="guide-welcome.html">接待管家说明</a>
+      <a href="guide-kge.html">全民K歌说明</a>
+    </div>
+    <div class="foot-copy">
+      五款工具，一个人写的 · 自己直播天天在用<br>
+      © 2026 李太阳 ☀ · 语音厅工具站<br>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">湘ICP备2026059225号</a>
+    </div>
+  </footer>
 </div>
 
+<script>
+(function () {
+  // 真实下载次数（服务器 /dl/counts.json 汇总），读不到就先用上一次的值
+  var LAST = { homework: 228, baodeng: 151, welcome: 113, kge: 60 };
+  var el = document.getElementById('total-dl');
+  function sum(d) {
+    var t = 0;
+    Object.keys(LAST).forEach(function (k) { if (typeof d[k] === 'number') t += d[k]; });
+    return t;
+  }
+  if (el) el.textContent = sum(LAST).toLocaleString('en-US');
+  fetch('/dl/counts.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (el) el.textContent = sum(d).toLocaleString('en-US'); })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
