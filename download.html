@@ -4,40 +4,94 @@
 <meta charset="utf-8">
 <script>if(location.protocol==="http:"){location.replace("https://"+location.host+location.pathname+location.search+location.hash);}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>李太阳-语音厅工具站</title>
+<title>李太阳-语音厅工具站 · 下载</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
   :root{
-    --bg:#15151c; --card:#1f1f2a; --card2:#252533; --line:#2e2e3d;
-    --txt:#ededf2; --sub:#8a8a9a; --mute:#5c5c6e;
-    --green:#22c55e; --green2:#3ee08a; --amber:#f0b740;
+    --bg:#0b0b11; --card:#15151f; --card2:#1b1b28; --line:#252536; --line2:#30304a;
+    --txt:#f2f1f6; --sub:#9b99ae; --mute:#67657c;
+    --gold:#d9a83e; --gold2:#f6cf72;
+    --green:#22c55e; --green2:#3ee08a;
   }
+  html{ scroll-behavior:smooth; overflow-x:hidden; }
   body{
-    background:var(--bg); color:var(--txt);
+    background:var(--bg); color:var(--txt); min-height:100vh; overflow-x:hidden; max-width:100%;
     font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased; min-height:100vh;
-    padding:56px 20px 40px;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
   }
-  .wrap{ max-width:960px; margin:0 auto; }
-  /* 顶部购买横幅 */
-  /* 售后微信 */
-  .kf{
-    margin:34px auto 0; display:flex; gap:16px; align-items:center; max-width:520px;
-    padding:14px 18px 14px 14px; border-radius:16px;
-    border:1px solid var(--line); background:var(--card);
+  .bg-fx{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .bg-fx::before{
+    content:""; position:absolute; left:50%; top:-420px; width:1200px; height:1000px; margin-left:-600px;
+    background:radial-gradient(ellipse, rgba(217,168,62,.14) 0%, rgba(217,168,62,.05) 36%, rgba(217,168,62,0) 68%);
   }
-  .kf-qrs{ display:flex; gap:9px; flex:none; }
-  .kf-qrs figure{ margin:0; }
-  .kf-qrs figcaption{ text-align:center; font-size:11px; color:var(--sub); margin-top:4px; }
-  .kf img{ width:84px; height:84px; display:block; border-radius:10px; background:#fff; padding:4px; }
-  .kf b{ display:block; font-size:14px; color:#fff; }
-  .kf span{ display:block; font-size:12.5px; color:var(--sub); margin-top:5px; line-height:1.7; }
-  @media (max-width:560px){
-    .kf{ flex-direction:column; text-align:center; padding:16px 14px; }
+  .bg-fx::after{
+    content:""; position:absolute; inset:0; opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 40% at 50% 0%, #000 10%, transparent 78%);
+    mask-image:radial-gradient(ellipse 70% 40% at 50% 0%, #000 10%, transparent 78%);
   }
+  .wrap{ position:relative; z-index:1; }
+
+  /* 顶部导航 */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,11,17,.8); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .nav-in{ max-width:1120px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; gap:24px; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; flex:none; }
+  .brand img{ width:32px; height:32px; border-radius:50%; object-fit:cover; display:block; border:1.5px solid rgba(246,207,114,.65); }
+  .brand b{ font-size:15.5px; font-weight:800; color:#fff; letter-spacing:.02em; }
+  .brand b i{ font-style:normal; color:var(--gold2); margin-left:3px; }
+  .tabs{ display:flex; align-items:center; gap:4px; }
+  .tabs a{
+    text-decoration:none; font-size:13.5px; font-weight:600; color:var(--sub);
+    padding:7px 14px; border-radius:999px; transition:color .16s, background .16s; white-space:nowrap;
+  }
+  .tabs a:hover{ color:#fff; background:rgba(255,255,255,.05); }
+  .tabs a.on{ color:var(--gold2); background:rgba(217,168,62,.12); box-shadow:inset 0 0 0 1px rgba(217,168,62,.32); }
+  .nav-cta{
+    margin-left:auto; display:inline-flex; align-items:center; gap:7px; flex:none;
+    height:38px; padding:0 18px; border-radius:999px; text-decoration:none;
+    font-size:13px; font-weight:800; color:#12120f;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));
+    box-shadow:0 6px 18px rgba(217,168,62,.22), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .16s, filter .16s;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); filter:brightness(1.06); }
+
+  .main{ max-width:1120px; margin:0 auto; padding:52px 24px 0; }
+
+  /* 页头 */
+  header{ text-align:center; margin-bottom:36px; }
+  .logo{
+    display:inline-flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.16em;
+    color:var(--mute); text-transform:uppercase; margin-bottom:16px;
+  }
+  .logo i{ width:6px; height:6px; border-radius:50%; background:var(--gold); display:block; box-shadow:0 0 8px rgba(217,168,62,.8); }
+  .logo b{ color:var(--gold2); letter-spacing:.06em; font-weight:700; }
+  h1{ font-size:clamp(28px, 4vw, 38px); font-weight:800; letter-spacing:-.6px; margin-bottom:12px; color:#fff; }
+  h1 span{
+    background:linear-gradient(100deg,var(--gold2),var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lead{ color:var(--sub); font-size:15px; line-height:1.8; }
+  .author{
+    display:inline-flex; align-items:center; gap:7px; margin-top:16px;
+    font-size:13px; color:var(--sub); background:var(--card); border:1px solid var(--line);
+    padding:6px 15px 6px 8px; border-radius:999px;
+  }
+  .author b{ color:var(--gold2); font-weight:700; font-size:13px; }
+  .author img{ width:26px; height:26px; border-radius:50%; object-fit:cover; display:block; }
+  .author span{ color:var(--mute); }
+
+  /* 购买横幅 */
   .buybar{
     display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-    margin:0 0 34px; padding:16px 20px; border-radius:16px; text-decoration:none;
+    margin:0 0 30px; padding:16px 20px; border-radius:16px; text-decoration:none;
     background:linear-gradient(100deg, rgba(62,224,138,.12), rgba(34,197,94,.06) 46%, rgba(240,183,64,.09));
     border:1px solid rgba(62,224,138,.42); transition:.18s;
   }
@@ -54,497 +108,454 @@
     flex:none; height:40px; padding:0 22px; border-radius:999px; display:inline-flex; align-items:center;
     font-size:14px; font-weight:800; color:#04210f; background:linear-gradient(135deg,var(--green2),var(--green));
   }
-  @media (max-width:560px){
-    .buybar{ padding:14px 16px; gap:10px; }
-    .buybar-go{ width:100%; justify-content:center; }
-  }
 
-  header{ text-align:center; margin-bottom:48px; }
-  .logo{
-    display:inline-flex; align-items:center; gap:10px;
-    font-size:13px; letter-spacing:.14em; color:var(--mute);
-    text-transform:uppercase; margin-bottom:18px;
-  }
-  .logo i{ width:7px; height:7px; border-radius:50%; background:var(--green); display:block; }
-  .logo b{ color:var(--amber); letter-spacing:.08em; font-weight:700; }
-  h1{ font-size:34px; font-weight:700; letter-spacing:-.5px; margin-bottom:12px; }
-  h1 span{ background:linear-gradient(90deg,var(--green2),#5ad39a); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .lead{ color:var(--sub); font-size:15px; line-height:1.7; }
-  .author{
-    display:inline-flex; align-items:center; gap:7px; margin-top:16px;
-    font-size:13px; color:var(--sub);
-    background:var(--card); border:1px solid var(--line);
-    padding:7px 15px; border-radius:999px;
-  }
-  .author b{ color:var(--amber); font-weight:700; font-size:13.5px; }
-  .author img{ width:26px; height:26px; border-radius:50%; object-fit:cover; display:block; margin-right:2px; }
-  .author span{ color:var(--mute); }
-
-  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(272px,1fr)); gap:20px; margin-bottom:36px; }
-
+  /* 产品卡 */
+  .grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-bottom:20px; }
   .app{
-    background:var(--card); border:1px solid var(--line); border-radius:18px;
-    padding:26px; display:flex; flex-direction:column;
-    transition:transform .18s ease, border-color .18s ease;
+    position:relative; display:flex; flex-direction:column; padding:26px; border-radius:20px;
+    background:linear-gradient(180deg, #171724, #13131d); border:1px solid var(--line);
+    transition:transform .18s, border-color .18s, box-shadow .18s;
   }
-  .app:hover{ transform:translateY(-3px); border-color:#3b3b4e; }
-
-  .head{ display:flex; align-items:center; gap:14px; margin-bottom:18px; }
-  .icon{
-    width:52px; height:52px; border-radius:14px; flex:none;
-    display:flex; align-items:center; justify-content:center;
-    font-size:22px; font-weight:700; color:#fff;
-  }
-  .icon.homework{ background:linear-gradient(135deg,#7c5cff,#2ee6b0); }   /* 跟软件图标一致：紫 → 青绿 */
-  .icon.lamp{ background:linear-gradient(140deg,#23a55e,#167c42); }
-  .icon.welcome{ background:linear-gradient(140deg,#e0559b,#a8317a); }
-
-  .appicon{
-    width:52px; height:52px; border-radius:13px; flex:none;
-    display:block; object-fit:cover;
-  }
-
-  .name{ font-size:19px; font-weight:700; }
-  .pro{ background:linear-gradient(20deg,#ffb83d,#ff6a00); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800; }
-  .ver{ font-size:12px; color:var(--mute); margin-top:4px; }
-  .ver b{ color:var(--green2); font-weight:600; }
-
-  .desc{ color:var(--sub); font-size:13.5px; line-height:1.85; flex:1; margin-bottom:20px; }
-  .desc em{ font-style:normal; color:#b9b9c8; }
-
-  .shot{
-    width:100%; border-radius:12px; border:1px solid var(--line);
-    margin-bottom:16px; display:block; background:#0f1117;
-  }
-
+  .app:hover{ transform:translateY(-4px); border-color:rgba(217,168,62,.38); box-shadow:0 18px 44px rgba(0,0,0,.4); }
+  .head{ display:flex; align-items:center; gap:13px; margin-bottom:16px; }
+  .appicon{ width:54px; height:54px; border-radius:14px; flex:none; display:block; object-fit:cover; }
+  .name{ font-size:18.5px; font-weight:800; letter-spacing:.01em; color:#fff; }
+  .pro{ background:linear-gradient(90deg,#ffb83d,#ff6a00); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800; -webkit-text-fill-color:transparent; }
+  .ver{ font-size:12px; color:var(--mute); margin-top:3px; }
+  .ver b{ color:var(--green2); font-weight:700; }
+  .desc{ font-size:13.5px; line-height:1.85; color:var(--sub); flex:1; margin-bottom:16px; }
+  .desc em{ font-style:normal; color:#c3c1d3; }
+  .desc b{ color:#d9d7e6; font-weight:700; }
+  .tags{ display:flex; flex-wrap:wrap; gap:5px; margin-bottom:18px; }
+  .tag{ font-size:11.5px; color:#a9a7bc; background:var(--card2); border:1px solid var(--line); padding:3px 7px; border-radius:6px; }
   .dl{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    background:var(--green); color:#fff; text-decoration:none;
-    height:46px; border-radius:11px; font-size:14.5px; font-weight:600;
-    transition:background .16s ease;
+    display:flex; align-items:center; justify-content:center; gap:8px; height:44px; border-radius:11px;
+    text-decoration:none; font-size:14px; font-weight:700; color:#fff;
+    background:linear-gradient(135deg,var(--green2),var(--green));
+    box-shadow:0 6px 18px rgba(34,197,94,.18); transition:filter .16s, transform .16s;
   }
-  .dl:hover{ background:var(--green2); }
-  .dl small{ opacity:.75; font-weight:400; font-size:12px; }
-
-  .ver b.warn{ color:var(--amber); }
-
+  .dl:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+  .dl small{ opacity:.82; font-weight:500; font-size:12px; }
   .guide{
-    display:flex; align-items:center; justify-content:center; gap:7px;
-    margin-top:9px; height:40px;
-    font-size:13.5px; font-weight:700;
-    color:var(--amber); text-decoration:none;
-    border:1px solid rgba(214,165,62,.5); border-radius:10px;
-    background:rgba(214,165,62,.1); transition:.16s;
+    display:flex; align-items:center; justify-content:center; gap:7px; margin-top:9px; height:40px;
+    font-size:13px; font-weight:700; color:var(--gold2); text-decoration:none;
+    border:1px solid rgba(217,168,62,.4); border-radius:10px;
+    background:rgba(217,168,62,.07); transition:.16s;
   }
-  .guide:hover{ background:rgba(214,165,62,.2); border-color:rgba(214,165,62,.85); color:#f8d98a; }
-  .guide svg{ width:14px; height:14px; }
-
+  .guide:hover{ background:rgba(217,168,62,.16); border-color:rgba(217,168,62,.75); }
+  .guide svg{ width:13px; height:13px; }
   .cnt{ text-align:center; margin-top:11px; font-size:12px; color:var(--mute); }
   .cnt b{ color:#7ed3a0; font-weight:700; font-size:13px; }
 
-  .tags{ display:flex; flex-wrap:wrap; gap:4px; margin-bottom:18px; }
-  .tag{
-    font-size:11.5px; color:#a8a8ba; background:var(--card2);
-    border:1px solid var(--line); padding:4px 6px; border-radius:6px;
-  }
+  /* 横版卡 */
+  .app.wide .w-head{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .app.wide .w-title{ flex:1 1 auto; min-width:0; }
+  .app.wide .w-act{ display:flex; align-items:center; gap:10px; flex:none; flex-wrap:wrap; }
+  .app.wide .w-act .dl{ margin:0; padding:11px 24px; height:auto; min-height:42px; }
+  .app.wide .w-act .guide{ margin:0; padding:10px 18px; height:auto; min-height:42px; }
+  .app.wide .desc{ flex:none; margin-bottom:12px; }
+  .app.wide .desc:last-of-type{ margin-bottom:16px; }
+  .app.wide .tags{ margin-bottom:6px; }
 
-  .tips{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:22px 26px; color:var(--sub); font-size:13px; line-height:2;
-  }
-
-  /* 常用链接（胶囊按钮） */
-  .divider{ display:flex; align-items:center; gap:14px; margin:36px 0 18px; color:var(--mute); font-size:12px; }
+  /* 常用链接 */
+  .divider{ display:flex; align-items:center; gap:14px; margin:40px 0 20px; color:var(--mute); font-size:12px; }
   .divider::before,.divider::after{ content:""; height:1px; background:var(--line); flex:1 1 auto; }
-  .divider span{ letter-spacing:.18em; font-weight:700; white-space:nowrap; }
-  .links{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:30px; }
+  .divider span{ letter-spacing:.22em; font-weight:700; white-space:nowrap; color:var(--sub); }
+  .lgroup{ margin-bottom:6px; }
+  .lgroup-t{ text-align:center; font-size:11.5px; color:var(--mute); letter-spacing:.16em; margin-bottom:11px; }
+  .lgroup + .lgroup{ margin-top:22px; }
+  .links{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:8px; }
   .lnk{
-    display:inline-flex; align-items:center; gap:10px;
-    padding:11px 22px; border-radius:999px;
-    font-size:14px; font-weight:700; text-decoration:none;
-    border:1px solid transparent;
-    transition:transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+    display:inline-flex; align-items:center; gap:9px; padding:10px 20px; border-radius:999px;
+    font-size:13.5px; font-weight:700; text-decoration:none; border:1px solid transparent;
+    transition:transform .16s, background .16s, border-color .16s, box-shadow .16s;
   }
   .lnk svg{ width:18px; height:18px; flex:none; display:block; }
-  .lnk .wico{ width:18px; height:18px; flex:none; display:block; object-fit:contain; filter:brightness(0) invert(1); opacity:.96; }
+  .lnk .ico{ width:18px; height:18px; flex:none; display:block; object-fit:contain; border-radius:4px; }
   .lnk.ios{ background:#0F1013; color:#fff; border-color:#2B2C34; box-shadow:0 6px 18px rgba(0,0,0,.35); }
   .lnk.ios:hover{ background:#191B21; border-color:#3D4049; transform:translateY(-2px); }
   .lnk.android{ background:#6FBE4A; color:#fff; box-shadow:0 6px 18px rgba(111,190,74,.28); }
   .lnk.android:hover{ background:#7ECB57; transform:translateY(-2px); }
   .lnk.pc{ background:#F2F4FA; color:#14161C; }
   .lnk.pc:hover{ background:#fff; transform:translateY(-2px); box-shadow:0 6px 18px rgba(242,244,250,.18); }
-
-  /* 分组 */
-  .lgroup{ margin-bottom:6px; }
-  .lgroup-t{ text-align:center; font-size:11.5px; color:var(--mute); letter-spacing:.14em; margin-bottom:10px; }
-  .lgroup + .lgroup{ margin-top:22px; }
-  .lnk.wx{ background:#191D25; color:#E6EAF2; border:1px solid #2A2F3B; }
-  .lnk.qq{ background:#191D25; color:#E6EAF2; }
-  .lnk.yy{ background:#191D25; color:#E6EAF2; }
-  .lnk.ld{ background:#191D25; color:#E6EAF2; }
-  .lnk.kugou{ background:#191D25; color:#E6EAF2; }
-  .lnk.qqm{ background:#191D25; color:#E6EAF2; }
-  .lnk.netease{ background:#191D25; color:#E6EAF2; }
-  .lnk.wankge{ background:#191D25; color:#E6EAF2; }
-  .lnk.zip, .lnk.doc{ background:#191D25; color:#E6EAF2; }
+  .lnk.wx,.lnk.qq,.lnk.yy,.lnk.ld,.lnk.kugou,.lnk.qqm,.lnk.netease,.lnk.wankge,.lnk.zip,.lnk.doc{
+    background:#191D25; color:#E6EAF2; border-color:#2A2F3B;
+  }
+  .lnk.wx:hover{ border-color:#07C160; } .lnk.qq:hover{ border-color:#12B7F5; } .lnk.yy:hover{ border-color:#1677FF; }
+  .lnk.ld:hover{ border-color:#F5B02E; } .lnk.kugou:hover{ border-color:#1E9BF0; } .lnk.qqm:hover{ border-color:#31C27C; }
+  .lnk.netease:hover{ border-color:#E60026; } .lnk.zip:hover{ border-color:#F5B02E; } .lnk.doc:hover{ border-color:#7C5CFF; }
+  .lnk.wx:hover,.lnk.qq:hover,.lnk.yy:hover,.lnk.ld:hover,.lnk.kugou:hover,.lnk.qqm:hover,.lnk.netease:hover{ background:#1D232C; transform:translateY(-2px); }
   .lnk.buy{ background:rgba(46,230,176,.12); color:#C6FFEC; border-color:rgba(46,230,176,.45); }
   .lnk.buy:hover{ background:rgba(46,230,176,.2); border-color:#2EE6B0; transform:translateY(-2px); }
-  .lnk.wx:hover{ border-color:#07C160; }
-  .lnk.qq:hover{ border-color:#12B7F5; }
-  .lnk.yy:hover{ border-color:#1677FF; }
-  .lnk.ld:hover{ border-color:#F5B02E; }
-  .lnk.kugou:hover{ border-color:#1E9BF0; }
-  .lnk.qqm:hover{ border-color:#31C27C; }
-  .lnk.netease:hover{ border-color:#E60026; }
-  .lnk.zip:hover{ border-color:#F5B02E; }
-  .lnk.doc:hover{ border-color:#7C5CFF; }
-  .lnk.wx:hover,.lnk.qq:hover,.lnk.yy:hover,.lnk.ld:hover,.lnk.kugou:hover,.lnk.qqm:hover,.lnk.netease:hover{ background:#1D232C; transform:translateY(-2px); }
-  .lnk .ico{ width:19px; height:19px; flex:none; display:block; object-fit:contain; border-radius:4px; }
-  .lnk.wx, .lnk.qq, .lnk.yy, .lnk.ld, .lnk.kugou, .lnk.qqm, .lnk.netease, .lnk.zip, .lnk.doc{ border-color:#2A2F3B; }
-  .tips h2{ font-size:14px; color:var(--txt); margin-bottom:10px; font-weight:600; }
-  .tips li{ margin-left:18px; }
-  .tips b{ color:#b9b9c8; font-weight:600; }
 
-  footer{ text-align:center; color:var(--mute); font-size:12px; margin-top:34px; line-height:1.9; }
-  footer a{ color:var(--mute); }
-
-  /* 回首页 */
-  .home{
-    position:fixed; top:14px; left:14px; z-index:20;
-    display:inline-flex; align-items:center; gap:6px;
-    padding:7px 14px; border-radius:999px; text-decoration:none;
-    font-size:12.5px; font-weight:600; color:var(--sub);
-    background:rgba(31,31,42,.88); border:1px solid var(--line);
-    transition:.16s;
+  /* 装之前先看这里 */
+  .tips{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:22px 26px; color:var(--sub); font-size:13px; line-height:2; margin-top:26px;
   }
-  .home:hover{ color:#fff; border-color:var(--green); background:rgba(37,37,51,.96); }
+  .tips h2{ font-size:14.5px; color:#fff; margin-bottom:10px; font-weight:800; }
+  .tips ul{ list-style:none; }
+  .tips li{ position:relative; padding-left:16px; }
+  .tips li::before{ content:""; position:absolute; left:2px; top:11px; width:5px; height:5px; border-radius:50%; background:rgba(217,168,62,.7); }
+  .tips b{ color:#d9d7e6; font-weight:700; }
 
-  @media (max-width:720px){
-    body{ padding:36px 16px 28px; }
-    h1{ font-size:26px; }
+  /* 客服 */
+  .kf{
+    margin:34px auto 0; display:flex; gap:16px; align-items:center; max-width:540px;
+    padding:16px 20px 16px 16px; border-radius:18px;
+    border:1px solid var(--line); background:var(--card);
+  }
+  .kf-qrs{ display:flex; gap:10px; flex:none; }
+  .kf-qrs figure{ margin:0; }
+  .kf img{ width:84px; height:84px; display:block; border-radius:10px; background:#fff; padding:4px; }
+  .kf b{ display:block; font-size:15px; color:#fff; font-weight:800; }
+  .kf span{ display:block; font-size:12.8px; color:var(--sub); margin-top:6px; line-height:1.75; }
+
+  footer{ text-align:center; color:var(--mute); font-size:12px; margin:34px 0 0; padding:26px 0 40px; border-top:1px solid rgba(255,255,255,.06); line-height:2; }
+  footer a{ color:var(--mute); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.12); transition:color .16s, border-color .16s; }
+  footer a:hover{ color:var(--gold2); border-color:var(--gold2); }
+
+  @media (max-width:980px){
     .grid{ grid-template-columns:1fr; }
-    .links{ flex-direction:column; align-items:stretch; }
-    .lnk{ justify-content:center; }
-  }
-
-  /* 全民K歌登录助手 · 横版卡片 */
-  .app.wide{ margin-top:16px; }
-  .app.wide .w-head{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
-  .app.wide .w-title{ flex:1 1 auto; min-width:0; }
-  .app.wide .w-act{ display:flex; align-items:center; gap:10px; flex:none; }
-  .app.wide .w-act .dl{ margin:0; padding:12px 26px; }
-  .app.wide .w-act .guide{ margin:0; padding:12px 20px; }
-  .app.wide .desc{ margin-bottom:14px; }
-  .app.wide .tags{ margin-bottom:6px; }
-  @media (max-width:760px){
     .app.wide .w-head{ flex-wrap:wrap; }
     .app.wide .w-act{ width:100%; }
     .app.wide .w-act .dl, .app.wide .w-act .guide{ flex:1 1 auto; text-align:center; justify-content:center; }
   }
+  @media (max-width:680px){
+    .nav-in{ padding:0 16px; gap:10px; height:58px; }
+    .tabs{ display:none; }
+    .brand b{ font-size:14.5px; }
+    .nav-cta{ height:34px; padding:0 14px; font-size:12px; }
+    .main{ padding:32px 18px 0; }
+    .grid{ gap:16px; }
+    .app{ padding:20px; }
+    .buybar{ padding:14px 16px; gap:10px; }
+    .buybar-go{ width:100%; justify-content:center; }
+    .links{ flex-direction:column; align-items:stretch; }
+    .lnk{ justify-content:center; }
+    .tips{ padding:18px 18px; }
+    .kf{ flex-direction:column; text-align:center; padding:16px 14px; }
+  }
 </style>
 </head>
 <body>
-<a class="home" href="index.html">← 回首页</a>
+<div class="bg-fx"></div>
 <div class="wrap">
 
-  <header>
-    <div class="logo"><i></i><b>李太阳 ☀</b> 出品</div>
-    <h1>开播助手<span>配套工具</span></h1>
-    <p class="lead">给语音厅主播用的三件手动活自动化：写作业、爆灯、欢迎。<br>纯接口运行，不开面板、不动鼠标、不占前台。</p>
-    <div class="author"><img src="avatar.jpg?v=3" alt="李太阳"> 作者 <b>李太阳 ☀</b> <span>· 语音厅主播，自己天天在用才做出来</span></div>
-  </header>
+  <nav class="nav">
+    <div class="nav-in">
+      <a class="brand" href="index.html">
+        <img src="avatar.jpg?v=3" alt="李太阳">
+        <b>李太阳<i>☀</i></b>
+      </a>
+      <div class="tabs">
+        <a href="index.html">首页</a>
+        <a class="on" href="download.html">下载页</a>
+        <a href="buy.html">自助购买</a>
+        <a href="changelog.html">更新日志</a>
+      </div>
+      <a class="nav-cta" href="buy.html">自助购买卡密</a>
+    </div>
+  </nav>
 
-  <a class="buybar" href="buy.html">
-    <span class="buybar-ic">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2.2l2.3 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/></svg>
-    </span>
-    <span class="buybar-t">
-      <b>还没有卡密？在这里自助购买</b>
-      <span>支付宝在线支付，付完自动发卡 · 天卡 3 元起，1 分钟到手</span>
-    </span>
-    <span class="buybar-go">去购买 →</span>
-  </a>
-  <div class="grid">
+  <div class="main">
 
-    <section class="app">
-      <div class="head">
-        <img class="appicon" src="icon-homework.png?v=3" alt="AI作业助理 Pro">
-        <div>
-          <div class="name">AI作业助理<b class="pro">Pro</b></div>
-          <div class="ver">当前版本 <b>v1.99</b> · Win 10/11</div>
+    <header>
+      <div class="logo"><i></i><b>李太阳 ☀</b> 出品</div>
+      <h1>开播助手<span>配套工具</span></h1>
+      <p class="lead">给语音厅主播用的手动活自动化：写作业、爆灯、欢迎、K歌、电音。<br>纯接口运行，不开面板、不动鼠标、不占前台。</p>
+      <div class="author"><img src="avatar.jpg?v=3" alt="李太阳"> 作者 <b>李太阳 ☀</b> <span>· 语音厅主播，自己天天在用才做出来</span></div>
+    </header>
+
+    <a class="buybar" href="buy.html">
+      <span class="buybar-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2.2l2.3 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/></svg>
+      </span>
+      <span class="buybar-t">
+        <b>还没有卡密？在这里自助购买</b>
+        <span>支付宝在线支付，付完自动发卡 · 天卡 3 元起，1 分钟到手</span>
+      </span>
+      <span class="buybar-go">去购买 →</span>
+    </a>
+
+    <div class="grid">
+
+      <section class="app">
+        <div class="head">
+          <img class="appicon" src="icon-homework.png?v=3" alt="AI作业助理 Pro">
+          <div>
+            <div class="name">AI作业助理<b class="pro">Pro</b></div>
+            <div class="ver">当前版本 <b>v1.99</b> · Win 10/11</div>
+          </div>
         </div>
-      </div>
-      <p class="desc">
-        批量给游客写作业私信，支持<b>免客户端 / 挂客户端双通道</b>：免客户端不用开 PP 客户端，挂客户端走客户端本体发送、创作中心「私信人数」会涨，扫码或读本机客户端登录后直接发。每次启动自动扫开播助手首页的厅取人，先「干跑」只看名单不发消息，确认没错再正式发。可按财富 / 天数 / 在线 / 主播筛选；白名单里的用户和厅永不发，锁定名单每天只发一次，手动加的人发完自动移除。文案一人一条不重样，内置 364 条，不够就现写，还带一键续火花。
-      </p>
-      <div class="tags">
-        <span class="tag">免客户端</span>
-        <span class="tag">挂客户端计数</span>
-        <span class="tag">自动扫厅</span>
-        <span class="tag">干跑预览</span>
-        <span class="tag">台账去重</span>
-        <span class="tag">锁定名单</span>
-        <span class="tag">一键火花</span>
-        <span class="tag">白名单</span>
-      </div>
-      <a class="dl" href="/dl/homework" download="AIHomeworkPro_v1.99_Setup.exe">
-        下载 安装包 <small>814 KB</small>
-      </a>
-      <a class="guide" href="guide-homework.html">使用说明
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-      </a>
-      <div class="cnt">已下载 <b id="c-homework">—</b> 次</div>
-    </section>
-
-    <section class="app">
-      <div class="head">
-        <img class="appicon" src="icon-baodeng.png?v=3" alt="智能爆灯Pro">
-        <div>
-          <div class="name">智能爆灯<b class="pro">Pro</b></div>
-          <div class="ver">当前版本 <b>v7.30</b> · Win 10/11</div>
+        <p class="desc">
+          批量给游客写作业私信，支持<b>免客户端 / 挂客户端双通道</b>：免客户端不用开 PP 客户端，挂客户端走客户端本体发送、创作中心「私信人数」会涨，扫码或读本机客户端登录后直接发。每次启动自动扫开播助手首页的厅取人，先「干跑」只看名单不发消息，确认没错再正式发。可按财富 / 天数 / 在线 / 主播筛选；白名单里的用户和厅永不发，锁定名单每天只发一次，手动加的人发完自动移除。文案一人一条不重样，内置 364 条，不够就现写，还带一键续火花。
+        </p>
+        <div class="tags">
+          <span class="tag">免客户端</span>
+          <span class="tag">挂客户端计数</span>
+          <span class="tag">自动扫厅</span>
+          <span class="tag">干跑预览</span>
+          <span class="tag">台账去重</span>
+          <span class="tag">锁定名单</span>
+          <span class="tag">一键火花</span>
+          <span class="tag">白名单</span>
         </div>
-      </div>
-      <p class="desc">
-        往当前语音厅公屏自动发爆灯表情，<b>走平台接口直发</b>，不点客户端、不抢输入框、不占光标，你在旁边直播打字都不受影响。间隔自己调，默认 5 秒，太快容易被限频；没开播会自动等着，一开播立刻发，顶部实时显示已发和失败次数。窗口能最小化进托盘常驻，双击图标回来；关窗会问留在托盘还是退出，勾「记住选择」就不再问。卡密一卡一机，换电脑自助换绑，每次扣 3 天。
-      </p>
-      <div class="tags">
-        <span class="tag">纯接口</span>
-        <span class="tag">可调间隔</span>
-        <span class="tag">自动等开播</span>
-        <span class="tag">实时计数</span>
-        <span class="tag">托盘常驻</span>
-        <span class="tag">不抢键鼠</span>
-        <span class="tag">一卡一机</span>
-      </div>
-      <a class="dl" href="/dl/baodeng" download="AutoBaoDeng_v7.30_Setup.exe">
-        下载 安装包 <small>180 KB</small>
-      </a>
-      <a class="guide" href="guide-baodeng.html">使用说明
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-      </a>
-      <div class="cnt">已下载 <b id="c-baodeng">—</b> 次</div>
-    </section>
-
-    <section class="app">
-      <div class="head">
-        <img class="appicon" src="icon-welcome.png?v=3" alt="接待管家 Pro">
-        <div>
-          <div class="name">接待管家<b class="pro">Pro</b></div>
-          <div class="ver">当前版本 <b>v6.1</b> · Win 10/11</div>
-        </div>
-      </div>
-      <p class="desc">
-        游客进厅自动欢迎、送礼自动感谢，全程走接口直发，<em>不抢输入框、不占前台</em>，你在旁边直播也没影响。男女文案分开写，前缀固定、只改后半句；还能设循环喊话，隔几分钟往公屏刷一条，多条可顺序或随机轮着发。欢迎和感谢能分别开关，昵称用 @昵称 自动替换。卡密一卡一机，换电脑自助换绑。
-      </p>
-      <div class="tags">
-        <span class="tag">进厅欢迎</span>
-        <span class="tag">男女分开</span>
-        <span class="tag">送礼感谢</span>
-        <span class="tag">循环喊话</span>
-        <span class="tag">纯接口直发</span>
-        <span class="tag">不占前台</span>
-        <span class="tag">一卡一机</span>
-      </div>
-      <a class="dl" href="/dl/welcome" download="WelcomeBot_v6.1_Setup.exe">
-        下载 安装包 <small>168.5 KB</small>
-      </a>
-      <a class="guide" href="guide-welcome.html">使用说明
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-      </a>
-      <div class="cnt">已下载 <b id="c-welcome">—</b> 次</div>
-    </section>
-
-
-
-  </div>
-
-  
-  <section class="app wide">
-    <div class="w-head">
-      <img class="appicon" src="icon-kge.png?v=1" alt="全民K歌登录助手">
-      <div class="w-title">
-        <div class="name">全民K歌登录助手</div>
-        <div class="ver">当前版本 <b>v1.3.2</b> · Win 10/11 · 适配客户端 2.21.x · 内置点歌台 / 伴奏分离</div>
-      </div>
-      <div class="w-act">
-        <a class="dl" href="/dl/kge" download="KgeHelper_v1.3.2_Setup.exe">下载 安装包 <small>173.7 MB</small></a>
-        <a class="guide" href="/files/KgePatch.exe" download="KgePatch.exe" title="安装后没出现进度条时，单独运行它">进度条补丁<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6"/></svg></a>
-        <a class="guide" href="guide-kge.html">使用说明
+        <a class="dl" href="/dl/homework" download="AIHomeworkPro_v1.99_Setup.exe">
+          下载 安装包 <small>814 KB</small>
+        </a>
+        <a class="guide" href="guide-homework.html">使用说明
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+        <div class="cnt">已下载 <b id="c-homework">—</b> 次</div>
+      </section>
+
+      <section class="app">
+        <div class="head">
+          <img class="appicon" src="icon-baodeng.png?v=3" alt="智能爆灯Pro">
+          <div>
+            <div class="name">智能爆灯<b class="pro">Pro</b></div>
+            <div class="ver">当前版本 <b>v7.30</b> · Win 10/11</div>
+          </div>
+        </div>
+        <p class="desc">
+          往当前语音厅公屏自动发爆灯表情，<b>走平台接口直发</b>，不点客户端、不抢输入框、不占光标，你在旁边直播打字都不受影响。间隔自己调，默认 5 秒，太快容易被限频；没开播会自动等着，一开播立刻发，顶部实时显示已发和失败次数。窗口能最小化进托盘常驻，双击图标回来；关窗会问留在托盘还是退出，勾「记住选择」就不再问。卡密一卡一机，换电脑自助换绑，每次扣 3 天。
+        </p>
+        <div class="tags">
+          <span class="tag">纯接口</span>
+          <span class="tag">可调间隔</span>
+          <span class="tag">自动等开播</span>
+          <span class="tag">实时计数</span>
+          <span class="tag">托盘常驻</span>
+          <span class="tag">不抢键鼠</span>
+          <span class="tag">一卡一机</span>
+        </div>
+        <a class="dl" href="/dl/baodeng" download="AutoBaoDeng_v7.30_Setup.exe">
+          下载 安装包 <small>180 KB</small>
+        </a>
+        <a class="guide" href="guide-baodeng.html">使用说明
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+        <div class="cnt">已下载 <b id="c-baodeng">—</b> 次</div>
+      </section>
+
+      <section class="app">
+        <div class="head">
+          <img class="appicon" src="icon-welcome.png?v=3" alt="接待管家 Pro">
+          <div>
+            <div class="name">接待管家<b class="pro">Pro</b></div>
+            <div class="ver">当前版本 <b>v6.1</b> · Win 10/11</div>
+          </div>
+        </div>
+        <p class="desc">
+          游客进厅自动欢迎、送礼自动感谢，全程走接口直发，<em>不抢输入框、不占前台</em>，你在旁边直播也没影响。男女文案分开写，前缀固定、只改后半句；还能设循环喊话，隔几分钟往公屏刷一条，多条可顺序或随机轮着发。欢迎和感谢能分别开关，昵称用 @昵称 自动替换。卡密一卡一机，换电脑自助换绑。
+        </p>
+        <div class="tags">
+          <span class="tag">进厅欢迎</span>
+          <span class="tag">男女分开</span>
+          <span class="tag">送礼感谢</span>
+          <span class="tag">循环喊话</span>
+          <span class="tag">纯接口直发</span>
+          <span class="tag">不占前台</span>
+          <span class="tag">一卡一机</span>
+        </div>
+        <a class="dl" href="/dl/welcome" download="WelcomeBot_v6.1_Setup.exe">
+          下载 安装包 <small>168.5 KB</small>
+        </a>
+        <a class="guide" href="guide-welcome.html">使用说明
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+        <div class="cnt">已下载 <b id="c-welcome">—</b> 次</div>
+      </section>
+
+    </div>
+
+    <section class="app wide">
+      <div class="w-head">
+        <img class="appicon" src="icon-kge.png?v=1" alt="全民K歌登录助手">
+        <div class="w-title">
+          <div class="name">全民K歌登录助手</div>
+          <div class="ver">当前版本 <b>v1.3.2</b> · Win 10/11 · 适配客户端 2.21.x · 内置点歌台 / 伴奏分离</div>
+        </div>
+        <div class="w-act">
+          <a class="dl" href="/dl/kge" download="KgeHelper_v1.3.2_Setup.exe">下载 安装包 <small>173.7 MB</small></a>
+          <a class="guide" href="/files/KgePatch.exe" download="KgePatch.exe" title="安装后没出现进度条时，单独运行它">进度条补丁<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6"/></svg></a>
+          <a class="guide" href="guide-kge.html">使用说明
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <p class="desc">
+        给全民K歌客户端做<b>免扫码登录</b>：第一次用手机扫一次码，把本机的登录凭据加密存下来；以后换号只要选账号、点一下「登录此账号」，软件自己拉起客户端、注入凭据，10 秒左右直接进主界面，不用再掏手机。勾上<b>自动登录</b>后，每次打开助手就自己登进去，登完助手不关，随时切号或者直接开点歌台；不勾则和以前一样，登录完自动退出，屏幕留给全民K歌。已适配客户端 <b>2.21.x</b> 全系列，登录模块点位自动识别，客户端小版本更新不用等新补丁。
+      </p>
+      <p class="desc">
+        内置<b>点歌台</b>：在助手里有独立页签，打开助手且客户端在跑就自动带起、贴着客户端窗口走；搜索、点歌、加进「已点伴奏」一站完成，推过去的歌重启客户端也不会丢。再送一个离线 <b>AI 伴奏分离</b>：把歌拖进助手，十几秒拆出人声和伴奏两条音轨，56MB 模型随安装包一起装好，全程不联网、不花钱、不上传你的歌，自己做伴奏或者练歌都好用。
+      </p>
+      <p class="desc">
+        另外还有：<b>自动关掉客户端的「发现新版本」弹窗</b>（内存补丁，不改客户端任何一个文件，重启客户端就恢复原样）；<b>通道设置</b>整包备份恢复；<b>已点列表</b>导入导出；安装时可勾选<b>一键开启录歌进度条</b>（仅客户端 2.21.176.1220 有效，2.21.183 起安装器会自动跳过、一个文件都不动；替换前自动备份、随时可还原）。多账号各自存档、双击切号，凭据用 Windows DPAPI 加密，只存在本机、不上传。客户端不在跑才操作，界面会直接提示；还内置一键下载官方客户端。卡密一卡一机，换电脑自助换绑。
+      </p>
+      <div class="tags">
+        <span class="tag">免扫码登录</span>
+        <span class="tag">自动登录</span>
+        <span class="tag">内置点歌台</span>
+        <span class="tag">加已点不丢</span>
+        <span class="tag">AI 伴奏分离</span>
+        <span class="tag">离线模型</span>
+        <span class="tag">关更新弹窗</span>
+        <span class="tag">通道备份</span>
+      </div>
+      <div class="cnt">已下载 <b id="c-kge">—</b> 次</div>
+    </section>
+
+    <section class="app wide" style="margin-top:20px">
+      <div class="w-head">
+        <img class="appicon" src="icon-dianyin.png?v=1" alt="电音助手">
+        <div class="w-title">
+          <div class="name">电音助手</div>
+          <div class="ver">最新版 <b>v3.0</b> · Win 10/11 · 官方下载链接</div>
+        </div>
+        <div class="w-act">
+          <a class="dl" href="http://setup.adianyin.com/download.php?file=15568_%E6%96%B0%E7%89%88%E7%94%B5%E9%9F%B3%E5%8A%A9%E6%89%8B%E5%AE%89%E8%A3%85%E5%8C%85_20261217024227_2af087" target="_blank" rel="noopener">下载 安装包 <small>3.2 MB</small></a>
+        </div>
+      </div>
+      <p class="desc">
+        电音助手：唱歌 / 开播用的电音音效工具，装好登录即可使用。官方下单最低 10 元/月；下单后带着订单截图找客服咨询，续费只需 5 元/月。
+      </p>
+      <div class="tags">
+        <span class="tag">一个月 ¥5</span>
+        <span class="tag">三个月 ¥15</span>
+        <span class="tag">六个月 ¥30</span>
+        <span class="tag">一年 ¥60</span>
+        <span class="tag">永久 ¥300</span>
+      </div>
+    </section>
+
+    <div class="divider"><span>常用链接</span></div>
+
+    <div class="lgroup">
+      <div class="lgroup-t">PP 平台 · 开播助手</div>
+      <div class="links">
+        <a class="lnk pc" href="https://wave.lzpscn1.com/ele-app/latestInstaller?appId=10919088" target="_blank" rel="noopener" title="Windows 客户端，总是最新版">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l8.2-1.1v7.1H3zM12.3 4.4L21 3.2v8.4h-8.7zM3 12.4h8.2v7.1L3 18.4zM12.3 12.4H21V21l-8.7-1.2z"/></svg>
+          <span>PC开播助手</span>
+        </a>
+        <a class="lnk android" href="https://apk.pparty.com/client/pplive-official/ppyuewan_pplive-official.apk" target="_blank" rel="noopener" title="安卓 apk，手机装 PP">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.1 6.2 6.7 4.2l1.2-.7 1.5 2.1a6.4 6.4 0 0 1 5.2 0l1.5-2.1 1.2.7-1.4 2A5.9 5.9 0 0 1 18.3 10H5.7a5.9 5.9 0 0 1 2.4-3.8z" fill-rule="evenodd"/><rect x="6.2" y="11.2" width="11.6" height="7.6" rx="2"/></svg>
+          <span>APP下载</span>
+        </a>
+        <a class="lnk ios" href="https://apps.apple.com/cn/app/pp-%E5%8E%9Fpp%E7%BA%A6%E7%8E%A9%E5%9C%A8%E7%BA%BF%E8%AF%AD%E9%9F%B3%E8%81%8A%E5%A4%A9%E5%B9%B3%E5%8F%B0/id1448015554" target="_blank" rel="noopener" title="App Store，苹果手机">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+          <span>IOS下载</span>
         </a>
       </div>
     </div>
-    <p class="desc">
-      给全民K歌客户端做<b>免扫码登录</b>：第一次用手机扫一次码，把本机的登录凭据加密存下来；以后换号只要选账号、点一下「登录此账号」，软件自己拉起客户端、注入凭据，10 秒左右直接进主界面，不用再掏手机。勾上<b>自动登录</b>后，每次打开助手就自己登进去，登完助手不关，随时切号或者直接开点歌台；不勾则和以前一样，登录完自动退出，屏幕留给全民K歌。已适配客户端 <b>2.21.x</b> 全系列，登录模块点位自动识别，客户端小版本更新不用等新补丁。
-    </p>
-    <p class="desc">
-      内置<b>点歌台</b>：在助手里有独立页签，打开助手且客户端在跑就自动带起、贴着客户端窗口走；搜索、点歌、加进「已点伴奏」一站完成，推过去的歌重启客户端也不会丢。再送一个离线 <b>AI 伴奏分离</b>：把歌拖进助手，十几秒拆出人声和伴奏两条音轨，56MB 模型随安装包一起装好，全程不联网、不花钱、不上传你的歌，自己做伴奏或者练歌都好用。
-    </p>
-    <p class="desc">
-      另外还有：<b>自动关掉客户端的「发现新版本」弹窗</b>（内存补丁，不改客户端任何一个文件，重启客户端就恢复原样）；<b>通道设置</b>整包备份恢复；<b>已点列表</b>导入导出；安装时可勾选<b>一键开启录歌进度条</b>（仅客户端 2.21.176.1220 有效，2.21.183 起安装器会自动跳过、一个文件都不动；替换前自动备份、随时可还原）。多账号各自存档、双击切号，凭据用 Windows DPAPI 加密，只存在本机、不上传。客户端不在跑才操作，界面会直接提示；还内置一键下载官方客户端。卡密一卡一机，换电脑自助换绑。
-    </p>
-    <div class="tags">
-      <span class="tag">免扫码登录</span>
-      <span class="tag">自动登录</span>
-      <span class="tag">内置点歌台</span>
-      <span class="tag">加已点不丢</span>
-      <span class="tag">AI 伴奏分离</span>
-      <span class="tag">离线模型</span>
-      <span class="tag">关更新弹窗</span>
-      <span class="tag">通道备份</span>
-    </div>
-    <div class="cnt">已下载 <b id="c-kge">—</b> 次</div>
-  </section>
-
-  <section class="app wide">
-    <div class="w-head">
-      <img class="appicon" src="icon-dianyin.png?v=1" alt="电音助手">
-      <div class="w-title">
-        <div class="name">电音助手</div>
-        <div class="ver">最新版 <b>v3.0</b> · Win 10/11 · 官方下载链接</div>
-      </div>
-      <div class="w-act">
-        <a class="dl" href="http://setup.adianyin.com/download.php?file=15568_%E6%96%B0%E7%89%88%E7%94%B5%E9%9F%B3%E5%8A%A9%E6%89%8B%E5%AE%89%E8%A3%85%E5%8C%85_20261217024227_2af087" target="_blank" rel="noopener">下载 安装包 <small>3.2 MB</small></a>
-      </div>
-    </div>
-    <p class="desc">
-      电音助手：唱歌 / 开播用的电音音效工具，装好登录即可使用。官方下单最低 10 元/月；下单后带着订单截图找客服咨询，续费只需 5 元/月。
-    </p>
-    <div class="tags">
-      <span class="tag">一个月 ¥5</span>
-      <span class="tag">三个月 ¥15</span>
-      <span class="tag">六个月 ¥30</span>
-      <span class="tag">一年 ¥60</span>
-      <span class="tag">永久 ¥300</span>
-    </div>
-  </section>
-
-  <div class="divider"><span>常用链接</span></div>
-
-  <div class="lgroup">
-    <div class="lgroup-t">PP 平台 · 开播助手</div>
-    <div class="links">
-      <a class="lnk pc" href="https://wave.lzpscn1.com/ele-app/latestInstaller?appId=10919088" target="_blank" rel="noopener" title="Windows 客户端，总是最新版">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l8.2-1.1v7.1H3zM12.3 4.4L21 3.2v8.4h-8.7zM3 12.4h8.2v7.1L3 18.4zM12.3 12.4H21V21l-8.7-1.2z"/></svg>
-        <span>PC开播助手</span>
-      </a>
-      <a class="lnk android" href="https://apk.pparty.com/client/pplive-official/ppyuewan_pplive-official.apk" target="_blank" rel="noopener" title="安卓 apk，手机装 PP">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.1 6.2 6.7 4.2l1.2-.7 1.5 2.1a6.4 6.4 0 0 1 5.2 0l1.5-2.1 1.2.7-1.4 2A5.9 5.9 0 0 1 18.3 10H5.7a5.9 5.9 0 0 1 2.4-3.8z" fill-rule="evenodd"/><rect x="6.2" y="11.2" width="11.6" height="7.6" rx="2"/></svg>
-        <span>APP下载</span>
-      </a>
-      <a class="lnk ios" href="https://apps.apple.com/cn/app/pp-%E5%8E%9Fpp%E7%BA%A6%E7%8E%A9%E5%9C%A8%E7%BA%BF%E8%AF%AD%E9%9F%B3%E8%81%8A%E5%A4%A9%E5%B9%B3%E5%8F%B0/id1448015554" target="_blank" rel="noopener" title="App Store，苹果手机">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
-        <span>IOS下载</span>
-      </a>
-    </div>
-  </div>
 
     <div class="lgroup">
-    <div class="lgroup-t">其他常用软件</div>
-    <div class="links">
-      <!-- 加同类软件：复制一个 <a class="lnk 颜色类">（img 图标 + 名字），会自动折行 -->
-      <a class="lnk wx" href="https://dldir1v6.qq.com/weixin/Windows/WeChatSetup.exe" target="_blank" rel="noopener" title="微信 PC 版 · 直接下载">
-        <img class="ico" src="/icons/wechat.png?v=3" alt="微信">
-        <span>微信</span>
-      </a>
-      <a class="lnk qq" href="https://im.qq.com/pcqq/" target="_blank" rel="noopener" title="QQ · 官方下载页">
-        <img class="ico" src="/icons/qq.png?v=3" alt="QQ">
-        <span>QQ</span>
-      </a>
-      <a class="lnk yy" href="https://www.yy.com/web/pcyy_download/" target="_blank" rel="noopener" title="YY 语音 · 官方下载页">
-        <img class="ico" src="/icons/yy.png?v=3" alt="YY">
-        <span>YY</span>
-      </a>
-      <a class="lnk ld" href="https://lddl01.ldmnq.com/downloader/ldplayerinst14.exe" target="_blank" rel="noopener" title="雷电模拟器 · 直接下载">
-        <img class="ico" src="/icons/ld.png?v=3" alt="雷电模拟器">
-        <span>雷电模拟器</span>
-      </a>
-      <a class="lnk kugou" href="https://www.kugou.com/" target="_blank" rel="noopener" title="酷狗音乐 · 官网下载">
-        <img class="ico" src="/icons/kugou.png?v=3" alt="酷狗音乐">
-        <span>酷狗音乐</span>
-      </a>
-      <a class="lnk qqm" href="https://y.qq.com/download/download.html" target="_blank" rel="noopener" title="QQ 音乐 · 官方下载页">
-        <img class="ico" src="/icons/qqmusic.png?v=3" alt="QQ音乐">
-        <span>QQ音乐</span>
-      </a>
-      <a class="lnk netease" href="https://music.163.com/download/pc/latest" target="_blank" rel="noopener" title="网易云音乐 · 直接下载">
-        <img class="ico" src="/icons/netease.png?v=3" alt="网易云音乐">
-        <span>网易云音乐</span>
-      </a>
-      <a class="lnk wankge" href="https://conf.syzs.qq.com/exe/formal/2/quanminkge_2.21.183.226_1767762602.exe" target="_blank" rel="noopener" title="全民K歌 PC 客户端 · 官方直接下载 2.21.183.226（本工具支持的版本）">
-        <img class="ico" src="/icons/wankge.png?v=2" alt="全民K歌">
-        <span>全民K歌</span>
-      </a>
+      <div class="lgroup-t">其他常用软件</div>
+      <div class="links">
+        <!-- 加同类软件：复制一个 <a class="lnk 颜色类">（img 图标 + 名字），会自动折行 -->
+        <a class="lnk wx" href="https://dldir1v6.qq.com/weixin/Windows/WeChatSetup.exe" target="_blank" rel="noopener" title="微信 PC 版 · 直接下载">
+          <img class="ico" src="/icons/wechat.png?v=3" alt="微信">
+          <span>微信</span>
+        </a>
+        <a class="lnk qq" href="https://im.qq.com/pcqq/" target="_blank" rel="noopener" title="QQ · 官方下载页">
+          <img class="ico" src="/icons/qq.png?v=3" alt="QQ">
+          <span>QQ</span>
+        </a>
+        <a class="lnk yy" href="https://www.yy.com/web/pcyy_download/" target="_blank" rel="noopener" title="YY 语音 · 官方下载页">
+          <img class="ico" src="/icons/yy.png?v=3" alt="YY">
+          <span>YY</span>
+        </a>
+        <a class="lnk ld" href="https://lddl01.ldmnq.com/downloader/ldplayerinst14.exe" target="_blank" rel="noopener" title="雷电模拟器 · 直接下载">
+          <img class="ico" src="/icons/ld.png?v=3" alt="雷电模拟器">
+          <span>雷电模拟器</span>
+        </a>
+        <a class="lnk kugou" href="https://www.kugou.com/" target="_blank" rel="noopener" title="酷狗音乐 · 官网下载">
+          <img class="ico" src="/icons/kugou.png?v=3" alt="酷狗音乐">
+          <span>酷狗音乐</span>
+        </a>
+        <a class="lnk qqm" href="https://y.qq.com/download/download.html" target="_blank" rel="noopener" title="QQ 音乐 · 官方下载页">
+          <img class="ico" src="/icons/qqmusic.png?v=3" alt="QQ音乐">
+          <span>QQ音乐</span>
+        </a>
+        <a class="lnk netease" href="https://music.163.com/download/pc/latest" target="_blank" rel="noopener" title="网易云音乐 · 直接下载">
+          <img class="ico" src="/icons/netease.png?v=3" alt="网易云音乐">
+          <span>网易云音乐</span>
+        </a>
+        <a class="lnk wankge" href="https://conf.syzs.qq.com/exe/formal/2/quanminkge_2.21.183.226_1767762602.exe" target="_blank" rel="noopener" title="全民K歌 PC 客户端 · 官方直接下载 2.21.183.226（本工具支持的版本）">
+          <img class="ico" src="/icons/wankge.png?v=2" alt="全民K歌">
+          <span>全民K歌</span>
+        </a>
+      </div>
     </div>
-  </div>
 
-  <div class="lgroup">
-    <div class="lgroup-t">工具与文档</div>
-    <div class="links">
-      <a class="lnk buy" href="buy.html" title="自助购买卡密 · 扫码付款，确认后自动发卡">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3l2.2 9.2a2 2 0 0 0 2 1.6h6.4a2 2 0 0 0 2-1.6L21 9H7"/><circle cx="10.5" cy="20" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none"/></svg>
-        <span>自助购买卡密</span>
-      </a>
-      <a class="lnk zip" href="https://www.7-zip.org/a/7z2606-x64.exe" target="_blank" rel="noopener" title="7-Zip 26.06 官方安装包 · 直接下载">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#15151c">7z</text></svg>
-        <span>7-Zip</span>
-      </a>
-      <a class="lnk doc" href="changelog.html" title="三个工具的版本更新日志">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>
-        <span>版本更新日志</span>
-      </a>
+    <div class="lgroup">
+      <div class="lgroup-t">工具与文档</div>
+      <div class="links">
+        <a class="lnk buy" href="buy.html" title="自助购买卡密 · 扫码付款，确认后自动发卡">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3l2.2 9.2a2 2 0 0 0 2 1.6h6.4a2 2 0 0 0 2-1.6L21 9H7"/><circle cx="10.5" cy="20" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span>自助购买卡密</span>
+        </a>
+        <a class="lnk zip" href="https://www.7-zip.org/a/7z2606-x64.exe" target="_blank" rel="noopener" title="7-Zip 26.06 官方安装包 · 直接下载">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#15151c">7z</text></svg>
+          <span>7-Zip</span>
+        </a>
+        <a class="lnk doc" href="changelog.html" title="三个工具的版本更新日志">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>
+          <span>版本更新日志</span>
+        </a>
+      </div>
     </div>
-  </div>
-  <div class="tips">
-    <h2>装之前先看这里</h2>
-    <ul>
-      <li>爆灯和接待管家要<b>配合开播助手客户端（KaiBo PC Assistant）</b>：客户端装好、登录自己的账号就行，软件只读它的登录状态，不用你去点它。<b>AI作业助理不用开客户端</b>，扫码登录一次即可，三个软件共用同一份登录。</li>
-      <li>第一次打开要<b>输入卡密</b>激活，卡密找发给你的人要。激活后自动绑定这台电脑。</li>
-      <li>装好后桌面上会有图标。软件支持在线更新，新版本在「设置」里点「检查更新」就能升级。</li>
-      <li>三个软件都是<b>纯接口直发</b>：不用开调试口、不会重启你的开播助手、不模拟点界面，鼠标键盘还是你的，同一台机器上直播打字都不受影响。</li>
-      <li>如果安装或运行被安全软件拦住，选择<b>允许</b>或加白名单即可，软件只访问平台接口和本机客户端的登录信息。</li>
-    </ul>
-  </div>
 
-  <div class="kf">
-    <div class="kf-qrs">
-      <figure><img src="/shop/pay/service-sq.jpg?v=1" alt="微信二维码"></figure>
-      <figure><img src="/shop/pay/service-qq.jpg?v=1" alt="QQ二维码"></figure>
+    <div class="tips">
+      <h2>装之前先看这里</h2>
+      <ul>
+        <li>爆灯和接待管家要<b>配合开播助手客户端（KaiBo PC Assistant）</b>：客户端装好、登录自己的账号就行，软件只读它的登录状态，不用你去点它。<b>AI作业助理不用开客户端</b>，扫码登录一次即可，三个软件共用同一份登录。</li>
+        <li>第一次打开要<b>输入卡密</b>激活，卡密找发给你的人要。激活后自动绑定这台电脑。</li>
+        <li>装好后桌面上会有图标。软件支持在线更新，新版本在「设置」里点「检查更新」就能升级。</li>
+        <li>三个软件都是<b>纯接口直发</b>：不用开调试口、不会重启你的开播助手、不模拟点界面，鼠标键盘还是你的，同一台机器上直播打字都不受影响。</li>
+        <li>如果安装或运行被安全软件拦住，选择<b>允许</b>或加白名单即可，软件只访问平台接口和本机客户端的登录信息。</li>
+      </ul>
     </div>
-    <div>
-      <b>售后 / 客服（微信 · QQ）</b>
-      <span>卡密没收到、要换绑、要续费、要开发票，扫码加我，把订单号或机器码发过来。</span>
-    </div>
-  </div>
-  <footer>
-    下载地址长期有效 · 版本更新会自动同步到这个页面<br>
-    <span style="opacity:.7">© 2026 李太阳 ☀ · 语音厅工具站</span><br>
-    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)">湘ICP备2026059225号</a>
-  </footer>
 
+    <div class="kf">
+      <div class="kf-qrs">
+        <figure><img src="/shop/pay/service-sq.jpg?v=1" alt="微信二维码"></figure>
+        <figure><img src="/shop/pay/service-qq.jpg?v=1" alt="QQ二维码"></figure>
+      </div>
+      <div>
+        <b>售后 / 客服（微信 · QQ）</b>
+        <span>卡密没收到、要换绑、要续费、要开发票，扫码加我，把订单号或机器码发过来。</span>
+      </div>
+    </div>
+
+    <footer>
+      下载地址长期有效 · 版本更新会自动同步到这个页面<br>
+      <span style="opacity:.7">© 2026 李太阳 ☀ · 语音厅工具站</span><br>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">湘ICP备2026059225号</a>
+    </footer>
+
+  </div>
 </div>
 
 <script>
 (function () {
-// 真实下载次数：点「下载安装包」时服务器 +1，刷新页面不会变。
-// 数字来自 /dl/counts.json（nginx 反代到本机 dlcnt 服务）。
-var LAST = { homework: 158, baodeng: 122, welcome: 88, kge: 0 };   // 读不到时先显示上一次的值
-
-function paint(k, n) {
-  var el = document.getElementById('c-' + k);
-  if (el) el.textContent = n.toLocaleString('en-US');
-}
-
-Object.keys(LAST).forEach(function (k) { paint(k, LAST[k]); });
-
-fetch('/dl/counts.json', { cache: 'no-store' })
-  .then(function (r) { return r.json(); })
-  .then(function (d) {
-    Object.keys(LAST).forEach(function (k) {
-      if (typeof d[k] === 'number') paint(k, d[k]);
-    });
-  })
-  .catch(function () {});
+  // 真实下载次数：点「下载安装包」时服务器 +1，刷新页面不会变。
+  // 数字来自 /dl/counts.json（nginx 反代到本机 dlcnt 服务）。
+  var LAST = { homework: 228, baodeng: 151, welcome: 113, kge: 60 };
+  function paint(k, n) {
+    var el = document.getElementById('c-' + k);
+    if (el) el.textContent = n.toLocaleString('en-US');
+  }
+  Object.keys(LAST).forEach(function (k) { paint(k, LAST[k]); });
+  fetch('/dl/counts.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      Object.keys(LAST).forEach(function (k) {
+        if (typeof d[k] === 'number') paint(k, d[k]);
+      });
+    })
+    .catch(function () {});
 })();
 </script>
 </body>
