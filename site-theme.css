@@ -1,0 +1,100 @@
+/* 全站统一主题（购买页 / 更新日志 / 四份使用说明）：深色 + 金 + 极光背景 + 顶部导航 */
+:root{
+  --bg:#0b0b11; --card:#15151f; --card2:#1b1b28; --line:#252536;
+  --txt:#f2f1f6; --txt2:#d6d4e2; --muted:#9b99ae; --dim:#74728a;
+  --purple:#7c5cff; --blue:#5b8cff; --teal:#2ee6b0; --amber:#f5a524; --red:#f2555a;
+  --gold:#d9a83e; --gold2:#f6cf72;
+}
+html{ background:#0b0b11 !important; }
+body{
+  background:transparent !important;
+  position:relative;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(760px 460px at 10% -8%, rgba(124,92,255,.17), transparent 70%),
+    radial-gradient(760px 460px at 90% -6%, rgba(46,230,176,.10), transparent 70%),
+    radial-gradient(980px 520px at 50% -4%, rgba(217,168,62,.13), transparent 70%);
+}
+
+/* 顶部导航 */
+.site-nav{
+  position:sticky; top:0; z-index:60;
+  background:rgba(11,11,17,.82);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.site-nav .sn-in{
+  max-width:1120px; margin:0 auto; padding:0 22px; height:60px;
+  display:flex; align-items:center; gap:20px;
+}
+.site-nav .sn-brand{ display:flex; align-items:center; gap:9px; text-decoration:none; flex:none; }
+.site-nav .sn-brand img{
+  width:30px; height:30px; border-radius:50%; object-fit:cover; display:block;
+  border:1.5px solid rgba(246,207,114,.65);
+}
+.site-nav .sn-brand b{ font-size:15px; font-weight:800; color:#fff; }
+.site-nav .sn-brand i{ font-style:normal; color:var(--gold2); margin-left:3px; }
+.site-nav .sn-tabs{ display:flex; gap:4px; align-items:center; }
+.site-nav .sn-tabs a{
+  font-size:13.5px; font-weight:600; color:var(--muted); text-decoration:none;
+  padding:6px 14px; border-radius:999px; transition:.16s; white-space:nowrap;
+}
+.site-nav .sn-tabs a:hover{ color:#fff; background:rgba(255,255,255,.05); }
+.site-nav .sn-tabs a.on{
+  color:var(--gold2); background:rgba(217,168,62,.12);
+  box-shadow:inset 0 0 0 1px rgba(217,168,62,.32);
+}
+.site-nav .sn-cta{
+  margin-left:auto; height:34px; padding:0 16px; border-radius:999px;
+  display:inline-flex; align-items:center; text-decoration:none; white-space:nowrap;
+  font-size:12.5px; font-weight:800; color:#12120f;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  box-shadow:0 6px 18px rgba(217,168,62,.22);
+}
+.site-nav .sn-cta:hover{ filter:brightness(1.06); }
+@media(max-width:700px){
+  .site-nav .sn-tabs{ display:none; }
+  .site-nav .sn-in{ height:54px; padding:0 16px; }
+}
+
+/* 页头标题统一金色渐变 */
+header h1{
+  background:linear-gradient(120deg,#fff 8%, var(--gold2) 52%, var(--gold) 92%);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+}
+header h1 .pro{ -webkit-text-fill-color:transparent; }
+header::before{
+  background:radial-gradient(640px 260px at 50% 0%, rgba(217,168,62,.16), transparent 70%) !important;
+}
+
+/* 按钮 */
+.btn-main{
+  background:linear-gradient(135deg,var(--gold2),var(--gold)) !important;
+  color:#12120f !important;
+  box-shadow:0 8px 24px rgba(217,168,62,.28) !important;
+}
+.btn-main:hover{ box-shadow:0 12px 32px rgba(217,168,62,.42) !important; }
+.btn-ghost{
+  background:rgba(255,255,255,.03) !important; color:var(--txt) !important;
+  border-color:rgba(217,168,62,.36) !important;
+}
+.btn-ghost:hover{ border-color:var(--gold) !important; color:var(--gold2) !important; }
+
+/* 卡片统一深色渐变 + 悬停金边 */
+.step, .item, .faq, .tips, .tip, .toc a, .panel, .svc{
+  background:linear-gradient(180deg,#171724,#13131d) !important;
+}
+.step:hover, .item:hover, .faq:hover, .toc a:hover{ border-color:rgba(217,168,62,.3) !important; }
+.toc a span{ color:var(--gold2) !important; }
+.toc a:hover{ color:#fff; }
+h2::before{ background:linear-gradient(180deg,var(--gold2),var(--gold)) !important; }
+.step-head .num, .num{ background:linear-gradient(135deg,var(--gold2),var(--gold)) !important; color:#12120f !important; }
+.step .tip, .tip{ border-left-color:var(--gold) !important; }
+.totop{
+  background:linear-gradient(135deg,var(--gold2),var(--gold)) !important;
+  color:#12120f !important; box-shadow:0 10px 26px rgba(217,168,62,.32) !important;
+}
+footer a{ color:var(--gold2) !important; }
