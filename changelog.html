@@ -39,8 +39,14 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin-top:34px;line-he
 footer a{color:var(--dim)}
 @media(max-width:640px){.item{flex-wrap:wrap}.dl{margin-left:0}}
 </style>
+<link rel="stylesheet" href="site-theme.css?v=1">
 </head>
 <body>
+<nav class="site-nav"><div class="sn-in">
+<a class="sn-brand" href="index.html"><img src="avatar.jpg?v=3" alt="李太阳"><b>李太阳<i>☀</i></b></a>
+<div class="sn-tabs"><a href="index.html">首页</a><a href="download.html">下载页</a><a href="buy.html">自助购买</a><a class="on" href="changelog.html">更新日志</a></div>
+<a class="sn-cta" href="buy.html">自助购买卡密</a>
+</div></nav>
 <div class="wrap">
   <header>
     <h1>更新日志</h1>
@@ -82,9 +88,9 @@ footer a{color:var(--dim)}
   };
   var ORDER = ['homework', 'baodeng', 'welcome'];
   var FALLBACK = {
-    homework: { ver: '1.88', note: '修复重复双击会开出多个窗口的问题' },
-    baodeng:  { ver: '7.28', note: '修复重复双击会开出多个窗口：再点一次直接把已有窗口提到前台' },
-    welcome:  { ver: '5.9',  note: '修复重复双击会开出多个窗口：再点一次直接把已有窗口提到前台' }
+    homework: { ver: '1.99', note: '自动更新改走本站，不再依赖旧 CDN' },
+    baodeng:  { ver: '7.30', note: '自动更新改走本站，不再依赖旧 CDN' },
+    welcome:  { ver: '6.1',  note: '自动更新改走本站，不再依赖旧 CDN' }
   };
 
   function clean(v) { return String(v || '').replace(/[^\d.]/g, ''); }
@@ -118,5 +124,6 @@ footer a{color:var(--dim)}
     .catch(function () { render(items); });
 })();
 </script>
+<script src="/sun-trail.js?v=1" defer></script>
 </body>
 </html>
